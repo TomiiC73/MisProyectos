@@ -81,6 +81,13 @@ TPI de Inteligencia Artificial sobre comprensión visual de escenas. Pipeline qu
 
 ---
 
+### [IA - Dinosaurio con aprendizaje por refuerzo](./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
+Agente que aprende solo a jugar al juego del dinosaurio de Chrome, esquivando cactus y pájaros a partir de recompensas. Modela el juego como un entorno de aprendizaje por refuerzo con interfaz estilo Gymnasium, entrena un agente con Q-Learning y exploración ε-greedy, lo compara contra la tabla Q óptima e incluye una visualización en vivo del entrenamiento en HTML/JavaScript.
+
+**Tecnologías:** Python, NumPy, Matplotlib, Q-Learning, Jupyter, HTML/JavaScript
+
+---
+
 
 ## 🎓 Contexto Académico
 
@@ -89,6 +96,7 @@ Estos proyectos fueron desarrollados como trabajos prácticos de diferentes mate
 - **Diseño de Sistemas de Información** - BonVino  
 - **Desarrollo y Operaciones (DevOps)** - Proyectos Docker y GitLab CI/CD
 - **Inteligencia Artificial** - IA - Modelo para detectar objetos en imágenes
+- **Aprendizaje Automático** - IA - Dinosaurio con aprendizaje por refuerzo
 - **Seguridad en el Desarrollo de Software** - Banco (Seguridad), TPI-SDS-main
 
 ## 🛠️ Tecnologías Principales
