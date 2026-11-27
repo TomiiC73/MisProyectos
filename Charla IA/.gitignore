@@ -1,4 +1,3 @@
-README.md
 
 # Dependencias
 node_modules/
@@ -21,3 +20,6 @@ Thumbs.db
 
 # Uploads temporales
 uploads/
+
+# Variables de entorno
+.env

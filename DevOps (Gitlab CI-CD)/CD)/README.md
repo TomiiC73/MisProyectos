@@ -1,124 +1,85 @@
-# DevOps - CI/CD con GitLab
+<div align="center">
 
-Aplicación TODO con pipeline completo de CI/CD en GitLab. Implementa integración y despliegue continuo con múltiples stages de validación, seguridad y testing.
+# 🛡️ Pipeline CI/CD con Seguridad Automatizada
 
-## 📋 Descripción
+**Integración y despliegue continuo en GitLab con controles de seguridad en cada etapa**
 
-Evolución del proyecto Docker que incorpora un pipeline completo de CI/CD con GitLab. El proyecto implementa las mejores prácticas de DevOps incluyendo análisis de seguridad, escaneo de vulnerabilidades, linting de código y despliegue automatizado.
+Trabajo práctico de **Desarrollo y Operaciones (DevOps)** · UTN FRC
+
+<img src="https://img.shields.io/badge/GitLab_CI-FC6D26.svg?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab CI"/>
+<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+<img src="https://img.shields.io/badge/Docker_Compose-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
+<img src="https://img.shields.io/badge/Nginx-009639.svg?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
+<img src="https://img.shields.io/badge/detect--secrets-4B4B4B.svg?style=flat-square" alt="detect-secrets"/>
+<img src="https://img.shields.io/badge/ESLint-4B32C3.svg?style=flat-square&logo=eslint&logoColor=white" alt="ESLint"/>
+<img src="https://img.shields.io/badge/hadolint-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="hadolint"/>
+<img src="https://img.shields.io/badge/Checkov-6C2BD9.svg?style=flat-square" alt="Checkov"/>
+<img src="https://img.shields.io/badge/Trivy-1904DA.svg?style=flat-square&logo=aqua&logoColor=white" alt="Trivy"/>
+<img src="https://img.shields.io/badge/React-20232A.svg?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+<img src="https://img.shields.io/badge/FastAPI-009688.svg?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/MySQL-4479A1.svg?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+
+</div>
+
+## 📖 De qué trata
+
+Evolución de la [aplicación de microservicios dockerizada](../../DevOps%20%28Docker%29): la misma aplicación de tareas ahora se construye, analiza y despliega con un **pipeline de 8 etapas en GitLab CI/CD**. Cada cambio pasa por escaneo de secretos, linting, análisis de infraestructura y escaneo de vulnerabilidades antes de llegar a producción.
+
+## ✨ Qué hace
+
+- **Escaneo de secretos** en el código con detect-secrets.
+- **Linting** de Python (flake8, pylint) y JavaScript (ESLint), y de los Dockerfiles con hadolint.
+- **Análisis de infraestructura como código** con Checkov.
+- **Build y escaneo de imágenes** con Trivy, con reportes como artefactos del pipeline.
+- **Despliegue automático por SSH** y **tests de producción** (endpoints y health checks).
+- **HTTPS** con Nginx como proxy reverso y headers de seguridad.
+
+## 🔄 Pipeline
+
+```mermaid
+flowchart LR
+    A[1. Secrets scan] --> B[2. Code lint] --> C[3. Docker lint] --> D[4. IaC scan]
+    D --> E[5. Build] --> F[6. Image scan] --> G[7. Deploy] --> H[8. Production tests]
+```
+
+![Pipeline completo](./READMES/TP2/imgs/pipeline-complete.png)
 
 ## 🏗️ Arquitectura
 
-Misma arquitectura de microservicios que el proyecto Docker, pero con la adición de:
-- Pipeline de CI/CD automatizado
-- HTTPS configurado en todos los servicios
-- Headers de seguridad mejorados
-- Health checks implementados
-- Tests de producción automatizados
+![Arquitectura Docker](./READMES/TP1/media/ARQUITECTURA%20DOCKER.png)
 
-## 🔄 Pipeline CI/CD
+## 🛠️ Tecnologías
 
-El pipeline consta de **8 stages** automatizados:
-
-1. **Secrets Scan** - Detección de secretos con `detect-secrets`
-2. **Code Lint** - Análisis de código (flake8, pylint, eslint)
-3. **Docker Lint** - Validación de Dockerfiles con `hadolint`
-4. **IaC Scan** - Escaneo de infraestructura con `Checkov`
-5. **Build** - Construcción de imágenes Docker
-6. **Image Scan** - Escaneo de vulnerabilidades con `Trivy`
-7. **Deploy** - Despliegue por SSH
-8. **Production Tests** - Tests de endpoints y health checks
-
-## 🔧 Tecnologías
-
-### Aplicación
-- Docker, Docker Compose
-- React, Flask, FastAPI
-- MySQL, Nginx
-
-### CI/CD y Seguridad
-- **CI/CD:** GitLab CI/CD
-- **Escaneo de Secretos:** detect-secrets
-- **Code Linting:** flake8, pylint, eslint
-- **Docker Linting:** hadolint
-- **IaC Scanning:** Checkov
-- **Vulnerability Scanning:** Trivy
-- **HTTPS:** Certificados SSL/TLS
-
-## 🚀 Ejecución Local
-
-```bash
-# Levantar servicios con docker-compose
-docker-compose up -d
-
-# Acceder a la aplicación (con HTTPS)
-https://localhost
-```
-
-## 🔐 Seguridad Implementada
-
-- ✅ Sin secretos hardcodeados
-- ✅ Variables de GitLab (Protected + Masked)
-- ✅ Docker Secrets para credenciales
-- ✅ HTTPS en todos los puertos
-- ✅ Headers de seguridad en Nginx (HSTS, X-Frame-Options, CSP)
-- ✅ Escaneo continuo de vulnerabilidades
-- ✅ Análisis estático de código
-
-## 📊 Artefactos del Pipeline
-
-Cada stage genera artefactos con los resultados:
-- Reportes de escaneo de secretos
-- Reportes de linting
-- Reportes de vulnerabilidades (JSON y HTML)
-- Logs de build
-- Resultados de tests de producción
-
-## 📚 Documentación Detallada
-
-### TP1 (Base Docker)
-- [README](./READMES/TP1/README.md)
-- [Errores](./READMES/TP1/ERRORES.md)
-- [Seguridad](./READMES/TP1/SEGURIDAD.md)
-- [Secretos](./READMES/TP1/SECRETS.md)
-
-### TP2 (CI/CD)
-- [Pipeline](./READMES/TP2/pipeline.md) - Documentación completa del pipeline con capturas
-- [HTTPS](./READMES/TP2/HTTPS.md) - Configuración de certificados SSL/TLS
-- [Health Checks](./READMES/TP2/health-checks.md) - Implementación de health checks
-- [Errores](./READMES/TP2/errores.md) - Solución de problemas del pipeline
-- [Conclusiones](./READMES/TP2/conclusiones.md) - Logros y mejoras propuestas
+| Área | Tecnologías |
+|---|---|
+| **CI/CD** | GitLab CI/CD (8 stages, templates y reglas reutilizables) |
+| **Seguridad** | detect-secrets, Checkov, Trivy, variables protegidas y enmascaradas, HTTPS |
+| **Calidad** | flake8, pylint, ESLint, hadolint |
+| **Aplicación** | React, Flask, FastAPI, MySQL |
+| **Infraestructura** | Docker, Docker Compose, Nginx |
 
 ## 📁 Estructura
 
-```
-.gitlab/
-  ci/                    - Archivos de configuración del pipeline
-  template/              - Templates y reglas reutilizables
-  templates/             - Templates de reportes
-api/                     - Servicio Flask (Backend)
-web/                     - Servicio React (Frontend)
-notifications/           - Servicio FastAPI
-db/                      - Configuración MySQL
-nginx/                   - Proxy reverso con HTTPS
-READMES/                 - Documentación completa (TP1 y TP2)
-secrets-examples/        - Ejemplos de archivos de secretos
-.gitlab-ci.yml          - Pipeline principal (modular, ~75 líneas)
+```text
+./
+├── .gitlab-ci.yml        Definición del pipeline
+├── .gitlab/ci/           Un archivo por etapa (secrets, lint, iac, build, scan, deploy, tests)
+├── .gitlab/template/     Reglas y plantillas reutilizables
+├── web/ api/ notifications/ db/ nginx/
+├── docker-compose.yml
+└── READMES/              Documentación de cada trabajo práctico
 ```
 
-## 🎯 Logros del Proyecto
+## 📚 Documentación
 
-- ✅ Pipeline modular y mantenible
-- ✅ Seguridad implementada en todas las capas
-- ✅ CI/CD completo con 8 stages
-- ✅ Arquitectura robusta con health checks
-- ✅ Documentación exhaustiva con capturas
-- ✅ Deploy automatizado
-- ✅ HTTPS configurado
+- [Pipeline](READMES/TP2/pipeline.md) — detalle de cada etapa
+- [HTTPS](READMES/TP2/HTTPS.md) — configuración de certificados
+- [Health checks](READMES/TP2/health-checks.md) — verificaciones de producción
+- [Conclusiones](READMES/TP2/conclusiones.md) — aprendizajes del trabajo
 
-## 🔍 Testing
+<div align="center">
 
-Tests automatizados en el pipeline:
-- Health checks de todos los servicios
-- Verificación de endpoints
-- Tests de conectividad
-- Validación de certificados SSL
+[⬅️ Volver al portafolio](../../README.md)
+
+</div>

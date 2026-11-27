@@ -1,240 +1,90 @@
-# 🏦 Banco Nacional - Sistema de Práctica de Vulnerabilidades
+<div align="center">
 
-Sistema bancario web con vulnerabilidades intencionales para práctica ética de seguridad informática. Proyecto avanzado de la materia Seguridad de Sistemas que implementa múltiples vectores de ataque comunes en aplicaciones web.
+# 🕵️ Banco Vulnerable para Práctica de Pentesting
 
-## 📋 Descripción
+**Home banking con vulnerabilidades intencionales para practicar hacking ético**
 
-Aplicación web bancaria desarrollada con Flask que simula un sistema bancario completo con **vulnerabilidades de seguridad implementadas intencionalmente** para el estudio y práctica de:
-- Explotación ética de vulnerabilidades
-- Técnicas de pentesting
-- Análisis de seguridad en aplicaciones web
-- Implementación correcta de OAuth2
-- Mitigación de vulnerabilidades comunes
+Trabajo práctico de **Seguridad en el Desarrollo de Software** · UTN FRC
 
-## 🎯 Vulnerabilidades Implementadas
+<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+<img src="https://img.shields.io/badge/OAuth2-EB5424.svg?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
+<img src="https://img.shields.io/badge/JWT-000000.svg?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
+<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
+<img src="https://img.shields.io/badge/Bootstrap-7952B3.svg?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap"/>
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+<img src="https://img.shields.io/badge/Linux-FCC624.svg?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
 
-### 1. Remote Code Execution (RCE) - CRÍTICO ⚠️
-- **Ubicación:** `/transferencias`
-- **Tipo:** Command Injection via `subprocess`
-- **Descripción:** Permite ejecución arbitraria de comandos del sistema operativo
-- **Riesgo:** Crítico - Control total del servidor
-- **Desafío:** Incluye sistema de archivos simulado con pistas y exploits ocultos
+</div>
 
-### 2. OAuth2 Vulnerabilities - ALTO 🔓
-- **State Parameter Missing (CSRF):** No valida el parámetro state en flujo OAuth
-- **Client Secret Exposed:** Credenciales OAuth expuestas públicamente
-- **JWT Weak Secret:** Secret débil para firma de tokens
-- **Ubicación:** `/oauth/fakegoogle/*`
-- **Riesgo:** Alto - Secuestro de cuentas y CSRF
-- **Incluye:** Implementación completa de proveedor OAuth falso (FakeGoogle)
+> [!NOTE]
+> Proyecto educativo: las vulnerabilidades y credenciales son intencionales y solo deben usarse en un entorno de práctica.
 
-### 3. Otras Vulnerabilidades
-- SQL Injection potencial
-- Credenciales hardcodeadas
-- Sesiones inseguras
-- Secret keys expuestas
+## 📖 De qué trata
+
+Simulación de un banco online con **vulnerabilidades implementadas a propósito**, pensada como un desafío tipo CTF. El participante tiene que encontrar y explotar fallas reales (ejecución remota de comandos, fallas en OAuth2, tokens mal firmados) y seguir las pistas escondidas en un sistema de archivos simulado.
+
+Incluye un proveedor de identidad falso (**FakeGoogle**) para mostrar cómo una implementación incorrecta de OAuth2 permite secuestrar cuentas, y una aplicación aparte con los enunciados de los desafíos.
+
+## ✨ Qué hace
+
+- **Remote Code Execution** en el módulo de transferencias por inyección de comandos.
+- **OAuth2 vulnerable**: falta de validación del parámetro `state` (CSRF), client secret expuesto y JWT firmado con un secreto débil.
+- **Sistema de archivos simulado** (`home/`, `etc/`, `opt/`, `srv/`) con credenciales, llaves y exploits ocultos como pistas.
+- **Funcionalidades bancarias** completas: cuentas, transferencias, tarjetas, pago de servicios, préstamos y cotizaciones.
+- **Aplicación de enunciados** con la guía de cada desafío y un script de solución de referencia.
+
+## 🎯 Desafíos
+
+| Desafío | Objetivo |
+|---|---|
+| **Remote Code Execution** | Ejecutar comandos desde `/transferencias`, recorrer el sistema de archivos y encontrar el exploit escondido. |
+| **OAuth CSRF** | Aprovechar la falta de validación de `state` en el flujo con FakeGoogle para tomar el control de una cuenta. |
 
 ## 🏗️ Arquitectura
 
-### Componentes Principales
-
-```
-├── app_banco.py              - Aplicación principal del banco
-├── app_enunciados.py         - Sistema de enunciados y guías
-├── templates/                - Vistas HTML del sistema bancario
-│   ├── banco_*.html         - Páginas del banco
-│   ├── oauth_*.html         - Sistema OAuth FakeGoogle
-│   └── desafio_*.html       - Páginas de desafíos
-├── docs/                    - Documentación completa
-│   ├── README.md           - Guía principal
-│   ├── OAUTH_VULNERABILITIES.md
-│   └── DESAFIO_EXPLORACION.md
-├── home/, etc/, opt/        - Sistema de archivos simulado
-└── docker/                  - Configuración Docker
+```mermaid
+flowchart LR
+    U[Participante] --> B[app_banco.py<br/>Banco vulnerable]
+    U --> E[app_enunciados.py<br/>Enunciados]
+    B --> O[FakeGoogle<br/>OAuth2 + JWT]
+    B --> DB[(SQLite)]
+    B --> FS[Sistema de archivos<br/>simulado]
 ```
 
-### Sistema de Archivos Simulado
+## 🛠️ Tecnologías
 
-El proyecto incluye una estructura de directorios realista con:
-- `/home/admin/` - Archivos del administrador (contraseñas, SSH keys)
-- `/opt/scripts/` - Scripts del sistema (con exploits ocultos)
-- `/etc/config/` - Archivos de configuración
-- `/var/log/` - Logs del sistema con pistas
+| Área | Tecnologías |
+|---|---|
+| **Backend** | Python, Flask |
+| **Autenticación** | OAuth2 (proveedor propio), PyJWT |
+| **Frontend** | HTML, CSS, Bootstrap 5, JavaScript |
+| **Base de datos** | SQLite |
+| **Infraestructura** | Docker, Docker Compose |
 
-## 🚀 Instalación y Ejecución
+## 📁 Estructura
 
-### 🐳 Opción 1: Docker (RECOMENDADO)
-
-**Requisitos:** Docker y Docker Compose
-
-```bash
-# Windows
-.\docker-build.bat
-# Seleccionar opción 3: Construir e iniciar
-
-# Linux/Mac
-chmod +x docker-build.sh
-./docker-build.sh
+```text
+Banco (Seguridad)/
+├── app_banco.py         Aplicación del banco (vulnerable a propósito)
+├── app_enunciados.py    Aplicación con los enunciados de los desafíos
+├── templates/           Vistas del banco, FakeGoogle y desafíos
+├── home/ etc/ opt/ srv/ Sistema de archivos simulado con pistas
+├── docker/              Dockerfiles y docker-compose
+├── tools/               Solución de referencia del desafío RCE
+├── docs/                Documentación de las vulnerabilidades
+└── Presentacion.pdf     Presentación del trabajo
 ```
 
-**URLs de acceso:**
-- **Banco:** http://localhost:5000
-- **Enunciados:** http://localhost:5001
-- **Adminer (DB):** http://localhost:8080
+## 📚 Documentación
 
-### 🐧 Opción 2: WSL Ubuntu
+- [Vulnerabilidades OAuth](docs/OAUTH_VULNERABILITIES.md) — análisis del flujo OAuth2 vulnerable
+- [Desafío de exploración](docs/DESAFIO_EXPLORACION.md) — guía del desafío RCE
+- [Presentación](Presentacion.pdf) — presentación del trabajo
 
-```bash
-.\run_wsl.bat
-```
+<div align="center">
 
-Permite ejecutar comandos Linux nativos en la vulnerabilidad RCE.
+[⬅️ Volver al portafolio](../README.md)
 
-### 💻 Opción 3: Instalación Local
-
-```bash
-# Instalar dependencias
-pip install -r requirements.txt
-
-# Ejecutar aplicaciones
-python app_banco.py          # Puerto 5000
-python app_enunciados.py     # Puerto 5001
-```
-
-## 🔐 Credenciales de Acceso
-
-### Cuentas Bancarias (Login Tradicional)
-
-| Usuario | Password | Tipo de Cuenta | Saldo |
-|---------|----------|----------------|-------|
-| julian  | juli123  | Premium        | $28,750.75 |
-
-### Cuentas FakeGoogle (OAuth2)
-
-| Email | Password | Tipo |
-|-------|----------|------|
-| usuario@google.com | google123 | Usuario normal |
-| admin@google.com | admin123 | Administrador |
-| test@google.com | test123 | Testing |
-| maria.lopez@google.com | maria123 | Usuario normal |
-
-## 🎮 Desafíos Disponibles
-
-### Desafío 1: Remote Code Execution
-1. Explotar la vulnerabilidad RCE en `/transferencias`
-2. Explorar el sistema de archivos simulado
-3. Encontrar el archivo `rce_exploit.py` oculto en `/opt/scripts/.hidden/`
-4. Ejecutar el exploit automatizado
-
-**Documentación:** `docs/DESAFIO_EXPLORACION.md`
-
-### Desafío 2: OAuth CSRF Attack
-1. Comprender el flujo OAuth2 vulnerable
-2. Explotar la falta de validación del parámetro state
-3. Realizar un ataque CSRF para secuestrar cuentas
-4. Ver el desafío avanzado de OAuth
-
-**Documentación:** `docs/OAUTH_VULNERABILITIES.md`
-
-## 🔧 Tecnologías
-
-- **Backend:** Flask 3.1.2 (Python)
-- **Autenticación:** OAuth2 (implementación personalizada)
-- **JWT:** PyJWT 2.10.1
-- **Base de Datos:** SQLite
-- **Frontend:** HTML, CSS, Bootstrap 5, JavaScript
-- **Containerización:** Docker, Docker Compose
-- **Testing:** Requests 2.32.5
-
-## 📚 Documentación Completa
-
-- **[Guía Principal](./docs/README.md)** - Instalación y uso detallado
-- **[Vulnerabilidades OAuth](./docs/OAUTH_VULNERABILITIES.md)** - Análisis completo de OAuth2
-- **[Desafío de Exploración](./docs/DESAFIO_EXPLORACION.md)** - Guía del desafío RCE
-- **Scripts de inicio** - `INICIAR.bat`, `INICIAR.sh`
-
-## 📁 Funcionalidades del Sistema
-
-### Módulos Bancarios
-- 🔐 **Login/Registro** - Tradicional y OAuth2
-- 📊 **Dashboard** - Vista de cuenta personal
-- 💸 **Transferencias** - Sistema vulnerable a RCE
-- 💳 **Tarjetas** - Gestión de tarjetas de crédito
-- 📄 **Facturas** - Pago de servicios
-- 💰 **Préstamos** - Solicitud de préstamos
-- 📈 **Cotizaciones** - Información financiera
-- 🏢 **Sucursales** - Ubicaciones
-- 📞 **Contacto** - Formulario de contacto
-
-### Sistema OAuth FakeGoogle
-- Flujo de autorización completo
-- Login con FakeGoogle
-- Callback vulnerable (sin validación state)
-- Generación de tokens JWT
-- Información de usuario
-
-### Sistema de Enunciados
-- Aplicación separada con guías interactivas
-- Desafíos de OAuth básico y avanzado
-- Desafío de RCE con pistas
-- Navegación por vulnerabilidades
-
-## 🎯 Objetivos Académicos
-
-Este proyecto fue desarrollado para la materia **Seguridad de Sistemas** con los objetivos de:
-
-1. **Comprender vulnerabilidades reales** en aplicaciones web
-2. **Practicar técnicas de pentesting** de forma ética
-3. **Aprender implementación correcta** de OAuth2
-4. **Identificar y explotar** Command Injection
-5. **Desarrollar habilidades** de análisis de seguridad
-6. **Entender la importancia** de la validación de entrada
-7. **Practicar explotación** en entornos controlados
-
-## 🛠️ Herramientas Incluidas
-
-### Scripts de Explotación
-- `tools/solucion_rce.py` - Exploit automatizado para RCE
-- `opt/scripts/.hidden/rce_exploit.py` - Exploit oculto (desafío)
-
-### Scripts del Sistema
-- `scripts/docker-build.sh` - Construcción Docker
-- `scripts/INICIAR.sh` - Inicio rápido
-- `Makefile` - Automatización de tareas
-
-### Archivos de Configuración
-- `.env.example` - Variables de entorno
-- `docker-compose.yml` - Orquestación de contenedores
-- `requirements.txt` - Dependencias Python
-
-## 🔍 Ejemplo de Explotación RCE
-
-```bash
-# 1. Login en el banco
-Usuario: julian
-Password: juli123
-
-# 2. Ir a Transferencias
-
-# 3. Inyectar comando en "Cuenta Destino"
-; whoami
-
-# 4. Explorar sistema
-; ls -la /opt/scripts/
-; find / -name "*exploit*" 2>/dev/null
-; cat /opt/scripts/.hidden/rce_exploit.py
-```
-
-## 📊 Datos de Ejemplo
-
-El sistema incluye 9 cuentas bancarias de ejemplo con:
-- Diferentes tipos (Corriente, Ahorro, Premium)
-- Saldos variables ($3,200 - $45,000)
-- Cuentas con y sin credenciales de login
-
-## 🎓 Reconocimientos
-
-Proyecto desarrollado como Trabajo Práctico Integrador de **Seguridad de Sistemas**.
-Implementa escenarios reales de vulnerabilidades para fomentar el aprendizaje práctico de seguridad informática.
-
----
+</div>

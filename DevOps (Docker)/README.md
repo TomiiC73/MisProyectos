@@ -1,83 +1,81 @@
-# DevOps - Aplicación TODO con Docker
+<div align="center">
 
-Aplicación de gestión de tareas completamente dockerizada con arquitectura de microservicios. Proyecto enfocado en prácticas de seguridad, gestión de secretos y orquestación de contenedores.
+# 🐳 Aplicación de Microservicios Dockerizada
 
-## 📋 Descripción
+**Aplicación de tareas con cinco servicios contenerizados y gestión segura de secretos**
 
-Trabajo práctico de la materia DevOps que implementa una aplicación TODO con 5 microservicios containerizados. El proyecto hace énfasis en:
-- Dockerización segura de aplicaciones
-- Gestión de secretos con Docker Secrets
-- Arquitectura de microservicios
-- Configuración de proxy reverso
+Trabajo práctico de **Desarrollo y Operaciones (DevOps)** · UTN FRC
+
+<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+<img src="https://img.shields.io/badge/Docker_Compose-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
+<img src="https://img.shields.io/badge/React-20232A.svg?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+<img src="https://img.shields.io/badge/FastAPI-009688.svg?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/MySQL-4479A1.svg?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+<img src="https://img.shields.io/badge/Nginx-009639.svg?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
+<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Bash-4EAA25.svg?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"/>
+
+</div>
+
+## 📖 De qué trata
+
+Aplicación de gestión de tareas (TODO) construida como **cinco microservicios en contenedores**. El trabajo se centra en contenerizar de forma segura: imágenes mínimas, contenedores sin privilegios, secretos fuera del código y un proxy reverso como única puerta de entrada.
+
+## ✨ Qué hace
+
+- **Cinco servicios** orquestados con Docker Compose: frontend, API, notificaciones, base de datos y proxy.
+- **Docker Secrets** para contraseñas de la base, clave secreta de Flask y credenciales SMTP.
+- **Hardening de contenedores**: `cap_drop`, sistemas de archivos de solo lectura, healthchecks y redes separadas.
+- **Notificaciones por correo** desde un servicio FastAPI independiente.
+- **Nginx** como proxy reverso que expone frontend, API y notificaciones bajo un mismo dominio.
 
 ## 🏗️ Arquitectura
 
-### Microservicios
+| Servicio | Tecnología | Rol |
+|---|---|---|
+| **web** | React + Nginx | Frontend |
+| **api** | Flask | API REST de tareas |
+| **notifications** | FastAPI | Envío de notificaciones por email |
+| **db** | MySQL | Base de datos |
+| **nginx** | Nginx | Proxy reverso |
 
-| Servicio | Tecnología | Puerto | Descripción |
-|----------|-----------|--------|-------------|
-| **web** | React 18 + Nginx | 3000 | Frontend de la aplicación |
-| **api** | Flask 3.1 | 5000 | API REST para gestión de tareas |
-| **notifications** | FastAPI 0.118 | 8001 | Servicio de notificaciones por email |
-| **db** | MySQL 9.4 | 3306 | Base de datos |
-| **nginx** | Nginx 1.29 | 80 | Proxy reverso y balanceador |
+![Arquitectura simplificada](READMES/media/ARQ-SIMPLIFICADA.png)
 
-## 🔧 Tecnologías
+![Arquitectura Docker](READMES/media/ARQUITECTURA%20DOCKER.png)
 
-- **Orquestación:** Docker Compose
-- **Frontend:** React, Nginx
-- **Backend:** Flask (Python), FastAPI
-- **Base de Datos:** MySQL
-- **Proxy:** Nginx
-- **Seguridad:** Docker Secrets
+## 🛠️ Tecnologías
 
-## 🚀 Inicio Rápido
-
-```bash
-# Levantar todos los servicios
-./deploy.sh
-
-# Acceder a la aplicación
-http://localhost
-```
-
-La aplicación estará disponible en:
-- Frontend: `http://localhost`
-- API: `http://localhost/api`
-- Notificaciones: `http://localhost/notifications`
-
-## 🔐 Seguridad
-
-El proyecto implementa **Docker Secrets** para la gestión segura de credenciales:
-- Contraseñas de base de datos
-- Claves secretas de Flask
-- Credenciales SMTP para notificaciones
-
-Ver documentación detallada en [`READMES/SECRETS.md`](./READMES/SECRETS.md)
-
-## 📚 Documentación Adicional
-
-- **[README Principal](./READMES/README.md)**: Guía completa del proyecto
-- **[Gestión de Errores](./READMES/ERRORES.md)**: Problemas comunes y soluciones
-- **[Seguridad](./READMES/SEGURIDAD.md)**: Implementación de seguridad
-- **[Secretos](./READMES/SECRETS.md)**: Guía de Docker Secrets
+| Área | Tecnologías |
+|---|---|
+| **Contenedores** | Docker, Docker Compose, Docker Secrets |
+| **Frontend** | React |
+| **Backend** | Python, Flask, FastAPI |
+| **Base de datos** | MySQL |
+| **Infraestructura** | Nginx, Bash |
 
 ## 📁 Estructura
 
-```
-api/              - Servicio Flask (Backend API)
-web/              - Servicio React (Frontend)
-notifications/    - Servicio FastAPI (Notificaciones)
-db/               - Configuración MySQL
-nginx/            - Configuración proxy reverso
-READMES/          - Documentación completa
+```text
+DevOps (Docker)/
+├── web/                  Frontend React
+├── api/                  API Flask
+├── notifications/        Servicio de notificaciones FastAPI
+├── db/                   Imagen y scripts de MySQL
+├── nginx/                Proxy reverso
+├── docker-compose.yml    Orquestación de los servicios
+└── READMES/              Documentación detallada
 ```
 
-## 🎯 Objetivo Académico
+## 📚 Documentación
 
-Aplicar conocimientos de DevOps para:
-- Containerizar aplicaciones
-- Implementar arquitecturas de microservicios
-- Gestionar secretos de forma segura
-- Configurar proxy reverso y networking
-- Trabajar en equipo con documentación clara
+- [Guía completa](READMES/README.md) — descripción detallada del trabajo
+- [Seguridad](READMES/SEGURIDAD.md) — medidas de seguridad aplicadas
+- [Secretos](READMES/SECRETS.md) — gestión con Docker Secrets
+- [Errores](READMES/ERRORES.md) — problemas encontrados y cómo se resolvieron
+
+<div align="center">
+
+[⬅️ Volver al portafolio](../README.md)
+
+</div>

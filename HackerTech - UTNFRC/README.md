@@ -4,11 +4,11 @@
 
 **Banco ficticio con autenticación multifactor real usando passkeys FIDO2/WebAuthn**
 
-Laboratorio de seguridad desarrollado para el evento **Hackertech · UTN FRC**
+Laboratorio de seguridad para el evento **Hackertech · UTN FRC**
 
 <img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
 <img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/WebAuthn_FIDO2-3B5998.svg?style=flat-square&logo=fidoalliance&logoColor=white" alt="WebAuthn / FIDO2"/>
+<img src="https://img.shields.io/badge/WebAuthn_FIDO2-3B5998.svg?style=flat-square&logo=fidoalliance&logoColor=white" alt="WebAuthn FIDO2"/>
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
 <img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
 <img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
@@ -18,15 +18,15 @@ Laboratorio de seguridad desarrollado para el evento **Hackertech · UTN FRC**
 </div>
 
 > [!NOTE]
-> Proyecto exclusivamente educativo: no procesa dinero real, no está conectado a ningún sistema bancario y las credenciales de laboratorio están puestas a propósito.
+> Proyecto educativo: no procesa dinero real ni está conectado a ningún sistema bancario.
 
 ## 📖 De qué trata
 
 HackerBank simula un home banking para mostrar **cómo se implementa bien un segundo factor de autenticación**. El usuario entra con su contraseña y, si registró una passkey, confirma su identidad con el autenticador de su propio dispositivo (Windows Hello, Touch ID, huella, PIN o una llave física).
 
-La biometría nunca sale del dispositivo: solo desbloquea una clave privada que firma un desafío del servidor. El servidor guarda únicamente la clave pública.
+La biometría nunca sale del dispositivo: solo desbloquea una clave privada que firma un desafío del servidor, que guarda únicamente la clave pública.
 
-Es la evolución del [Escape Room HackerTech](../EscapeRoomHackerTech%20-%20UTNFRC), donde el segundo factor era un reconocimiento facial sin detección de vida que se podía engañar con una foto. Ese código se conserva en [`banco_app/_legacy_face_auth/`](banco_app/_legacy_face_auth) para comparar el "antes" y el "después".
+Es la evolución del [Escape Room HackerTech](../EscapeRoomHackerTech%20-%20UTNFRC), donde el segundo factor era un reconocimiento facial que se podía engañar con una foto. Ese código se conserva en [`banco_app/_legacy_face_auth/`](banco_app/_legacy_face_auth) para comparar el antes y el después.
 
 ## ✨ Qué hace
 
@@ -34,8 +34,8 @@ Es la evolución del [Escape Room HackerTech](../EscapeRoomHackerTech%20-%20UTNF
 - **Registro de passkeys** desde el panel del usuario, con el autenticador del sistema operativo o una llave de seguridad.
 - **Confirmación con passkey** como segundo factor en cada inicio de sesión posterior.
 - **Verificación criptográfica** completa: desafío de un solo uso, validación de origen, firma con clave pública y contador de uso.
-- **Límite de intentos** en el login y consultas SQL parametrizadas.
-- **Guía para instructores** con la demo paso a paso para dar el taller.
+- **Protección contra fuerza bruta** con límite de intentos por cuenta y consultas SQL parametrizadas.
+- **Guía para instructores** con la demo paso a paso del taller.
 
 ## 🔐 Cómo funciona el segundo factor
 
@@ -70,32 +70,17 @@ flowchart LR
     end
 ```
 
-- **`banco_app/`**: aplicación Flask (páginas, API de login y API de WebAuthn).
-- **`vercel-proxy/`**: proxy en Vercel que publica la aplicación con HTTPS, requisito de WebAuthn fuera de `localhost`.
-- **`docker-compose.yml`**: levanta el contenedor de la aplicación.
+El proxy de Vercel publica la aplicación con HTTPS, que WebAuthn exige fuera de `localhost`.
 
-## 🚀 Cómo ejecutarlo
+## 🛠️ Tecnologías
 
-**Con Python**
-
-```bash
-cd banco_app
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python seed.py
-python app.py
-```
-
-**Con Docker**
-
-```bash
-docker compose up hackerbank
-```
-
-La aplicación queda en **http://localhost:5000**. Credenciales de laboratorio: `hackertech@gmail.com` / `1234`.
-
-WebAuthn necesita un contexto seguro: funciona en `localhost` o detrás de HTTPS.
+| Área | Tecnologías |
+|---|---|
+| **Backend** | Python, Flask, librería `webauthn` |
+| **Autenticación** | Contraseña + passkeys FIDO2/WebAuthn, límite de intentos |
+| **Frontend** | HTML, CSS y JavaScript (`navigator.credentials`) |
+| **Base de datos** | SQLite |
+| **Infraestructura** | Docker, VM Linux en Azure, proxy en Vercel |
 
 ## 📁 Estructura
 
@@ -106,17 +91,18 @@ HackerTech - UTNFRC/
 │   ├── webauthn_auth.py       Lógica del segundo factor FIDO2/WebAuthn
 │   ├── db.py                  Acceso a SQLite con consultas parametrizadas
 │   ├── rate_limit.py          Límite de intentos de login
-│   ├── seed.py                Usuario de laboratorio
 │   ├── static/js/             Ceremonias WebAuthn en el navegador
 │   ├── templates/             Vistas Jinja2
 │   ├── _legacy_face_auth/     Versión anterior con reconocimiento facial
-│   ├── INSTRUCTOR_GUIDE.md    Guía para dar el taller
-│   └── README.md              Documentación técnica detallada
+│   └── INSTRUCTOR_GUIDE.md    Guía para dar el taller
 ├── vercel-proxy/              Proxy HTTPS en Vercel
 └── docker-compose.yml
 ```
 
-📄 Documentación técnica completa en [`banco_app/README.md`](banco_app/README.md) y guía del taller en [`banco_app/INSTRUCTOR_GUIDE.md`](banco_app/INSTRUCTOR_GUIDE.md).
+## 📚 Documentación
+
+- [Documentación técnica](banco_app/README.md) — detalle del flujo FIDO2 y de la aplicación
+- [Guía del instructor](banco_app/INSTRUCTOR_GUIDE.md) — cómo dar la demo en el taller
 
 <div align="center">
 
