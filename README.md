@@ -1,110 +1,324 @@
-# Portafolio de Proyectos
+<div align="center">
 
-Colección de proyectos académicos desarrollados durante la carrera de Ingeniería en Sistemas de Información en la UTN FRC.
+# 🗂️ Portafolio de Proyectos
 
-## 📁 Proyectos
+**Tomás Ezequiel Carrió** · Ingeniería en Sistemas de Información y Licenciatura en Inteligencia Artificial · UTN FRC
 
-### [Agencias](./Agencias)
-Sistema de gestión de pruebas de vehículos para agencias automotrices. Implementa una API REST con Spring Boot y arquitectura de microservicios, incluyendo API Gateway y servicio de notificaciones. El proyecto incluye autenticación y autorización mediante OAuth2.
+Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
-**Tecnologías:** Java, Spring Boot, Spring Cloud Gateway, MySQL, OAuth2
+<a href="https://github.com/TomiiC73"><img src="https://img.shields.io/badge/perfil-181717.svg?style=for-the-badge&logo=github&logoColor=white" alt="Perfil de GitHub"/></a>
+<a href="https://www.linkedin.com/in/tomi-carrio73/"><img src="https://img.shields.io/badge/linkedin-0A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="mailto:tomicarrio73@gmail.com"><img src="https://img.shields.io/badge/e--mail-D14836.svg?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/></a>
 
----
+<img src="https://img.shields.io/badge/proyectos-12-1F5C99.svg?style=flat-square" alt="12 proyectos"/>
 
-### [BonVino](./BonVino)
-Aplicación web para gestión de ranking de vinos en bodegas. Implementa el patrón de diseño Iterator para búsqueda de vinos y reseñas de sommeliers. Sistema completo con frontend React y backend Spring Boot.
-
-**Tecnologías:** Java, Spring Boot, React, JPA/Hibernate, MySQL
+</div>
 
 ---
 
-### [DevOps (Docker)](./DevOps%20(Docker))
-Aplicación TODO dockerizada con arquitectura de microservicios. Implementa prácticas de seguridad con Docker Secrets, gestión de configuración y orquestación con Docker Compose. Incluye frontend React, backend Flask, servicio de notificaciones FastAPI y proxy reverso Nginx.
+## 📑 Índice
 
-**Tecnologías:** Docker, Docker Compose, React, Flask, FastAPI, MySQL, Nginx
-
----
-
-### [DevOps (Gitlab CI/CD)](./DevOps%20(Gitlab%20CI))
-Evolución del proyecto Docker con implementación completa de CI/CD en GitLab. Pipeline automatizado con 8 stages: escaneo de secretos, linting de código, análisis de Dockerfiles, escaneo de infraestructura, build, escaneo de vulnerabilidades, deploy y tests de producción. Implementa HTTPS y mejores prácticas de seguridad.
-
-**Tecnologías:** GitLab CI/CD, Docker, Trivy, Checkov, detect-secrets, React, Flask, FastAPI, Nginx
+- [🤖 Inteligencia Artificial](#ia) · 3 proyectos
+- [🔐 Ciberseguridad](#ciberseguridad) · 3 proyectos
+- [⚙️ DevOps](#devops) · 2 proyectos
+- [🔁 Automatización](#automatizacion) · 2 proyectos
+- [🧩 Backend y Full-Stack](#backend) · 2 proyectos
+- [🎓 Contexto académico](#contexto-academico)
+- [🛠️ Tecnologías](#tecnologias)
 
 ---
 
-### [Banco (Seguridad)](./Banco%20(Seguridad))
-Sistema bancario web avanzado con múltiples vulnerabilidades intencionales para práctica ética de seguridad informática. Implementa Remote Code Execution (RCE), vulnerabilidades OAuth2 completas (CSRF, Client Secret expuesto), sistema de archivos simulado con exploits ocultos, y desafíos de pentesting. Incluye aplicación de enunciados, containerización con Docker y documentación exhaustiva.
+<h2 id="ia">🤖 Inteligencia Artificial</h2>
 
-**Tecnologías:** Python, Flask, OAuth2, JWT, Docker, SQLite, Bootstrap
+### [👁️ Detección y Comprensión de Objetos en Imágenes](./IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes)
+
+<p>Sistema que <b>mira una imagen y la entiende</b>: detecta y segmenta cada objeto, describe la escena en un formato estructurado y responde preguntas sobre ella en lenguaje natural.</p>
+
+<ul>
+  <li>Combina <b>cuatro detectores open-vocabulary</b> (SAM 3, OWLv2, Grounding DINO y YOLOE) con segmentación <b>SAM 2.1</b>.</li>
+  <li>Calcula color, tamaño, posición y relaciones espaciales de cada objeto en un <b>SceneJSON</b> validado contra un esquema.</li>
+  <li>Responde preguntas con un motor determinista o con un <b>LLM local (Qwen3)</b>, con inferencia optimizada en GPU.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"/>
+  <img src="https://img.shields.io/badge/Ultralytics-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="Ultralytics"/>
+  <img src="https://img.shields.io/badge/SAM-0467DF?style=flat-square&logo=meta&logoColor=white" alt="SAM"/>
+  <img src="https://img.shields.io/badge/OWLv2-4285F4?style=flat-square&logo=google&logoColor=white" alt="OWLv2"/>
+  <img src="https://img.shields.io/badge/Qwen3-615CED?style=flat-square&logo=alibabacloud&logoColor=white" alt="Qwen3"/>
+  <img src="https://img.shields.io/badge/JSON%20Schema-000000?style=flat-square&logo=json&logoColor=white" alt="JSON Schema"/>
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
+</p>
+
+<p><a href="./IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🦖 Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome](./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
+
+<p>Un agente que <b>aprende solo a jugar</b> al juego del dinosaurio de Chrome, esquivando cactus y pájaros a partir de recompensas.</p>
+
+<ul>
+  <li>Modelado del entorno (estados, acciones y recompensas) con una interfaz estilo <b>Gymnasium</b>.</li>
+  <li>Entrenamiento con <b>Q-Learning</b> y exploración ε-greedy, comparando lo aprendido contra la tabla Q óptima.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=python&logoColor=white" alt="Matplotlib"/>
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
+  <img src="https://img.shields.io/badge/HTML%2FJS-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML/JS"/>
+</p>
+
+<p><a href="./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🎤 Laboratorio de Prompt Injection](./Charla%20IA)
+
+<p>Simulador de un <b>filtro de candidatos (ATS) con IA</b> que evalúa CVs en PDF con un LLM. Lo usé en una charla para mostrar en vivo cómo instrucciones ocultas en un documento o un correo <b>manipulan la decisión del modelo</b>.</p>
+
+<ul>
+  <li>Análisis de CVs con un LLM vía API, lectura de PDFs y laboratorio de correo con IMAP/SMTP.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express"/>
+  <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square&logo=groq&logoColor=white" alt="Groq"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+</p>
+
+<p><a href="./Charla%20IA"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
-### [Aeropuertos — Cierre de Rampa (n8n)](./Proyectos%20n8n/aeropuertos-cierre-rampa-n8n)
-Flujo de automatización en n8n que orquesta la respuesta operativa ante condiciones meteorológicas severas en rampa: evalúa un reporte METAR, identifica los vuelos en ventana de riesgo y dispara en paralelo las notificaciones a las áreas involucradas (pista, mantenimiento, terminal, auditoría). Demo técnica desarrollada para la defensa de un TPI.
+<h2 id="ciberseguridad">🔐 Ciberseguridad</h2>
 
-**Tecnologías:** n8n, JavaScript, JSON (mock de datos meteorológicos y vuelos)
+### [🏦 HackerBank – Autenticación FIDO2 (Hackertech UTN-FRC)](./HackerTech%20-%20UTNFRC)
+
+<p>Banco ficticio usado como <b>laboratorio de seguridad</b> en el evento Hackertech de la UTN FRC, con un segundo factor de autenticación moderno basado en <b>passkeys</b>.</p>
+
+<ul>
+  <li>Segundo factor con <b>WebAuthn/FIDO2</b> (huella, PIN, Windows Hello, Touch ID o llaves físicas) sin procesar datos biométricos en la app.</li>
+  <li>Flujo completo de registro y verificación: challenge-response, validación de origen, clave pública y contador de uso.</li>
+  <li>Guía para el equipo instructor y despliegue reproducible con Docker.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/WebAuthn%20%2F%20FIDO2-3B5998?style=flat-square&logo=fidoalliance&logoColor=white" alt="WebAuthn / FIDO2"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
+</p>
+
+<p><a href="./HackerTech%20-%20UTNFRC"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [💣 Escape Room HackerTech](./EscapeRoomHackerTech%20-%20UTNFRC)
+
+<p>Primera versión del banco: un <b>escape room de ciberseguridad</b> donde los participantes tenían que vulnerar un reconocimiento facial sin detección de vida usando una foto.</p>
+
+<ul>
+  <li>Login con reconocimiento facial, límite de intentos y una "bomba" que se desactiva al romper el segundo factor.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+</p>
+
+<p><a href="./EscapeRoomHackerTech%20-%20UTNFRC"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🕵️ Banco Vulnerable para Práctica de Pentesting](./Banco%20%28Seguridad%29)
+
+<p>Sistema bancario web con <b>vulnerabilidades intencionales</b> para practicar hacking ético: un CTF con desafíos y pistas escondidas en un sistema de archivos simulado.</p>
+
+<ul>
+  <li>Vulnerabilidades de <b>RCE</b>, fallas de lógica en <b>OAuth2</b> (CSRF, client secret expuesto) y evasión de controles en <b>JWT</b>.</li>
+  <li>Aplicación aparte con los enunciados de los desafíos, todo contenerizado.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
+  <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+</p>
+
+<p><a href="./Banco%20%28Seguridad%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
-### [Trivia por Telegram (n8n)](./Proyectos%20n8n/trivia-telegram-n8n)
-Bot de trivia en vivo (5 preguntas de opción múltiple, temática tech/n8n) construido sobre n8n Cloud con dos bots de Telegram: uno para jugadores y otro de administración para controlar la partida y ver respuestas en tiempo real. Al finalizar, envía automáticamente una tabla de clasificación a todos los participantes.
+<h2 id="devops">⚙️ DevOps</h2>
 
-**Tecnologías:** n8n Cloud, Telegram Bot API, JavaScript
+### [🛡️ Pipeline CI/CD con Seguridad Automatizada](./DevOps%20%28Gitlab%20CI-CD%29)
+
+<p>Aplicación de microservicios desplegada con un <b>pipeline de 8 etapas en GitLab</b> que incluye controles de seguridad en cada paso.</p>
+
+<ul>
+  <li>Escaneo de secretos, linting, análisis de Dockerfiles e infraestructura (<b>Checkov</b>), build, escaneo de imágenes (<b>Trivy</b>), deploy y tests de producción.</li>
+  <li>HTTPS con Nginx como proxy reverso.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab CI/CD"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
+  <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
+  <img src="https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=aqua&logoColor=white" alt="Trivy"/>
+  <img src="https://img.shields.io/badge/Checkov-6C2BD9?style=flat-square" alt="Checkov"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+</p>
+
+<p><a href="./DevOps%20%28Gitlab%20CI-CD%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🐳 Aplicación de Microservicios Dockerizada](./DevOps%20%28Docker%29)
+
+<p>Aplicación de tareas con <b>arquitectura de microservicios</b> totalmente contenerizada.</p>
+
+<ul>
+  <li>Frontend React, API Flask, servicio de notificaciones FastAPI y Nginx como proxy reverso, orquestados con Docker Compose y Docker Secrets.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
+</p>
+
+<p><a href="./DevOps%20%28Docker%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
-### [EscapeRoomHackerTech](./EscapeRoomHackerTech%20-%20UTNFRC)
-Primera versión de "HackerBank", un banco ficticio usado como escape room de ciberseguridad para el evento HackerTech (UTN-FRC). El segundo factor de autenticación es reconocimiento facial sin detección de vida (liveness), pensado para que los participantes lo vulneren mostrando una foto a la cámara.
+<h2 id="automatizacion">🔁 Automatización</h2>
 
-**Tecnologías:** Python, Flask, SQLite, Docker, reconocimiento facial
+### [🛫 Cierre de Rampa en Aeropuertos (n8n)](./Proyectos%20n8n/aeropuertos-cierre-rampa-n8n)
+
+<p>Automatización que evalúa <b>condiciones meteorológicas y avisos aeronáuticos (NOTAMs)</b>, decide si hay que cerrar la rampa y avisa en paralelo a cada área del aeropuerto.</p>
+
+<ul>
+  <li>Workflow de n8n autohospedado en una <b>VM Linux en Azure</b>, con un <b>LLM local (Ollama)</b> que extrae datos de los NOTAMs.</li>
+  <li>Integración con APIs de clima y vuelos, reportes en PDF y notificaciones por Telegram, correo y Trello.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
+  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
+  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
+</p>
+
+<p><a href="./Proyectos%20n8n/aeropuertos-cierre-rampa-n8n"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🎮 Trivia en Vivo por Telegram (n8n)](./Proyectos%20n8n/trivia-telegram-n8n)
+
+<p>Bot de <b>trivia en vivo</b> para charlas: los participantes juegan desde Telegram y un bot de administrador controla la partida y ve las respuestas en tiempo real.</p>
+
+<ul>
+  <li>Máquina de estados (lobby, juego, ranking final) en n8n, con dos bots separados y tabla de clasificación automática.</li>
+  <li>Scripts para importar y activar el workflow por la API REST de n8n, con tests de la lógica.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
+  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+</p>
+
+<p><a href="./Proyectos%20n8n/trivia-telegram-n8n"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
-### [HackerTech](./HackerTech%20-%20UTNFRC)
-Evolución de HackerBank para el evento HackerTech (UTN-FRC): reemplaza el reconocimiento facial por un segundo factor real con passkeys FIDO2/WebAuthn (Windows Hello, Touch ID), manteniendo el código del laboratorio anterior en `_legacy_face_auth/` como referencia. Incluye guía para el equipo instructor y un proxy de despliegue en Vercel.
+<h2 id="backend">🧩 Backend y Full-Stack</h2>
 
-**Tecnologías:** Python, Flask, WebAuthn/FIDO2, Docker, Vercel
+### [🚙 Agencias – Pruebas de Manejo con Microservicios](./Agencias)
+
+<p>Backend para que las agencias de autos <b>gestionen pruebas de manejo</b> de sus vehículos y notifiquen a los interesados.</p>
+
+<ul>
+  <li>Microservicios con <b>API Gateway</b>, servicio de notificaciones desacoplado y autorización con <b>OAuth2</b>.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
+  <img src="https://img.shields.io/badge/Spring%20Cloud%20Gateway-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring Cloud Gateway"/>
+  <img src="https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white" alt="Postman"/>
+</p>
+
+<p><a href="./Agencias"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
+
+### [🍷 BonVino – Ranking de Vinos](./BonVino)
+
+<p>Aplicación web que <b>arma rankings de vinos</b> de bodegas a partir de las reseñas de sommeliers y los exporta a reportes.</p>
+
+<ul>
+  <li>Backend en capas con el patrón de diseño <b>Iterator</b> y frontend en React conectado por API REST.</li>
+</ul>
+
+<p>
+  <img src="https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+</p>
+
+<p><a href="./BonVino"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
-### [Charla — Prompt Injection](./Charla)
-Laboratorio demostrativo de un simulador de filtros ATS (Applicant Tracking System) con IA (Groq) sobre CVs en PDF, usado en una charla sobre prompt injection: incluye CVs de ejemplo con prompts ocultos para mostrar en vivo cómo un CV puede manipular la respuesta del modelo que lo evalúa.
+<h2 id="contexto-academico">🎓 Contexto académico</h2>
 
-**Tecnologías:** Node.js, Express, Groq SDK (LLM), pdf-parse, IMAP/SMTP
+| Origen | Proyectos |
+|---|---|
+| **Inteligencia Artificial** | Detección y Comprensión de Objetos en Imágenes |
+| **Aprendizaje Automático** | Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome |
+| **Seguridad en el Desarrollo de Software** | Banco Vulnerable para Práctica de Pentesting |
+| **Desarrollo y Operaciones (DevOps)** | Aplicación de Microservicios Dockerizada · Pipeline CI/CD con Seguridad Automatizada |
+| **Backend de Aplicaciones** | Agencias |
+| **Diseño de Sistemas de Información** | BonVino |
+| **Hackertech UTN-FRC** | HackerBank · Escape Room HackerTech |
+| **Proyectos propios y charlas** | Laboratorio de Prompt Injection · Cierre de Rampa en Aeropuertos · Trivia en Vivo por Telegram |
 
----
+<h2 id="tecnologias">🛠️ Tecnologías</h2>
 
-### [IA - Modelo para detectar objetos en imágenes](./IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes)
-TPI de Inteligencia Artificial sobre comprensión visual de escenas. Pipeline que combina detectores open-vocabulary (SAM 3, OWLv2, Grounding DINO y YOLOE) con segmentación SAM2.1 para convertir cada imagen en un SceneJSON validado (objetos, máscaras, color, tamaño, posición y relaciones espaciales) y responder preguntas sobre la escena en modo determinista o con un LLM (Qwen3). Incluye análisis exploratorio, más de 35 experimentos documentados y reporte técnico para la competencia de Kaggle.
+| Área | Tecnologías |
+|---|---|
+| **Lenguajes** | Java, Python, JavaScript, SQL, Bash |
+| **Backend** | Spring Boot, Spring Cloud Gateway, JPA/Hibernate, Flask, FastAPI, Node.js, Express |
+| **Frontend** | React, Bootstrap |
+| **Bases de datos** | MySQL, SQLite |
+| **IA y datos** | PyTorch, Hugging Face Transformers, Ultralytics, SAM, OWLv2, Grounding DINO, YOLOE, Qwen3, Groq, Ollama, NumPy, Matplotlib, Jupyter |
+| **DevOps y cloud** | Docker, Docker Compose, GitLab CI/CD, Nginx, Azure, Vercel |
+| **Seguridad** | OAuth2, JWT, WebAuthn/FIDO2, Docker Secrets, detect-secrets, Checkov, Trivy |
+| **Automatización** | n8n, Telegram Bot API |
+| **Pruebas** | JUnit, Postman |
 
-**Tecnologías:** Python, PyTorch, Transformers, Ultralytics, SAM 3 / SAM2.1, OWLv2, Grounding DINO, YOLOE, Qwen3, Jupyter
+<div align="center">
 
----
+📬 ¿Te interesa algún proyecto? Escribime por [LinkedIn](https://www.linkedin.com/in/tomi-carrio73/) o a [tomicarrio73@gmail.com](mailto:tomicarrio73@gmail.com).
 
-### [IA - Dinosaurio con aprendizaje por refuerzo](./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
-Agente que aprende solo a jugar al juego del dinosaurio de Chrome, esquivando cactus y pájaros a partir de recompensas. Modela el juego como un entorno de aprendizaje por refuerzo con interfaz estilo Gymnasium, entrena un agente con Q-Learning y exploración ε-greedy, lo compara contra la tabla Q óptima e incluye una visualización en vivo del entrenamiento en HTML/JavaScript.
+</div>
 
-**Tecnologías:** Python, NumPy, Matplotlib, Q-Learning, Jupyter, HTML/JavaScript
-
----
-
-
-## 🎓 Contexto Académico
-
-Estos proyectos fueron desarrollados como trabajos prácticos de diferentes materias:
-- **Backend de Aplicaciones** - Agencias
-- **Diseño de Sistemas de Información** - BonVino  
-- **Desarrollo y Operaciones (DevOps)** - Proyectos Docker y GitLab CI/CD
-- **Inteligencia Artificial** - IA - Modelo para detectar objetos en imágenes
-- **Aprendizaje Automático** - IA - Dinosaurio con aprendizaje por refuerzo
-- **Seguridad en el Desarrollo de Software** - Banco (Seguridad), TPI-SDS-main
-
-## 🛠️ Tecnologías Principales
-
-- **Backend:** Java (Spring Boot), Python (Flask, FastAPI), Node.js (Express)
-- **Frontend:** React, Bootstrap 5
-- **Bases de Datos:** MySQL, SQLite
-- **DevOps:** Docker, Docker Compose, GitLab CI/CD, Nginx, Vercel
-- **Seguridad:** OAuth2, JWT, WebAuthn/FIDO2, Docker Secrets, Trivy, Checkov
-- **Automatización / IA:** n8n, Telegram Bot API, Groq SDK (LLM), PyTorch, SAM 3, OWLv2, YOLOE
-- **Testing:** JUnit, Postman, Requests
