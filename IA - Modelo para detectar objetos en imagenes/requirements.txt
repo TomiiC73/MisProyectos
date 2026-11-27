@@ -1,0 +1,14 @@
+# PyTorch se instala aparte, con la versión de CUDA de cada placa (ver README):
+#   RTX serie 50:        pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   RTX serie 20/30/40:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+transformers>=4.51   # Qwen3 (modo LLM) requiere >= 4.51
+ultralytics==8.4.163   # misma versión que instala la notebook
+pycocotools
+jsonschema>=4.18
+scipy
+pandas
+matplotlib
+pillow
+jupyter
+ipykernel
+nbstripout

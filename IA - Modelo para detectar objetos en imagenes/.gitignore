@@ -1,0 +1,19 @@
+# Datos de la competencia (cada integrante los baja de Kaggle)
+data/
+*.zip
+
+# Salidas locales de la notebook
+outputs/
+*.pt
+
+# Entornos y caches
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Configuración personal de Claude Code (la compartida es .claude/settings.json)
+.claude/settings.local.json
+
+# Codificador de texto que descarga YOLOE (ultralytics)
+mobileclip*.ts

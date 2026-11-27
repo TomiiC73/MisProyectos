@@ -1,0 +1,42 @@
+TPI IA 2026 — estructura de los datos
+Al crear una notebook desde la competencia, Kaggle monta esta fuente completa de datos. No es necesario utilizar Add Input para incorporar el dataset de desarrollo.
+
+Carpetas
+development/: 120 imágenes anotadas para EDA, experimentación, métricas locales y el benchmark de lenguaje.
+tpi_ia_2026_competition_public/: 60 imágenes de test sin anotaciones, vocabulario y metadatos propios de la competencia.
+tpi_2026_qa_public/: las 60 consignas del benchmark de lenguaje sobre 20 imágenes de desarrollo. Sus respuestas se integran en el SceneJSON del envío; no se entrega un archivo QA separado.
+En la raíz: scene_schema.json y sample_submission.csv, porque el envío combina imágenes de test y del benchmark de desarrollo.
+Formato del envío
+El submission.csv debe conservar exactamente las columnas image_id y SceneJSON y tener 80 filas: una por cada imagen de test y una por cada una de las 20 imágenes de desarrollo incluidas en questions_dev.jsonl.
+
+En las 20 filas de desarrollo, SceneJSON.questions contiene las respuestas del motor determinista y SceneJSON.questions_llm las respuestas del modo con LLM. En las filas de test ambos campos pueden omitirse o ser listas vacías.
+
+Las anotaciones privadas del test no forman parte de esta fuente y sólo son accesibles para la métrica de Kaggle.
+
+Dataset público original:
+
+https://www.kaggle.com/datasets/martingra/ds-comprension-visual-de-escenas
+
+Reglas de la competencia
+Estas reglas complementan el enunciado oficial del TPI IA 2026.
+
+1. Participación
+Cada grupo participa como un único equipo de Kaggle, con la composición registrada ante la cátedra. No se permite usar múltiples cuentas o equipos para aumentar los envíos.
+
+2. Modelos y recursos
+Se permiten modelos preentrenados, datasets y servicios públicos compatibles con sus licencias. Todo recurso externo debe declararse y la pipeline debe ser reproducible dentro de Kaggle, salvo autorización de la cátedra.
+
+3. Test y anotaciones
+Está prohibido buscar, reconstruir, descargar o usar anotaciones externas de las imágenes de test; identificar sus imágenes originales; etiquetarlas manualmente; o corregir predicciones caso por caso. Las predicciones deben salir automáticamente de la pipeline documentada.
+
+4. Entrega única
+El equipo entrega un único solution.csv con todas las filas de sample_submission.csv y las columnas image_id y SceneJSON. No se entrega qa_answers.jsonl ni ningún archivo QA separado. SceneJSON debe respetar scene_schema.json, incluyendo objetos, cajas, máscaras RLE, propiedades y relaciones.
+
+5. Preguntas y LLM
+Las respuestas deben estar embebidas en SceneJSON.questions y SceneJSON.questions_llm para las 20 imágenes de desarrollo del benchmark. Cada respuesta conserva question_id, valor normalizado, confianza y evidencia. El modo LLM agrega interpreted_query. El LLM no puede recibir la imagen ni las anotaciones: sólo el SceneJSON predicho. Conteos, filtros y relaciones se resuelven con código; la información no sustentada debe declararse como no respondible.
+
+6. Evaluación
+PipelineScore = 0,40 × F1_cajas + 0,35 × F1_máscaras + 0,15 × consistencia_estructurada + 0,10 × QA. QA combina exactitud de preguntas cerradas y un proxy reproducible para cobertura factual y evidencia de las respuestas LLM. El leaderboard público usa 40% de las filas y el privado 60%. El puntaje no reemplaza la evaluación de notebook, reporte y defensa.
+
+7. Reproducibilidad y convivencia
+El envío seleccionado debe corresponder a la notebook y el reporte entregados. La manipulación manual, la fabricación de resultados o la explotación deliberada de errores de la plataforma puede invalidar el trabajo. Se espera una interacción respetuosa y no se deben publicar soluciones completas ni información privada.
