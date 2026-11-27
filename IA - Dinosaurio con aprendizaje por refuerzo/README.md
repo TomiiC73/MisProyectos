@@ -6,12 +6,12 @@
 
 Trabajo práctico de **Aprendizaje Automático** · Licenciatura en Inteligencia Artificial · UTN FRC
 
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/NumPy-013243.svg?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
-<img src="https://img.shields.io/badge/Matplotlib-11557C.svg?style=flat-square&logo=python&logoColor=white" alt="Matplotlib"/>
-<img src="https://img.shields.io/badge/Jupyter-F37626.svg?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/HTML5-E34F26.svg?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/numpy-013243-820447.svg" alt="NumPy"/>
+<img src="../assets/badges/matplotlib-11557c-d92af9.svg" alt="Matplotlib"/>
+<img src="../assets/badges/jupyter-f37626-dac80a.svg" alt="Jupyter"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/html5-e34f26-15b450.svg" alt="HTML5"/>
 
 </div>
 

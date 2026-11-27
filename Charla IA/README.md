@@ -6,11 +6,11 @@
 
 Material de la charla **"Prompt Injection: cómo romper la IA"**
 
-<img src="https://img.shields.io/badge/Node.js-339933.svg?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-<img src="https://img.shields.io/badge/Express-000000.svg?style=flat-square&logo=express&logoColor=white" alt="Express"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Groq-F55036.svg?style=flat-square" alt="Groq"/>
-<img src="https://img.shields.io/badge/HTML5-E34F26.svg?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
+<img src="../assets/badges/node-js-339933-f9b48c.svg" alt="Node.js"/>
+<img src="../assets/badges/express-000000-5f6aaa.svg" alt="Express"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/groq-f55036-f98aea.svg" alt="Groq"/>
+<img src="../assets/badges/html5-e34f26-15b450.svg" alt="HTML5"/>
 
 </div>
 

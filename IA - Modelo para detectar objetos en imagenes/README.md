@@ -6,16 +6,16 @@
 
 Trabajo práctico integrador de **Inteligencia Artificial** · UTN FRC · competencia en Kaggle
 
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/PyTorch-EE4C2C.svg?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
-<img src="https://img.shields.io/badge/Hugging_Face-FFD21E.svg?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"/>
-<img src="https://img.shields.io/badge/Ultralytics-111F68.svg?style=flat-square&logo=ultralytics&logoColor=white" alt="Ultralytics"/>
-<img src="https://img.shields.io/badge/SAM-0467DF.svg?style=flat-square&logo=meta&logoColor=white" alt="SAM"/>
-<img src="https://img.shields.io/badge/OWLv2-4285F4.svg?style=flat-square&logo=google&logoColor=white" alt="OWLv2"/>
-<img src="https://img.shields.io/badge/Qwen3-615CED.svg?style=flat-square&logo=alibabacloud&logoColor=white" alt="Qwen3"/>
-<img src="https://img.shields.io/badge/JSON_Schema-000000.svg?style=flat-square&logo=json&logoColor=white" alt="JSON Schema"/>
-<img src="https://img.shields.io/badge/Jupyter-F37626.svg?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
-<img src="https://img.shields.io/badge/Kaggle-20BEFF.svg?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/pytorch-ee4c2c-237009.svg" alt="PyTorch"/>
+<img src="../assets/badges/hugging-face-ffd21e-12fc5a.svg" alt="Hugging Face"/>
+<img src="../assets/badges/ultralytics-111f68-0d1588.svg" alt="Ultralytics"/>
+<img src="../assets/badges/sam-0467df-3a16e3.svg" alt="SAM"/>
+<img src="../assets/badges/owlv2-4285f4-051190.svg" alt="OWLv2"/>
+<img src="../assets/badges/qwen3-615ced-57f6dc.svg" alt="Qwen3"/>
+<img src="../assets/badges/json-schema-000000-486f0b.svg" alt="JSON Schema"/>
+<img src="../assets/badges/jupyter-f37626-dac80a.svg" alt="Jupyter"/>
+<img src="../assets/badges/kaggle-20beff-4279a2.svg" alt="Kaggle"/>
 
 </div>
 

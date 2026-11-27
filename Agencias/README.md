@@ -6,16 +6,16 @@
 
 Trabajo práctico de **Backend de Aplicaciones** · UTN FRC
 
-<img src="https://img.shields.io/badge/Java-007396.svg?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-<img src="https://img.shields.io/badge/Spring_Boot-6DB33F.svg?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
-<img src="https://img.shields.io/badge/Spring_Cloud_Gateway-6DB33F.svg?style=flat-square&logo=spring&logoColor=white" alt="Spring Cloud Gateway"/>
-<img src="https://img.shields.io/badge/Spring_Security-6DB33F.svg?style=flat-square&logo=springsecurity&logoColor=white" alt="Spring Security"/>
-<img src="https://img.shields.io/badge/Hibernate-59666C.svg?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
-<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Keycloak-4D4D4D.svg?style=flat-square&logo=keycloak&logoColor=white" alt="Keycloak"/>
-<img src="https://img.shields.io/badge/OAuth2-EB5424.svg?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
-<img src="https://img.shields.io/badge/Maven-C71A36.svg?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven"/>
-<img src="https://img.shields.io/badge/Postman-FF6C37.svg?style=flat-square&logo=postman&logoColor=white" alt="Postman"/>
+<img src="../assets/badges/java-007396-d18759.svg" alt="Java"/>
+<img src="../assets/badges/spring-boot-6db33f-f0a2d3.svg" alt="Spring Boot"/>
+<img src="../assets/badges/spring-cloud-gateway-6db33f-c99a45.svg" alt="Spring Cloud Gateway"/>
+<img src="../assets/badges/spring-security-6db33f-048bb4.svg" alt="Spring Security"/>
+<img src="../assets/badges/hibernate-59666c-b7001d.svg" alt="Hibernate"/>
+<img src="../assets/badges/sqlite-003b57-6ca4bf.svg" alt="SQLite"/>
+<img src="../assets/badges/keycloak-4d4d4d-1f15f1.svg" alt="Keycloak"/>
+<img src="../assets/badges/oauth2-eb5424-61db45.svg" alt="OAuth2"/>
+<img src="../assets/badges/maven-c71a36-d81453.svg" alt="Maven"/>
+<img src="../assets/badges/postman-ff6c37-c8f069.svg" alt="Postman"/>
 
 </div>
 

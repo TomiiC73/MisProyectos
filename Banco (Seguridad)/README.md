@@ -6,15 +6,15 @@
 
 Trabajo práctico de **Seguridad en el Desarrollo de Software** · UTN FRC
 
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/OAuth2-EB5424.svg?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
-<img src="https://img.shields.io/badge/JWT-000000.svg?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
-<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Bootstrap-7952B3.svg?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-<img src="https://img.shields.io/badge/Linux-FCC624.svg?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/flask-000000-3763f2.svg" alt="Flask"/>
+<img src="../assets/badges/oauth2-eb5424-61db45.svg" alt="OAuth2"/>
+<img src="../assets/badges/jwt-000000-3615fe.svg" alt="JWT"/>
+<img src="../assets/badges/sqlite-003b57-6ca4bf.svg" alt="SQLite"/>
+<img src="../assets/badges/bootstrap-7952b3-5a6b19.svg" alt="Bootstrap"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
+<img src="../assets/badges/linux-fcc624-769939.svg" alt="Linux"/>
 
 </div>
 

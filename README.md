@@ -6,11 +6,11 @@
 
 Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
-<a href="https://github.com/TomiiC73"><img src="https://img.shields.io/badge/perfil-181717.svg?style=for-the-badge&logo=github&logoColor=white" alt="Perfil de GitHub"/></a>
-<a href="https://www.linkedin.com/in/tomi-carrio73/"><img src="https://img.shields.io/badge/linkedin-0A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:tomicarrio73@gmail.com"><img src="https://img.shields.io/badge/e--mail-D14836.svg?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/></a>
+<a href="https://github.com/TomiiC73"><img src="assets/badges/perfil-181717-acc82a.svg" alt="Perfil de GitHub"/></a>
+<a href="https://www.linkedin.com/in/tomi-carrio73/"><img src="assets/badges/linkedin-0a66c2-e0fc37.svg" alt="LinkedIn"/></a>
+<a href="mailto:tomicarrio73@gmail.com"><img src="assets/badges/e-mail-d14836-d667c5.svg" alt="E-mail"/></a>
 
-<img src="https://img.shields.io/badge/proyectos-12-1F5C99.svg?style=flat-square" alt="12 proyectos"/>
+<img src="assets/badges/proyectos-12-1f5c99-bfe709.svg" alt="12 proyectos"/>
 
 </div>
 
@@ -41,18 +41,17 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
-  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"/>
-  <img src="https://img.shields.io/badge/Ultralytics-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="Ultralytics"/>
-  <img src="https://img.shields.io/badge/SAM-0467DF?style=flat-square&logo=meta&logoColor=white" alt="SAM"/>
-  <img src="https://img.shields.io/badge/OWLv2-4285F4?style=flat-square&logo=google&logoColor=white" alt="OWLv2"/>
-  <img src="https://img.shields.io/badge/Qwen3-615CED?style=flat-square&logo=alibabacloud&logoColor=white" alt="Qwen3"/>
-  <img src="https://img.shields.io/badge/JSON%20Schema-000000?style=flat-square&logo=json&logoColor=white" alt="JSON Schema"/>
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/pytorch-ee4c2c-5a32af.svg" alt="PyTorch"/>
+  <img src="assets/badges/hugging-face-ffd21e-3efd8f.svg" alt="Hugging Face"/>
+  <img src="assets/badges/ultralytics-111f68-8dfc96.svg" alt="Ultralytics"/>
+  <img src="assets/badges/sam-0467df-525284.svg" alt="SAM"/>
+  <img src="assets/badges/owlv2-4285f4-73f2f0.svg" alt="OWLv2"/>
+  <img src="assets/badges/qwen3-615ced-b5bd31.svg" alt="Qwen3"/>
+  <img src="assets/badges/json-schema-000000-92b70c.svg" alt="JSON Schema"/>
+  <img src="assets/badges/jupyter-f37626-26cb7c.svg" alt="Jupyter"/>
 </p>
 
-<p><a href="./IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🦖 Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome](./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
 
@@ -64,14 +63,13 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
-  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=python&logoColor=white" alt="Matplotlib"/>
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
-  <img src="https://img.shields.io/badge/HTML%2FJS-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML/JS"/>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/numpy-013243-c2eaea.svg" alt="NumPy"/>
+  <img src="assets/badges/matplotlib-11557c-692df8.svg" alt="Matplotlib"/>
+  <img src="assets/badges/jupyter-f37626-26cb7c.svg" alt="Jupyter"/>
+  <img src="assets/badges/html-js-e34f26-0d929e.svg" alt="HTML/JS"/>
 </p>
 
-<p><a href="./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🎤 Laboratorio de Prompt Injection](./Charla%20IA)
 
@@ -82,13 +80,12 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express"/>
-  <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square&logo=groq&logoColor=white" alt="Groq"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="assets/badges/node-js-339933-83689d.svg" alt="Node.js"/>
+  <img src="assets/badges/express-000000-5c9c03.svg" alt="Express"/>
+  <img src="assets/badges/groq-f55036-d70b45.svg" alt="Groq"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
 </p>
 
-<p><a href="./Charla%20IA"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
@@ -105,17 +102,16 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-  <img src="https://img.shields.io/badge/WebAuthn%20%2F%20FIDO2-3B5998?style=flat-square&logo=fidoalliance&logoColor=white" alt="WebAuthn / FIDO2"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
-  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/flask-000000-5e6e84.svg" alt="Flask"/>
+  <img src="assets/badges/webauthn-fido2-3b5998-33ae47.svg" alt="WebAuthn / FIDO2"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
+  <img src="assets/badges/sqlite-003b57-3f1f88.svg" alt="SQLite"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+  <img src="assets/badges/azure-0078d4-1d8c45.svg" alt="Azure"/>
+  <img src="assets/badges/vercel-000000-a7960c.svg" alt="Vercel"/>
 </p>
 
-<p><a href="./HackerTech%20-%20UTNFRC"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [💣 Escape Room HackerTech](./EscapeRoomHackerTech%20-%20UTNFRC)
 
@@ -126,13 +122,12 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/flask-000000-5e6e84.svg" alt="Flask"/>
+  <img src="assets/badges/sqlite-003b57-3f1f88.svg" alt="SQLite"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
 </p>
 
-<p><a href="./EscapeRoomHackerTech%20-%20UTNFRC"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🕵️ Banco Vulnerable para Práctica de Pentesting](./Banco%20%28Seguridad%29)
 
@@ -144,16 +139,15 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-  <img src="https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
-  <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/flask-000000-5e6e84.svg" alt="Flask"/>
+  <img src="assets/badges/oauth2-eb5424-393ef1.svg" alt="OAuth2"/>
+  <img src="assets/badges/jwt-000000-dc6a5b.svg" alt="JWT"/>
+  <img src="assets/badges/sqlite-003b57-3f1f88.svg" alt="SQLite"/>
+  <img src="assets/badges/bootstrap-7952b3-8eeeef.svg" alt="Bootstrap"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
 </p>
 
-<p><a href="./Banco%20%28Seguridad%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
@@ -169,18 +163,17 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab CI/CD"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
-  <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
-  <img src="https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=aqua&logoColor=white" alt="Trivy"/>
-  <img src="https://img.shields.io/badge/Checkov-6C2BD9?style=flat-square" alt="Checkov"/>
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="assets/badges/gitlab-ci-cd-fc6d26-adcac4.svg" alt="GitLab CI/CD"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+  <img src="assets/badges/docker-compose-2496ed-ff5796.svg" alt="Docker Compose"/>
+  <img src="assets/badges/nginx-009639-f30dc4.svg" alt="Nginx"/>
+  <img src="assets/badges/trivy-1904da-c25ab6.svg" alt="Trivy"/>
+  <img src="assets/badges/checkov-6c2bd9-ae0aca.svg" alt="Checkov"/>
+  <img src="assets/badges/react-20232a-b5a018.svg" alt="React"/>
+  <img src="assets/badges/flask-000000-5e6e84.svg" alt="Flask"/>
+  <img src="assets/badges/fastapi-009688-9f52d9.svg" alt="FastAPI"/>
 </p>
 
-<p><a href="./DevOps%20%28Gitlab%20CI-CD%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🐳 Aplicación de Microservicios Dockerizada](./DevOps%20%28Docker%29)
 
@@ -191,16 +184,15 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+  <img src="assets/badges/docker-compose-2496ed-ff5796.svg" alt="Docker Compose"/>
+  <img src="assets/badges/react-20232a-b5a018.svg" alt="React"/>
+  <img src="assets/badges/flask-000000-5e6e84.svg" alt="Flask"/>
+  <img src="assets/badges/fastapi-009688-9f52d9.svg" alt="FastAPI"/>
+  <img src="assets/badges/mysql-4479a1-bd4013.svg" alt="MySQL"/>
+  <img src="assets/badges/nginx-009639-f30dc4.svg" alt="Nginx"/>
 </p>
 
-<p><a href="./DevOps%20%28Docker%29"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
@@ -216,16 +208,15 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
-  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
-  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
+  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
+  <img src="assets/badges/ollama-000000-e79cad.svg" alt="Ollama"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+  <img src="assets/badges/azure-0078d4-1d8c45.svg" alt="Azure"/>
+  <img src="assets/badges/linux-fcc624-f9875a.svg" alt="Linux"/>
+  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
 </p>
 
-<p><a href="./Proyectos%20n8n/aeropuertos-cierre-rampa-n8n"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🎮 Trivia en Vivo por Telegram (n8n)](./Proyectos%20n8n/trivia-telegram-n8n)
 
@@ -237,13 +228,12 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
-  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
+  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
+  <img src="assets/badges/node-js-339933-83689d.svg" alt="Node.js"/>
 </p>
 
-<p><a href="./Proyectos%20n8n/trivia-telegram-n8n"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 
@@ -258,16 +248,15 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
-  <img src="https://img.shields.io/badge/Spring%20Cloud%20Gateway-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring Cloud Gateway"/>
-  <img src="https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white" alt="OAuth2"/>
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white" alt="Postman"/>
+  <img src="assets/badges/java-007396-ee935b.svg" alt="Java"/>
+  <img src="assets/badges/spring-boot-6db33f-4ad68c.svg" alt="Spring Boot"/>
+  <img src="assets/badges/spring-cloud-gateway-6db33f-852ce5.svg" alt="Spring Cloud Gateway"/>
+  <img src="assets/badges/hibernate-59666c-3b1134.svg" alt="Hibernate"/>
+  <img src="assets/badges/mysql-4479a1-bd4013.svg" alt="MySQL"/>
+  <img src="assets/badges/oauth2-eb5424-393ef1.svg" alt="OAuth2"/>
+  <img src="assets/badges/postman-ff6c37-974243.svg" alt="Postman"/>
 </p>
 
-<p><a href="./Agencias"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ### [🍷 BonVino – Ranking de Vinos](./BonVino)
 
@@ -278,14 +267,13 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </ul>
 
 <p>
-  <img src="https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-  <img src="https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="assets/badges/java-007396-ee935b.svg" alt="Java"/>
+  <img src="assets/badges/spring-boot-6db33f-4ad68c.svg" alt="Spring Boot"/>
+  <img src="assets/badges/react-20232a-b5a018.svg" alt="React"/>
+  <img src="assets/badges/hibernate-59666c-3b1134.svg" alt="Hibernate"/>
+  <img src="assets/badges/mysql-4479a1-bd4013.svg" alt="MySQL"/>
 </p>
 
-<p><a href="./BonVino"><img src="https://img.shields.io/badge/ver_codigo-1F5C99.svg?style=for-the-badge&logo=github&logoColor=white" alt="Ver código"/></a></p>
 
 ---
 

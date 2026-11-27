@@ -6,15 +6,15 @@
 
 Trabajo práctico integrador de **Diseño de Sistemas de Información** · UTN FRC
 
-<img src="https://img.shields.io/badge/Java-007396.svg?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-<img src="https://img.shields.io/badge/Spring_Boot-6DB33F.svg?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
-<img src="https://img.shields.io/badge/Hibernate-59666C.svg?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate"/>
-<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/React-20232A.svg?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Apache_POI-D22128.svg?style=flat-square&logo=apache&logoColor=white" alt="Apache POI"/>
-<img src="https://img.shields.io/badge/iText-1E90FF.svg?style=flat-square" alt="iText"/>
-<img src="https://img.shields.io/badge/Maven-C71A36.svg?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven"/>
+<img src="../assets/badges/java-007396-d18759.svg" alt="Java"/>
+<img src="../assets/badges/spring-boot-6db33f-f0a2d3.svg" alt="Spring Boot"/>
+<img src="../assets/badges/hibernate-59666c-b7001d.svg" alt="Hibernate"/>
+<img src="../assets/badges/sqlite-003b57-6ca4bf.svg" alt="SQLite"/>
+<img src="../assets/badges/react-20232a-a1a64a.svg" alt="React"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/apache-poi-d22128-d06883.svg" alt="Apache POI"/>
+<img src="../assets/badges/itext-1e90ff-41bde0.svg" alt="iText"/>
+<img src="../assets/badges/maven-c71a36-d81453.svg" alt="Maven"/>
 
 </div>
 

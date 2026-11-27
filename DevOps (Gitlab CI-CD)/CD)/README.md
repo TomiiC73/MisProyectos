@@ -6,19 +6,19 @@
 
 Trabajo práctico de **Desarrollo y Operaciones (DevOps)** · UTN FRC
 
-<img src="https://img.shields.io/badge/GitLab_CI-FC6D26.svg?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab CI"/>
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-<img src="https://img.shields.io/badge/Docker_Compose-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
-<img src="https://img.shields.io/badge/Nginx-009639.svg?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
-<img src="https://img.shields.io/badge/detect--secrets-4B4B4B.svg?style=flat-square" alt="detect-secrets"/>
-<img src="https://img.shields.io/badge/ESLint-4B32C3.svg?style=flat-square&logo=eslint&logoColor=white" alt="ESLint"/>
-<img src="https://img.shields.io/badge/hadolint-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="hadolint"/>
-<img src="https://img.shields.io/badge/Checkov-6C2BD9.svg?style=flat-square" alt="Checkov"/>
-<img src="https://img.shields.io/badge/Trivy-1904DA.svg?style=flat-square&logo=aqua&logoColor=white" alt="Trivy"/>
-<img src="https://img.shields.io/badge/React-20232A.svg?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/FastAPI-009688.svg?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-<img src="https://img.shields.io/badge/MySQL-4479A1.svg?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
+<img src="../../assets/badges/gitlab-ci-fc6d26-da0714.svg" alt="GitLab CI"/>
+<img src="../../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
+<img src="../../assets/badges/docker-compose-2496ed-c30922.svg" alt="Docker Compose"/>
+<img src="../../assets/badges/nginx-009639-83ad8a.svg" alt="Nginx"/>
+<img src="../../assets/badges/detect-secrets-4b4b4b-6ea864.svg" alt="detect-secrets"/>
+<img src="../../assets/badges/eslint-4b32c3-c2449c.svg" alt="ESLint"/>
+<img src="../../assets/badges/hadolint-2496ed-886ef3.svg" alt="hadolint"/>
+<img src="../../assets/badges/checkov-6c2bd9-b1acaf.svg" alt="Checkov"/>
+<img src="../../assets/badges/trivy-1904da-2b1d95.svg" alt="Trivy"/>
+<img src="../../assets/badges/react-20232a-a1a64a.svg" alt="React"/>
+<img src="../../assets/badges/flask-000000-3763f2.svg" alt="Flask"/>
+<img src="../../assets/badges/fastapi-009688-50a159.svg" alt="FastAPI"/>
+<img src="../../assets/badges/mysql-4479a1-9d1b44.svg" alt="MySQL"/>
 
 </div>
 

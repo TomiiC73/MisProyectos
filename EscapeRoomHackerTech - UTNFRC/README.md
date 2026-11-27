@@ -6,13 +6,13 @@
 
 Primera versión de HackerBank para el evento **Hackertech · UTN FRC**
 
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/OpenCV-5C3EE8.svg?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/>
-<img src="https://img.shields.io/badge/NumPy-013243.svg?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
-<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/flask-000000-3763f2.svg" alt="Flask"/>
+<img src="../assets/badges/opencv-5c3ee8-1b954e.svg" alt="OpenCV"/>
+<img src="../assets/badges/numpy-013243-820447.svg" alt="NumPy"/>
+<img src="../assets/badges/sqlite-003b57-6ca4bf.svg" alt="SQLite"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
 
 </div>
 

@@ -6,17 +6,17 @@
 
 Demo técnica de automatización · n8n autohospedado en Azure
 
-<img src="https://img.shields.io/badge/n8n-EA4B71.svg?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Ollama-000000.svg?style=flat-square&logo=ollama&logoColor=white" alt="Ollama"/>
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-<img src="https://img.shields.io/badge/Azure-0078D4.svg?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
-<img src="https://img.shields.io/badge/Linux-FCC624.svg?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
-<img src="https://img.shields.io/badge/Telegram-26A5E4.svg?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
-<img src="https://img.shields.io/badge/Trello-0052CC.svg?style=flat-square&logo=trello&logoColor=white" alt="Trello"/>
-<img src="https://img.shields.io/badge/Gotenberg-3A3A3A.svg?style=flat-square" alt="Gotenberg"/>
-<img src="https://img.shields.io/badge/OpenWeatherMap-EB6E4B.svg?style=flat-square" alt="OpenWeatherMap"/>
-<img src="https://img.shields.io/badge/AviationStack-1F5C99.svg?style=flat-square" alt="AviationStack"/>
+<img src="../../assets/badges/n8n-ea4b71-70cf23.svg" alt="n8n"/>
+<img src="../../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../../assets/badges/ollama-000000-db025e.svg" alt="Ollama"/>
+<img src="../../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
+<img src="../../assets/badges/azure-0078d4-297c25.svg" alt="Azure"/>
+<img src="../../assets/badges/linux-fcc624-769939.svg" alt="Linux"/>
+<img src="../../assets/badges/telegram-26a5e4-07e700.svg" alt="Telegram"/>
+<img src="../../assets/badges/trello-0052cc-17bf01.svg" alt="Trello"/>
+<img src="../../assets/badges/gotenberg-3a3a3a-84141e.svg" alt="Gotenberg"/>
+<img src="../../assets/badges/openweathermap-eb6e4b-bf3b9a.svg" alt="OpenWeatherMap"/>
+<img src="../../assets/badges/aviationstack-1f5c99-365be7.svg" alt="AviationStack"/>
 
 </div>
 

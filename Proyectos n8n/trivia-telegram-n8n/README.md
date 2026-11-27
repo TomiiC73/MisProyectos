@@ -6,10 +6,10 @@
 
 Demo en vivo de automatización · n8n Cloud
 
-<img src="https://img.shields.io/badge/n8n-EA4B71.svg?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/>
-<img src="https://img.shields.io/badge/Telegram-26A5E4.svg?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Node.js-339933.svg?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+<img src="../../assets/badges/n8n-ea4b71-70cf23.svg" alt="n8n"/>
+<img src="../../assets/badges/telegram-26a5e4-07e700.svg" alt="Telegram"/>
+<img src="../../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../../assets/badges/node-js-339933-f9b48c.svg" alt="Node.js"/>
 
 </div>
 

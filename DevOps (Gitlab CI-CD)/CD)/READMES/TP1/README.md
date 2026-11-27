@@ -2,13 +2,13 @@
 
 ## Dockerización Segura y Docker Compose
 
-[![Docker](https://img.shields.io/badge/Docker-Ready-blue?logo=docker)](https://www.docker.com/)
-[![React](https://img.shields.io/badge/React-18-61dafb?logo=react)](https://reactjs.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.0-green?logo=flask)](https://flask.palletsprojects.com/)
-[![MySQL](https://img.shields.io/badge/MySQL-9.4-orange?logo=mysql)](https://www.mysql.com/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Nginx](https://img.shields.io/badge/Nginx-1.25-green?logo=nginx)](https://nginx.org/)
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
+[![Docker](../../../../assets/badges/docker-ready-blue-4a2b32.svg)](https://www.docker.com/)
+[![React](../../../../assets/badges/react-18-61dafb-0437b2.svg)](https://reactjs.org/)
+[![Flask](../../../../assets/badges/flask-3-0-green-c750df.svg)](https://flask.palletsprojects.com/)
+[![MySQL](../../../../assets/badges/mysql-9-4-orange-b79a44.svg)](https://www.mysql.com/)
+[![FastAPI](../../../../assets/badges/fastapi-0-115-009688-2fc9d3.svg)](https://fastapi.tiangolo.com/)
+[![Nginx](../../../../assets/badges/nginx-1-25-green-c21bab.svg)](https://nginx.org/)
+[![Python](../../../../assets/badges/python-3-11-blue-a402af.svg)](https://www.python.org/)
 
 Aplicación de gestión de tareas completamente dockerizada con **énfasis en seguridad y gestión de secretos**, desarrollada como trabajo práctico de la materia DevOps. Implementa arquitectura de microservicios con prácticas de seguridad para simular escenarios reales de producción.
 
@@ -58,7 +58,7 @@ git clone <url-del-repositorio>
 cd trabajo-practico-grupo-01
 
 # Construir y ejecutar todos los servicios
-./deploy.sh [![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?logo=mysql)](https://www.mysql.com/)| **Base de Datos** | MySQL 8.0 | :3306 | Persistencia de datos |
+./deploy.sh [![MySQL](../../../../assets/badges/mysql-8-0-orange-d360c1.svg)](https://www.mysql.com/)| **Base de Datos** | MySQL 8.0 | :3306 | Persistencia de datos |
 
 # La aplicación estará disponible en:
 # - Frontend: http://localhost (puerto 80)

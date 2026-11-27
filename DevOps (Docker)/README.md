@@ -6,15 +6,15 @@
 
 Trabajo práctico de **Desarrollo y Operaciones (DevOps)** · UTN FRC
 
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-<img src="https://img.shields.io/badge/Docker_Compose-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
-<img src="https://img.shields.io/badge/React-20232A.svg?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/FastAPI-009688.svg?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-<img src="https://img.shields.io/badge/MySQL-4479A1.svg?style=flat-square&logo=mysql&logoColor=white" alt="MySQL"/>
-<img src="https://img.shields.io/badge/Nginx-009639.svg?style=flat-square&logo=nginx&logoColor=white" alt="Nginx"/>
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Bash-4EAA25.svg?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"/>
+<img src="../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
+<img src="../assets/badges/docker-compose-2496ed-c30922.svg" alt="Docker Compose"/>
+<img src="../assets/badges/react-20232a-a1a64a.svg" alt="React"/>
+<img src="../assets/badges/flask-000000-3763f2.svg" alt="Flask"/>
+<img src="../assets/badges/fastapi-009688-50a159.svg" alt="FastAPI"/>
+<img src="../assets/badges/mysql-4479a1-9d1b44.svg" alt="MySQL"/>
+<img src="../assets/badges/nginx-009639-83ad8a.svg" alt="Nginx"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/bash-4eaa25-63614d.svg" alt="Bash"/>
 
 </div>
 

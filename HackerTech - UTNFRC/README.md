@@ -6,14 +6,14 @@
 
 Laboratorio de seguridad para el evento **Hackertech · UTN FRC**
 
-<img src="https://img.shields.io/badge/Python-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Flask-000000.svg?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
-<img src="https://img.shields.io/badge/WebAuthn_FIDO2-3B5998.svg?style=flat-square&logo=fidoalliance&logoColor=white" alt="WebAuthn FIDO2"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/SQLite-003B57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Docker-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-<img src="https://img.shields.io/badge/Azure-0078D4.svg?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure"/>
-<img src="https://img.shields.io/badge/Vercel-000000.svg?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
+<img src="../assets/badges/python-3776ab-12b5da.svg" alt="Python"/>
+<img src="../assets/badges/flask-000000-3763f2.svg" alt="Flask"/>
+<img src="../assets/badges/webauthn-fido2-3b5998-ec3f6b.svg" alt="WebAuthn FIDO2"/>
+<img src="../assets/badges/javascript-f7df1e-bd9098.svg" alt="JavaScript"/>
+<img src="../assets/badges/sqlite-003b57-6ca4bf.svg" alt="SQLite"/>
+<img src="../assets/badges/docker-2496ed-f4ed56.svg" alt="Docker"/>
+<img src="../assets/badges/azure-0078d4-297c25.svg" alt="Azure"/>
+<img src="../assets/badges/vercel-000000-dc60c8.svg" alt="Vercel"/>
 
 </div>
 
