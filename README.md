@@ -10,7 +10,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 <a href="https://www.linkedin.com/in/tomi-carrio73/"><img src="assets/badges/linkedin-0a66c2-e0fc37.svg" alt="LinkedIn"/></a>
 <a href="mailto:tomicarrio73@gmail.com"><img src="assets/badges/e-mail-d14836-d667c5.svg" alt="E-mail"/></a>
 
-<img src="assets/badges/proyectos-12-1f5c99-bfe709.svg" alt="12 proyectos"/>
+<img src="assets/badges/proyectos-14-1f5c99.svg" alt="14 proyectos"/>
 
 </div>
 
@@ -18,7 +18,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 ## 📑 Índice
 
-- [🤖 Inteligencia Artificial](#ia) · 3 proyectos
+- [🤖 Inteligencia Artificial](#ia) · 5 proyectos
 - [🔐 Ciberseguridad](#ciberseguridad) · 3 proyectos
 - [⚙️ DevOps](#devops) · 2 proyectos
 - [🔁 Automatización](#automatizacion) · 2 proyectos
@@ -68,6 +68,38 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
   <img src="assets/badges/matplotlib-11557c-692df8.svg" alt="Matplotlib"/>
   <img src="assets/badges/jupyter-f37626-26cb7c.svg" alt="Jupyter"/>
   <img src="assets/badges/html-js-e34f26-0d929e.svg" alt="HTML/JS"/>
+</p>
+
+
+### [💬 Detección de Toxicidad en Redes Sociales](./IA%20-%20PLN%20para%20detectar%20comentarios%20toxicos)
+
+<p>Clasificación de comentarios en español como <b>no tóxicos, agresivos o discurso de odio</b>, comparando PLN clásico contra embeddings de un <b>Transformer</b>.</p>
+
+<ul>
+  <li>Dos ramas comparadas: <b>TF-IDF</b> con lematización y <b>embeddings SBERT</b> sobre el texto completo, con Naive Bayes y Regresión Logística.</li>
+  <li>Evaluación con clases desbalanceadas (<b>Macro F1</b> frente a exactitud), detección de <b>fuga de datos</b> por duplicados y auditoría lingüística con AntConc.</li>
+</ul>
+
+<p>
+  <img src="assets/badges/orange-f7931e.svg" alt="Orange"/>
+  <img src="assets/badges/sbert-ff6f00.svg" alt="SBERT"/>
+  <img src="assets/badges/voyant-tools-5b8c3e.svg" alt="Voyant Tools"/>
+  <img src="assets/badges/antconc-7a3e9d.svg" alt="AntConc"/>
+</p>
+
+
+### [🪙 Inspección Metrológica de Monedas con Visión Artificial](./IA%20-%20Vision%20artificial%20para%20medir%20monedas)
+
+<p>Pipeline clásico de procesamiento de imágenes que <b>cuenta y mide monedas</b> en una foto con iluminación despareja y monedas que se tocan: <b>12 de 12</b> detectadas.</p>
+
+<ul>
+  <li>Diagnóstico del histograma y del ruido, filtro Gaussiano, <b>CLAHE</b>, umbral de <b>Otsu</b>, morfología y <b>Watershed</b>.</li>
+  <li>Cada parámetro justificado contra alternativas medidas (mediana, ecualización global, umbrales manuales).</li>
+</ul>
+
+<p>
+  <img src="assets/badges/fiji-2b6cb0.svg" alt="Fiji"/>
+  <img src="assets/badges/imagej-00508f.svg" alt="ImageJ"/>
 </p>
 
 
@@ -283,6 +315,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 |---|---|
 | **Inteligencia Artificial** | Detección y Comprensión de Objetos en Imágenes |
 | **Aprendizaje Automático** | Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome |
+| **Visión Artificial y Lenguaje Natural** | Detección de Toxicidad en Redes Sociales · Inspección Metrológica de Monedas |
 | **Seguridad en el Desarrollo de Software** | Banco Vulnerable para Práctica de Pentesting |
 | **Desarrollo y Operaciones (DevOps)** | Aplicación de Microservicios Dockerizada · Pipeline CI/CD con Seguridad Automatizada |
 | **Backend de Aplicaciones** | Agencias |
@@ -298,7 +331,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 | **Backend** | Spring Boot, Spring Cloud Gateway, JPA/Hibernate, Flask, FastAPI, Node.js, Express |
 | **Frontend** | React, Bootstrap |
 | **Bases de datos** | MySQL, SQLite |
-| **IA y datos** | PyTorch, Hugging Face Transformers, Ultralytics, SAM, OWLv2, Grounding DINO, YOLOE, Qwen3, Groq, Ollama, NumPy, Matplotlib, Jupyter |
+| **IA y datos** | PyTorch, Hugging Face Transformers, Ultralytics, SAM, OWLv2, Grounding DINO, YOLOE, Qwen3, Groq, Ollama, NumPy, Matplotlib, Jupyter, SBERT, Orange, Fiji/ImageJ, Voyant Tools, AntConc |
 | **DevOps y cloud** | Docker, Docker Compose, GitLab CI/CD, Nginx, Azure, Vercel |
 | **Seguridad** | OAuth2, JWT, WebAuthn/FIDO2, Docker Secrets, detect-secrets, Checkov, Trivy |
 | **Automatización** | n8n, Telegram Bot API |
