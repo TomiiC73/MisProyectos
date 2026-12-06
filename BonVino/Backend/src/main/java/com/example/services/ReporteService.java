@@ -51,7 +51,7 @@ public class ReporteService {
         boolean confirmacion = interfazRankingVinos.tomarConfirmacionGeneracionReporte(inputDTO.getConfirmacion());
         gestorRankingVinos.tomarConfirmacionGenerarReporte(confirmacion);
 
-        List<String[]> vinosFiltrados = gestorRankingVinos.buscarVinosConReseñaEnPeriodo(arregloDeVinos, new LocalDate[]{fechaDesde, fechaHasta});
+        List<String[]> vinosFiltrados = gestorRankingVinos.buscarVinosConReseñaEnPeriodo(arregloDeVinos, new LocalDate[]{fechaDesde, fechaHasta}, tipoReseña);
         List<String[]> vinosOrdenados = gestorRankingVinos.ordenarVinos(vinosFiltrados);
 
         if ("excel".equals(tipoVisualizacion)) {

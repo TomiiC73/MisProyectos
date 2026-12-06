@@ -77,12 +77,16 @@ public class GestorRankingVinos implements IAgregado {
     }
 
     public Double calcularPorcentajeDeSomelierEnPeriodo(LocalDate[] fechas, Vino vino) {
+        return calcularPromedioEnPeriodo(fechas, vino, null);
+    }
+
+    public Double calcularPromedioEnPeriodo(LocalDate[] fechas, Vino vino, String tipoReseña) {
         Double acumulador = 0.0;
         int contador = 0;
         LocalDate fechaDesde = fechas[0];
         LocalDate fechaHasta = fechas[1];
 
-        Double promedio = vino.calcularPromedioEnPeriodo(fechaDesde, fechaHasta, this.tipoReseñaSeleccionada);
+        Double promedio = vino.calcularPromedioEnPeriodo(fechaDesde, fechaHasta, tipoReseña);
 
         if (promedio != null) {
             acumulador += promedio;
@@ -95,6 +99,12 @@ public class GestorRankingVinos implements IAgregado {
     }
     
     public List<String[]> buscarVinosConReseñaEnPeriodo(Vino[] vinos, LocalDate[] filtros) {
+        return buscarVinosConReseñaEnPeriodo(vinos, filtros, null);
+    }
+
+    // El tipo de reseña llega por parametro: este componente es un singleton y sus campos
+    // los pisarian dos pedidos simultaneos.
+    public List<String[]> buscarVinosConReseñaEnPeriodo(Vino[] vinos, LocalDate[] filtros, String tipoReseña) {
         IIterador iteradorVinos = this.crearIterador(vinos, filtros);
         iteradorVinos.primero();
 
@@ -104,10 +114,10 @@ public class GestorRankingVinos implements IAgregado {
         while (!iteradorVinos.haTerminado()) {
             Vino vino = (Vino) iteradorVinos.actual();
 
-            if (iteradorVinos.cumpleFiltro(vino, filtros) && vino.tenesReseñasEnPeriodo(filtros, this.tipoReseñaSeleccionada)) {
+            if (iteradorVinos.cumpleFiltro(vino, filtros) && vino.tenesReseñasEnPeriodo(filtros, tipoReseña)) {
                 String[] infoVino = new String[7]; // Array para almacenar los datos
                 infoVino[0] = vino.getNombre();
-                infoVino[1] = String.valueOf(this.calcularPorcentajeDeSomelierEnPeriodo(filtros, vino));
+                infoVino[1] = String.valueOf(this.calcularPromedioEnPeriodo(filtros, vino, tipoReseña));
                 infoVino[2] = String.valueOf(vino.getPrecio());
                 infoVino[3] = vino.getBodega().getNombre();
                 infoVino[4] = vino.getVarietal().getDescripcion();
@@ -123,7 +133,11 @@ public class GestorRankingVinos implements IAgregado {
     }
 
     public List<String[]> ordenarVinos(List<String[]> vinos) {
-        vinos.sort((a, b) -> Double.compare(Double.parseDouble(b[1]), Double.parseDouble(a[1])));
+        // Mayor promedio primero; ante un empate, orden alfabetico por nombre (resultado estable)
+        vinos.sort((a, b) -> {
+            int porPromedio = Double.compare(Double.parseDouble(b[1]), Double.parseDouble(a[1]));
+            return porPromedio != 0 ? porPromedio : a[0].compareToIgnoreCase(b[0]);
+        });
 
         if (vinos.size() > 10) {
             vinos = vinos.subList(0, 10);
