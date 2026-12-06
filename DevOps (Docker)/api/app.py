@@ -7,7 +7,8 @@ import os
 load_dotenv()
 
 app = Flask(__name__)  # Inicializamos la aplicación Flask
-CORS(app)  # Habilitamos CORS para permitir peticiones desde clientes externos
+# CORS solo para los origenes configurados (CORS_ORIGINS, separados por coma); antes era abierto
+CORS(app, origins=[o.strip() for o in os.getenv('CORS_ORIGINS', 'http://localhost:3000,http://localhost').split(',') if o.strip()])
 
 # Configurar Flask con variables de entorno y secrets
 secret_key_file = os.getenv('SECRET_KEY_FILE')

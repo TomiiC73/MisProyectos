@@ -29,16 +29,18 @@ RUN mkdir -p /usr/share/nginx/html \
     && chmod -R 644 /etc/nginx/nginx.conf \
     && rm -rf /var/cache/apk/*
 
-# Debemos usar el usuario 'nginx' para el CMD
-# ya que el proceso principal de Nginx está diseñado para correr con este usuario
-# para funcionar correctamente y con permisos limitados
-# USER nginx
+# Sin root: el pid va a /tmp, la configuracion generada queda escribible por 'nginx'
+# y se escucha en un puerto sin privilegios (8080; el compose publica 80:8080)
+RUN sed -i 's#/run/nginx.pid#/tmp/nginx.pid#' /etc/nginx/nginx.conf \
+    && chown -R nginx:nginx /etc/nginx/conf.d /usr/share/nginx/html
+ENV NGINX_PORT=8080
+USER nginx
 
 # Exponer puerto
-EXPOSE 80
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
-    CMD curl -f http://localhost/health || exit 1
+    CMD curl -f http://localhost:8080/health || exit 1
 
 # Comando de inicio
 CMD ["/entrypoint.sh"]

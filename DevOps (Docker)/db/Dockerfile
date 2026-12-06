@@ -17,3 +17,6 @@ HEALTHCHECK --interval=30s --timeout=20s --retries=10 \
 
 # Persistencia de datos
 VOLUME ["/var/lib/mysql"]
+
+# Sin root: el volumen nombrado hereda el dueno mysql de /var/lib/mysql
+USER mysql
