@@ -12,6 +12,7 @@ import ar.edu.utn.frc.backend.entities.Vehiculo;
 import ar.edu.utn.frc.backend.repositorios.EmpleadoRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PosicionRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PruebaRepositorio;
+import java.util.List;
 import java.util.Optional;
 import ar.edu.utn.frc.backend.repositorios.VehiculoRepositorio;
 import lombok.extern.slf4j.Slf4j;
@@ -117,6 +118,22 @@ public class PosicionService {
         }
     }
 
+    // true si el punto está en una zona restringida o fuera del radio de la agencia
+    private boolean fueraDeLimites(Coordenada punto, Zona zonas, DTOPosicionAPI dtoPosicionAPI) {
+        if (zonas.verificarPunto(punto)) {
+            return true;
+        }
+        DTOCoordenada agencia = dtoPosicionAPI.getCoordenadasAgencia();
+        Double radioAdmitidoKm = dtoPosicionAPI.getRadioAdmitidoKm();
+        if (agencia == null || radioAdmitidoKm == null) {
+            // Sin configuración de la agencia no se puede medir el radio: no se alerta por radio
+            log.info("Sin coordenadas o radio de la agencia: no se evalúa el radio.");
+            return false;
+        }
+        Coordenada coordenadasAgencia = new Coordenada(agencia.getLatitud(), agencia.getLongitud());
+        return ObtenerDistancia.calcularDistancia(coordenadasAgencia, punto) > radioAdmitidoKm;
+    }
+
     public boolean verificarPunto(Posicion posicion, DTOPosicionAPI dtoPosicionAPI, Long vehiculoId) {
         Coordenada punto = new Coordenada(posicion.getLatitud(), posicion.getLongitud());
         // Solo se evalúan vehículos con una prueba en curso; si no hay, no hay incidente que registrar
@@ -125,46 +142,35 @@ public class PosicionService {
             log.info("El vehículo {} no está en una prueba: no se evalúan límites.", vehiculoId);
             return false;
         }
-        Long legajo = pruebaEnCurso.get().getEmpleado().getLegajo();
+        Prueba prueba = pruebaEnCurso.get();
+        Long legajo = prueba.getEmpleado().getLegajo();
 
         // Instanciar la zona y cargar las zonas desde la API
         Zona zonaGeografica = new Zona();
         zonaGeografica.cargarZonasDesdeAPI(dtoPosicionAPI);
 
-        // Verificar si el punto está dentro de alguna zona restringida
-        boolean dentroDeZonaRestringida = zonaGeografica.verificarPunto(punto);
-        // Sin configuración de la agencia no se puede medir el radio: no se alerta por radio
-        boolean dentroDelRadio = true;
-
-        // Obtenemos las coordenadas de la agencia y el radio admitido
-        DTOCoordenada coordenadasAgenciaDto = dtoPosicionAPI.getCoordenadasAgencia();
-        Double radioAdmitidoKm = dtoPosicionAPI.getRadioAdmitidoKm();
-
-        if (coordenadasAgenciaDto != null) {
-            Coordenada coordenadasAgencia1 = new Coordenada(coordenadasAgenciaDto.getLatitud(), coordenadasAgenciaDto.getLongitud());
-
-            // Calculamos la distancia entre la agencia y el vehículo
-            Double distancia = ObtenerDistancia.calcularDistancia(coordenadasAgencia1, punto);
-
-            // Si la distancia es menor o igual al radio admitido, el vehículo está dentro del radio
-            dentroDelRadio = distancia <= radioAdmitidoKm;
-        } else {
-            log.info("coordenadas nulas");
+        boolean fuera = fueraDeLimites(punto, zonaGeografica, dtoPosicionAPI);
+        if (!fuera) {
+            return false;
         }
 
-        // Si está dentro de una zona restringida o fuera del radio admitido, se envía notificación y actualiza estado
-        if (dentroDeZonaRestringida || !dentroDelRadio) {
-            enviarNotificacion("¡Atención!, Regresar el vehículo de manera inmediata.", legajo);
-
-            pruebaService.actualizarEstadoInteresadoPorId(vehiculoId);
-
-            // añadirlo a la lista de incidentes
-            DTOReporteIncidente incidente = reporteService.obtenerDatosParaReporteIncidente(vehiculoId);
-            reporteService.agregarIncidente(incidente);
+        // Alertar solo al cruzar el límite: si la posición anterior ya estaba afuera, ya se avisó
+        List<Posicion> ultimas = posicionRepositorio.findTop2ByVehiculoIdOrderByFechaHoraDescIdDesc(vehiculoId);
+        if (ultimas.size() >= 2) {
+            Posicion anterior = ultimas.get(1);
+            if (fueraDeLimites(new Coordenada(anterior.getLatitud(), anterior.getLongitud()), zonaGeografica, dtoPosicionAPI)) {
+                return true;
+            }
+        }
+        // Y no repetir si verificar se llama otra vez sobre la misma posición
+        if (reporteService.yaHayIncidenteDesde(prueba.getId(), posicion.getFechaHora())) {
+            return true;
         }
 
-        // Retorna true si el punto está dentro de una zona restringida o fuera del radio de la agencia
-        return dentroDeZonaRestringida || !dentroDelRadio;
+        enviarNotificacion("¡Atención!, Regresar el vehículo de manera inmediata.", legajo);
+        pruebaService.actualizarEstadoInteresadoPorId(vehiculoId);
+        reporteService.agregarIncidente(reporteService.obtenerDatosParaReporteIncidente(vehiculoId), prueba.getId());
+        return true;
     }
 
     public void agregarNuevaPosicion(Vehiculo vehiculo, DTOActualizarPosicion dtoActualizarPosicion) {

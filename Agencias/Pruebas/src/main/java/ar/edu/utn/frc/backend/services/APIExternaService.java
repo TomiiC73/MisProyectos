@@ -1,5 +1,6 @@
 package ar.edu.utn.frc.backend.services;
 
+import ar.edu.utn.frc.backend.distancias.Coordenada;
 import ar.edu.utn.frc.backend.dtosApiExterna.DTOPosicionAPI;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.service.spi.ServiceException;
@@ -16,6 +17,21 @@ public class APIExternaService {
     @Autowired
     public APIExternaService(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
+    }
+
+    // Ultima ubicacion conocida de la agencia, usada si la API de la catedra no responde
+    private static final Coordenada AGENCIA_POR_DEFECTO = new Coordenada(42.50886738457441, 1.5347139324337429);
+
+    // Coordenadas de la agencia segun la configuracion externa; si no estan disponibles, la ultima conocida
+    public Coordenada coordenadasAgencia() {
+        DTOPosicionAPI config = getConfiguracionAPI();
+        if (config != null && config.getCoordenadasAgencia() != null
+                && config.getCoordenadasAgencia().getLatitud() != null
+                && config.getCoordenadasAgencia().getLongitud() != null) {
+            return new Coordenada(config.getCoordenadasAgencia().getLatitud(), config.getCoordenadasAgencia().getLongitud());
+        }
+        log.warn("Sin coordenadas de la agencia en la configuracion externa: se usa la ultima conocida.");
+        return AGENCIA_POR_DEFECTO;
     }
 
     public DTOPosicionAPI getConfiguracionAPI() throws ServiceException {

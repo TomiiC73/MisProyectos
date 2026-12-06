@@ -12,6 +12,8 @@ import java.util.Optional;
 
 public interface PosicionRepositorio extends JpaRepository<Posicion, Long> {
 
+    List<Posicion> findTop2ByVehiculoIdOrderByFechaHoraDescIdDesc(Long vehiculoId);
+
     @Query("SELECT p.id FROM Posicion p WHERE p.vehiculo.id = :vehiculoId")
     Long findPosicionIdByVehiculoId(Long vehiculoId);
 

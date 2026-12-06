@@ -7,6 +7,7 @@ import ar.edu.utn.frc.backend.dto.DTOReporteIncidente;
 import ar.edu.utn.frc.backend.dto.DTOReporteIncidenteEmpleado;
 import ar.edu.utn.frc.backend.dto.DTOReporteKilometrosRecorridos;
 import ar.edu.utn.frc.backend.entities.*;
+import ar.edu.utn.frc.backend.repositorios.IncidenteRepositorio;
 import ar.edu.utn.frc.backend.repositorios.InteresadoRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PosicionRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PruebaRepositorio;
@@ -23,13 +24,16 @@ import java.util.stream.Collectors;
 public class ReporteService {
     private final PruebaRepositorio pruebaRepositorio;
     private final VehiculoRepositorio vehiculoRepositorio;
-    private final List<DTOReporteIncidente> incidentes = new ArrayList<>();
+    private final IncidenteRepositorio incidenteRepositorio;
     private final PosicionRepositorio posicionRepositorio;
     private final ObtenerDistancia obtenerDistancia;
     private final DTOReporteKilometrosRecorridos dtoReporteKilometrosRecorridos;
     private final InteresadoRepositorio interesadoRepositorio;
+    private final APIExternaService apiExternaService;
 
-    public ReporteService(PruebaRepositorio pruebaRepositorio, VehiculoRepositorio vehiculoRepositorio, PosicionRepositorio posicionRepositorio, PosicionRepositorio posicionRepositorio1, ObtenerDistancia obtenerDistancia, DTOReporteKilometrosRecorridos dtoReporteKilometrosRecorridos, InteresadoRepositorio interesadoRepositorio) {
+    public ReporteService(PruebaRepositorio pruebaRepositorio, VehiculoRepositorio vehiculoRepositorio, PosicionRepositorio posicionRepositorio, PosicionRepositorio posicionRepositorio1, ObtenerDistancia obtenerDistancia, DTOReporteKilometrosRecorridos dtoReporteKilometrosRecorridos, InteresadoRepositorio interesadoRepositorio, IncidenteRepositorio incidenteRepositorio, APIExternaService apiExternaService) {
+        this.apiExternaService = apiExternaService;
+        this.incidenteRepositorio = incidenteRepositorio;
         this.pruebaRepositorio = pruebaRepositorio;
         this.vehiculoRepositorio = vehiculoRepositorio;
         this.posicionRepositorio = posicionRepositorio1;
@@ -38,14 +42,34 @@ public class ReporteService {
         this.interesadoRepositorio = interesadoRepositorio;
     }
 
-    // agregar un incidente a la lista
-    public void agregarIncidente(DTOReporteIncidente incidente) {
-        incidentes.add(incidente);
+    private static final java.time.format.DateTimeFormatter FORMATO = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    // guardar un incidente en la base (sobrevive a los reinicios)
+    public void agregarIncidente(DTOReporteIncidente incidente, Long pruebaId) {
+        Incidente entidad = new Incidente();
+        entidad.setPruebaId(pruebaId);
+        entidad.setPatente(incidente.getPatente());
+        entidad.setInteresadoNombre(incidente.getInteresadoNombre());
+        entidad.setInteresadoApellido(incidente.getInteresadoApellido());
+        entidad.setNombreEmpleado(incidente.getNombreEmpleado());
+        entidad.setApellidoEmpleado(incidente.getApellidoEmpleado());
+        entidad.setFechaHora(incidente.getFechaHoraIncidente().format(FORMATO));
+        entidad.setDescripcion(incidente.getDescripcionIncidente());
+        incidenteRepositorio.save(entidad);
+    }
+
+    // true si ya se registró un incidente de la prueba en o después de ese momento
+    public boolean yaHayIncidenteDesde(Long pruebaId, String fechaHora) {
+        return incidenteRepositorio.existsByPruebaIdAndFechaHoraGreaterThanEqual(pruebaId, fechaHora);
     }
 
     // obtener todos los incidentes registrados
     public List<DTOReporteIncidente> obtenerTodosLosIncidentes() {
-        return new ArrayList<>(incidentes);
+        return incidenteRepositorio.findAllByOrderByFechaHoraAsc().stream()
+                .map(i -> new DTOReporteIncidente(i.getPatente(), i.getInteresadoNombre(), i.getInteresadoApellido(),
+                        i.getNombreEmpleado(), i.getApellidoEmpleado(),
+                        LocalDateTime.parse(i.getFechaHora(), FORMATO), i.getDescripcion()))
+                .collect(Collectors.toList());
     }
 
     public DTOReporteIncidente obtenerDatosParaReporteIncidente(Long idVehiculo) {
@@ -118,7 +142,7 @@ public class ReporteService {
         }
 
         // Coordenadas de la agencia (punto de inicio)
-        Coordenada coordenadaAgencia = new Coordenada(42.50886738457441, 1.5347139324337429); // Lat y Lon de la agencia
+        Coordenada coordenadaAgencia = apiExternaService.coordenadasAgencia(); // Ubicación de la agencia (configuración externa)
 
         Double distanciaTotalKm = 0.0;
 

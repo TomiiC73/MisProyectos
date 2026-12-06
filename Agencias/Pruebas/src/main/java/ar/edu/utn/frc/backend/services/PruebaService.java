@@ -27,13 +27,16 @@ public class PruebaService {
     private final VehiculoRepositorio vehiculoRepositorio;
     private final EmpleadoRepositorio empleadoRepositorio;
     private final PosicionRepositorio posicionRepositorio;
+    private final APIExternaService apiExternaService;
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Autowired
     public PruebaService(PruebaRepositorio pruebaRepositorio,
                          InteresadoRepositorio interesadoRepositorio,
                          VehiculoRepositorio vehiculoRepositorio,
-                         EmpleadoRepositorio empleadoRepositorio, PosicionRepositorio posicionRepositorio) {
+                         EmpleadoRepositorio empleadoRepositorio, PosicionRepositorio posicionRepositorio,
+                         APIExternaService apiExternaService) {
+        this.apiExternaService = apiExternaService;
 
         this.pruebaRepositorio = pruebaRepositorio;
         this.interesadoRepositorio = interesadoRepositorio;
@@ -80,11 +83,12 @@ public class PruebaService {
         }
 
         try {
-            // Crear una nueva posición con coordenadas 0, 0 para el vehículo
+            // Posición inicial: la del vehículo en la agencia, según la configuración externa
+            var agencia = apiExternaService.coordenadasAgencia();
             Posicion posicion = new Posicion();
             posicion.setVehiculo(vehiculo);
-            posicion.setLatitud(42.50886738457441);
-            posicion.setLongitud(1.5347139324337429);
+            posicion.setLatitud(agencia.getLatitud());
+            posicion.setLongitud(agencia.getLongitud());
             posicion.setFechaHora(LocalDateTime.now().format(formatter));
 
             // Agregar la nueva posición a la lista de posiciones del vehículo
