@@ -81,7 +81,7 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
                     rel="noopener noreferrer"
                     className="label inline-flex items-center gap-3 rounded-[3px] bg-fg px-5 py-3.5 text-page transition-colors duration-500 hover:bg-ember-400"
                   >
-                    Ver demo <span aria-hidden="true">↗</span>
+                    Ver demo <span aria-hidden="true">↗</span><span className="sr-only"> (se abre en una pestaña nueva)</span>
                   </a>
                 </Magnetic>
               )}
@@ -93,7 +93,7 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
                     rel="noopener noreferrer"
                     className="label inline-flex items-center gap-3 rounded-[3px] border border-line-strong px-5 py-3.5 text-fg transition-colors duration-500 hover:border-ember-400 hover:text-ember-300"
                   >
-                    Ver repositorio <span aria-hidden="true">↗</span>
+                    Ver repositorio <span aria-hidden="true">↗</span><span className="sr-only"> (se abre en una pestaña nueva)</span>
                   </a>
                 </Magnetic>
               )}

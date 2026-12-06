@@ -26,7 +26,7 @@ Herramientas: no había `gitleaks`, `detect-secrets`, `pip-audit`, `trivy` ni `m
 
 Verificaciones pedidas:
 - **DoctaCar**: no está en `Proyectos` (búsqueda por nombre y por texto en `*.md`/`*.txt`, sin resultados). No busqué fuera de la carpeta. **Dime dónde vive** o dame acceso a esa carpeta.
-- **`DevOps (Gitlab CI-CD)/CD)`**: la subcarpeta se llama literalmente `CD)`. Es un error de nombre (debería ser `CD`); además en el historial se llamó `DevOps (Gitlab CI/CD)`. No la renombré.
+- **`DevOps (Gitlab CI-CD)/CD)`**: la subcarpeta se llama literalmente `CD)`. Es un error de nombre (debería ser `CD`); además en el historial se llamó `DevOps (Gitlab CI/CD)`. **Renombrada a `CD`** con `git mv` (sin commit).
 - **Agencias / BonVino**: usan **SQLite** (`jdbc:sqlite:` en `application.properties`, `agencia.db`, `vinos.db`). El README menciona MySQL: hay que corregir el README o migrar.
 - **Puerto 5000**: HackerTech (FIDO2), EscapeRoom, Banco (Seguridad) y DevOps (Docker) lo usan por defecto. Mapeo en local: FIDO2 :5000, Banco :5100/:5101; EscapeRoom y DevOps (Docker) sin levantar.
 
@@ -54,7 +54,7 @@ Intencional, **laboratorio, no tocar**: Banco (Seguridad) y EscapeRoom (RCE, OAu
 | S14 | DevOps (Docker) | `debug=True` con `host=0.0.0.0` | Alta | `api/api.py` L199 | Consola Werkzeug = RCE si se expone | `debug` por variable de entorno (el de CI/CD ya lo hace, L224) |
 | S15 | DevOps (Docker / CI-CD) | `CORS(app)` y `Access-Control-Allow-Origin *`, `allow_origins=["*"]` | Media | `api/app.py` L10; `nginx/nginx.conf` L28, 34, 52, 58; `notifications/simple_app.py` L57 | Cualquier sitio puede llamar a la API desde el navegador | Lista blanca de orígenes |
 | S16 | DevOps (Docker / CI-CD) | Credenciales por defecto (`root`, `password`, `mi_...123`) documentadas y como fallback | Media | `api/db_config.py` L24; `READMES/ERRORES.md` L210-211; `SEGURIDAD.md` L483-484 | Se arrastran a despliegues reales | Quitar el fallback; fallar si falta el secreto |
-| S17 | DevOps | Contenedores sin `USER` (root) | Media | `DevOps (Docker)/db`, `nginx`, `nginx/nginx`; `CD)/nginx` | Escalada si se compromete el contenedor | `USER` no root (nginx-unprivileged) |
+| S17 | DevOps | Contenedores sin `USER` (root) | Media | `DevOps (Docker)/db`, `nginx`, `nginx/nginx`; `CD/nginx` | Escalada si se compromete el contenedor | `USER` no root (nginx-unprivileged) |
 | S18 | EscapeRoom / HackerTech FIDO2 | `app.run(debug=True, host="0.0.0.0")` en FIDO2 | Alta (FIDO2) | `HackerTech - UTNFRC/banco_app/app.py` L366 | Igual que S14, y es el proyecto "seguro" | Quitar `debug`; en Docker se publica solo en 127.0.0.1 |
 | S19 | HackerTech | Compose propio con **ngrok in-process** y `ports: "5000:5000"` en todas las interfaces | Media | `HackerTech - UTNFRC/docker-compose.yml` | Expone el puerto en la LAN y abre túnel | Usar `docker-compose.local.yml` (nuevo, solo loopback) |
 | S20 | Historial git | Clave privada `id_rsa` (lab) y `gsk_` / JWT en el historial | Baja | commits `7951ff4` (lab), `817794b` (`Charla/api-documentation.md`, valor `gsk...xxx`, placeholder), `9027def` | Sin secretos reales vivos detectados en el historial; el `id_rsa` es de CTF | Nada, salvo S5 |
@@ -101,6 +101,26 @@ Sin hallazgos de lógica evaluables: IA (notebooks), DevOps, Charla IA (no hay r
 | S14, S18 | Aplicado: `debug` solo con `FLASK_DEBUG=true` (EscapeRoom y Banco sin tocar) |
 | S5 | Aplicado: token de Postman reemplazado por `{{token}}` (sigue en el historial) |
 | S11 | Parcial: `npm audit fix` en Charla IA, de 10 vulnerabilidades a 1 moderada (`qs`) |
-| L3, L5, L6, L9, L13, L14, L16 | **Pendiente**: requieren decisión o cambio de diseño (persistir incidentes, deduplicar alertas, estado del gestor) |
-| S1-S4 | **Pendiente (tuyo)**: rotar tokens de Telegram, JWT de n8n, `shadow.pem` y claves del workflow |
-| S6, S12, S15-S17, S19, S21 | **Pendiente**: anonimizar `agencia.db`, CORS/helmet en Charla IA, CORS de DevOps, usuario no root en db/nginx, ngrok del compose original de HackerTech |
+| L5, L6 (Agencias) | Aplicado: los incidentes se guardan en la tabla `Incidentes` (creada y verificada en la base) y se alerta solo al cruzar el límite, sin repetir por la misma posición. Sin prueba funcional (requiere token de Keycloak) |
+| L13, L14 (BonVino) | Aplicado: el tipo de reseña viaja por parámetro (sin estado compartido) y el ranking desempata por nombre. Verificado por API |
+| S6 | Aplicado: fila 1 de `Interesados` en `Agencias/agencia.db` anonimizada (nombre y documento ficticios). Respaldo del original en `Desktop\Portafolio\respaldos\`. El dato real sigue en el historial de git |
+| S12 | Aplicado: `helmet` (sin CSP, por los scripts en línea del laboratorio), CORS cerrado por defecto (`CORS_ORIGINS`) y límite de 60 pedidos/min por IP a `/api`. Verificado: sin cabecera CORS para un origen ajeno |
+| S15 | Aplicado: CORS con origen explícito (`CORS_ORIGIN` / `CORS_ORIGINS`, por defecto el propio panel) en nginx, API y notificaciones de DevOps (Docker) y CI-CD. Sin probar el stack completo |
+| S17 | Aplicado en DevOps (Docker): `db` corre como `mysql` y `nginx` como `nginx` en el puerto 8080 (compose publica `80:8080`). Probados solos: arrancan y responden |
+| S4 | **Falso positivo**: las "claves" del workflow son marcadores (`TU_OPENWEATHER_KEY`, `TU_AVIATIONSTACK_KEY`). No hay clave real |
+| S2 | Aplicado: `shadow.pem` movida a `Desktop\Portafolio\respaldos\` (fuera del repo). Si se usó para algo real, rotarla |
+| L3 | **Aplicado**: posición inicial y origen del reporte de km salen de `APIExternaService.coordenadasAgencia()` (fallback a las coordenadas anteriores). Compila y el servicio arranca healthy; el flujo con token Keycloak no se probó |
+| L16 | **Aplicado**: `RankingVinosTest` (8 tests: reseña fuera del período, tipo, extremos inclusivos, desempate, top 10); 8/8 en Maven vía Docker |
+| L9 | **Aplicado**: decisión documentada en `ObtenerDistancia.java` (comentario; sin cambio de lógica) |
+| S1, S3 | **Resuelto (2026-12-06)**: el autor rotó los 2 tokens de Telegram y los JWT de n8n. Los `.env` locales deben tener los valores nuevos |
+| S19 | **Aplicado**: el compose original de HackerTech publica solo en `127.0.0.1:5000` |
+| S21 | **Aceptado**: las `.db` versionadas son intencionales (decisión del autor) |
+
+
+## 4. Revisión de UX/accesibilidad (2026-12-06)
+
+Revisado en código (sin capturas) contra las pautas de movimiento con propósito, `prefers-reduced-motion` y componentes inclusivos:
+
+- **Aplicado**: `MotionConfig reducedMotion="user"` en `main.jsx` (las animaciones de framer-motion ignoraban la preferencia; el CSS solo cubría las CSS); aviso para lectores de pantalla en los enlaces que abren pestaña nueva.
+- **Ya cumplía**: menú modal con foco inicial, `inert` del fondo, cierre con Escape y devolución de foco; `:focus-visible` global; Lenis desactivado con reduced-motion y en táctil; botón de cierre de 44 px.
+- **Sin tocar**: duraciones de `Reveal` (0,85 s, curva expo-out) y estilo visual, por ser decisiones de diseño del autor.

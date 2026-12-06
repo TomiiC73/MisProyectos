@@ -143,7 +143,7 @@ build({
 // lineas de `script:`; no se copia ninguna variable, host ni IP del pipeline.
 // ---------------------------------------------------------------------------
 function buildPipeline() {
-  const base = resolve(repo, 'DevOps (Gitlab CI-CD)', 'CD)')
+  const base = resolve(repo, 'DevOps (Gitlab CI-CD)', 'CD')
   const main = readFileSync(resolve(base, '.gitlab-ci.yml'), 'utf8').replace(/\r/g, '')
   // `stages:` lleva un comentario en la misma linea; el bloque termina en la
   // primera linea que no esta indentada (otro comentario o `variables:`).

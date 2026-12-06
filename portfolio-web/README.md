@@ -117,5 +117,5 @@ hosting estático, o con la imagen del `Dockerfile` (nginx sin root, puerto 8080
 - DoctaCar: falta la carpeta del proyecto (no está en `Proyectos`).
 - Aplicar los fixes de `docs/AUDITORIA.md` (seguridad y lógica) y rotar los secretos listados.
 - Agencias y BonVino: migrar a MySQL o corregir el README (hoy usan SQLite).
-- Renombrar `DevOps (Gitlab CI-CD)/CD)`.
+- (Hecho) Subcarpeta `CD)` renombrada a `CD` con `git mv`; sin commit.
 - Limpiar los datos personales de `agencia.db`.
