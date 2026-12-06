@@ -10,7 +10,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 <a href="https://www.linkedin.com/in/tomi-carrio73/"><img src="assets/badges/linkedin-0a66c2-e0fc37.svg" alt="LinkedIn"/></a>
 <a href="mailto:tomicarrio73@gmail.com"><img src="assets/badges/e-mail-d14836-d667c5.svg" alt="E-mail"/></a>
 
-<img src="assets/badges/proyectos-14-1f5c99.svg" alt="14 proyectos"/>
+<img src="assets/badges/proyectos-15-1f5c99.svg" alt="15 proyectos"/>
 
 </div>
 
@@ -22,7 +22,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 - [🔐 Ciberseguridad](#ciberseguridad) · 3 proyectos
 - [⚙️ DevOps](#devops) · 2 proyectos
 - [🔁 Automatización](#automatizacion) · 2 proyectos
-- [🧩 Backend y Full-Stack](#backend) · 2 proyectos
+- [🧩 Backend y Full-Stack](#backend) · 3 proyectos
 - [🎓 Contexto académico](#contexto-academico)
 - [🛠️ Tecnologías](#tecnologias)
 
@@ -290,6 +290,28 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
+### [🚗 doctaCar – Alquiler de Vehículos Urbanos](./DoctaCar)
+
+<p>Sistema de <b>alquiler de autos en varias sucursales</b> que evita reservar el mismo vehículo dos veces para fechas superpuestas, con panel web para clientes y operadores.</p>
+
+<ul>
+  <li>API en <b>FastAPI</b> con confirmación de reservas en varios pasos, <b>OAuth 2.0 con Auth0</b> (JWT y scopes) y eventos asíncronos con <b>RabbitMQ</b>.</li>
+  <li>Disponibilidad en vivo por <b>WebSocket</b> y observabilidad con <b>Prometheus, Grafana y Jaeger</b>; probado con Postman y JMeter.</li>
+</ul>
+
+<p>
+  <img src="assets/badges/python-3776ab-4d3b31.svg" alt="Python"/>
+  <img src="assets/badges/fastapi-009688-50a159.svg" alt="FastAPI"/>
+  <img src="assets/badges/react-20232a-b5a018.svg" alt="React"/>
+  <img src="assets/badges/typescript-3178c6-1e35bc.svg" alt="TypeScript"/>
+  <img src="assets/badges/rabbitmq-ff6600-aedb75.svg" alt="RabbitMQ"/>
+  <img src="assets/badges/auth0-eb5424-7bbb59.svg" alt="Auth0"/>
+  <img src="assets/badges/grafana-f46800-d9c0e5.svg" alt="Grafana"/>
+  <img src="assets/badges/jaeger-1e7f96-c769d3.svg" alt="Jaeger"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+</p>
+
+
 ### [🍷 BonVino – Ranking de Vinos](./BonVino)
 
 <p>Aplicación web que <b>arma rankings de vinos</b> de bodegas a partir de las reseñas de sommeliers y los exporta a reportes.</p>
@@ -320,6 +342,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 | **Desarrollo y Operaciones (DevOps)** | Aplicación de Microservicios Dockerizada · Pipeline CI/CD con Seguridad Automatizada |
 | **Backend de Aplicaciones** | Agencias |
 | **Diseño de Sistemas de Información** | BonVino |
+| **Integración de Aplicaciones en Entornos Web** | doctaCar |
 | **Hackertech UTN-FRC** | HackerBank · Escape Room HackerTech |
 | **Proyectos propios y charlas** | Laboratorio de Prompt Injection · Cierre de Rampa en Aeropuertos · Trivia en Vivo por Telegram |
 
@@ -327,15 +350,16 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 | Área | Tecnologías |
 |---|---|
-| **Lenguajes** | Java, Python, JavaScript, SQL, Bash |
+| **Lenguajes** | Java, Python, JavaScript, TypeScript, SQL, Bash |
 | **Backend** | Spring Boot, Spring Cloud Gateway, JPA/Hibernate, Flask, FastAPI, Node.js, Express |
-| **Frontend** | React, Bootstrap |
+| **Frontend** | React, TypeScript, Vite, Bootstrap |
 | **Bases de datos** | MySQL, SQLite |
 | **IA y datos** | PyTorch, Hugging Face Transformers, Ultralytics, SAM, OWLv2, Grounding DINO, YOLOE, Qwen3, Groq, Ollama, NumPy, Matplotlib, Jupyter, SBERT, Orange, Fiji/ImageJ, Voyant Tools, AntConc |
 | **DevOps y cloud** | Docker, Docker Compose, GitLab CI/CD, Nginx, Azure, Vercel |
-| **Seguridad** | OAuth2, JWT, WebAuthn/FIDO2, Docker Secrets, detect-secrets, Checkov, Trivy |
+| **Mensajería y observabilidad** | RabbitMQ, OpenTelemetry, Prometheus, Grafana, Jaeger |
+| **Seguridad** | OAuth2, Auth0, JWT, WebAuthn/FIDO2, Docker Secrets, detect-secrets, Checkov, Trivy |
 | **Automatización** | n8n, Telegram Bot API |
-| **Pruebas** | JUnit, Postman |
+| **Pruebas** | JUnit, pytest, Postman/Newman, JMeter |
 
 <div align="center">
 

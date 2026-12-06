@@ -1,0 +1,49 @@
+@startuml c4-2-contenedores
+!include <C4/C4_Container>
+!include estilo.iuml
+
+title C4 nivel 2: Contenedores
+
+Person(operador, "Operador de sucursal", "Usa el panel web.")
+System_Ext(integrador, "Sistema integrador", "Postman en la demo.")
+System_Ext(reportes, "Sistema de reportes", "Usa la API key.")
+
+Boundary(sistema, "Sistema de Alquiler de Vehículos", "sistema") {
+    Container(panel, "Panel web", "React + nginx", "Catálogo, reservas y operación. nginx pasa /api y /ws a la API.")
+    Container(metricas, "Métricas", "Prometheus + Grafana", "Dashboard de latencia p95, throughput y errores.")
+    Container(trazas, "Trazas", "Jaeger", "Recorrido de cada pedido entre servicios.")
+    Container(api, "API REST", "Python + FastAPI", "Endpoints REST y WebSocket. Gestiona cuentas y sesiones, valida permisos y confirma reservas.")
+    ContainerQueue(broker, "Broker", "RabbitMQ", "Cola del evento reserva.confirmada.")
+    Container(worker, "Worker", "Python", "Recibe el evento reserva.confirmada y notifica al cliente.")
+    ContainerDb(db, "Base de datos", "SQLite", "Archivo alquiler.db: vehículos, clientes, reservas, contratos y cuentas.")
+}
+
+System_Ext(auth0, "Auth0", "Emite los tokens.")
+Person(cliente, "Cliente", "Reserva desde el panel web.")
+
+Rel(operador, panel, "Administra la flota y las reservas", "HTTPS")
+Rel(cliente, panel, "Consulta el catálogo y reserva", "HTTPS")
+Rel(panel, api, "Consulta y opera la flota y las reservas", "REST + cookie HttpOnly")
+Rel(panel, api, "Recibe la disponibilidad en vivo", "WebSocket")
+Rel(metricas, api, "Recolecta latencia, throughput y errores", "HTTP")
+Rel(integrador, auth0, "Pide un token", "OAuth 2.0 client_credentials")
+Rel(integrador, api, "Crea y confirma reservas", "REST + JWT")
+Rel(reportes, api, "Consulta el resumen de la flota", "REST + x-api-key")
+Rel(api, auth0, "Obtiene las claves públicas para validar los tokens", "HTTPS")
+Rel(api, db, "Lee y escribe vehículos, reservas y contratos", "SQL")
+Rel(api, broker, "Publica reserva.confirmada", "AMQP")
+Rel(broker, worker, "Entrega reserva.confirmada", "AMQP")
+Rel(worker, db, "Marca la reserva como notificada", "SQL")
+Rel(api, trazas, "Envía las trazas", "OTLP")
+Rel(worker, trazas, "Envía las trazas", "OTLP")
+Rel(worker, cliente, "Notifica la confirmación de la reserva", "Email simulado")
+
+legend right
+<#transparent,#transparent>|<color:#000000>**Referencias**</color> |
+|<#08427B><color:#FFFFFF> persona </color> |
+|<#686868><color:#FFFFFF> persona externa </color> |
+|<#438DD5><color:#FFFFFF> contenedor </color> |
+|<#999999><color:#FFFFFF> sistema externo </color> |
+|<#transparent><color:#000000> recuadro punteado: límite del sistema </color> |
+endlegend
+@enduml

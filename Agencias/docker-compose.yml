@@ -1,0 +1,134 @@
+# Agencias: API Gateway + Pruebas + Notificaciones (Spring Boot, SQLite).
+# Se levanta con:  docker compose up -d --build
+#
+# Los servicios se llaman entre si por "localhost" (URLs fijas en el codigo:
+# gateway -> :8082 / :8083, Pruebas <-> Notificaciones). Para no tocar el codigo,
+# los tres contenedores comparten el namespace de red del gateway
+# (network_mode: service:api-gateway): ven los puertos del otro como localhost.
+# Solo el gateway publica un puerto, y solo en 127.0.0.1.
+name: agencias
+
+services:
+  api-gateway:
+    build:
+      context: "./Api-Gateway"
+      dockerfile: "../docker/api-gateway.Dockerfile"
+    image: agencias-api-gateway:local
+    container_name: agencias-api-gateway
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+    networks:
+      - agencias-net
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      # exec: Netty carga su transporte nativo (.so) desde /tmp.
+      - /tmp:exec,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      # Cualquier respuesta HTTP (aunque sea 404) prueba que el gateway escucha.
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  pruebas:
+    build:
+      context: "./Pruebas"
+      dockerfile: "../docker/pruebas.Dockerfile"
+      additional_contexts:
+        local: ./docker
+    image: agencias-pruebas:local
+    container_name: agencias-pruebas
+    network_mode: "service:api-gateway"
+    depends_on:
+      api-gateway:
+        condition: service_started
+    environment:
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:-https://labsys.frc.utn.edu.ar/aim/realms/backend-tps}
+    volumes:
+      - agencias-db:/data
+      - ./agencia.db:/seed/agencia.db:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      # exec: sqlite-jdbc extrae su libreria nativa (.so) en /tmp y la carga desde ahi;
+      # un tmpfs noexec (el default) falla con 'Operation not permitted'.
+      - /tmp:exec,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8082/api/pruebas/saludo | grep -q Hola"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  notificaciones:
+    build:
+      context: "./Notificaciones"
+      dockerfile: "../docker/notificaciones.Dockerfile"
+      additional_contexts:
+        local: ./docker
+    image: agencias-notificaciones:local
+    container_name: agencias-notificaciones
+    network_mode: "service:api-gateway"
+    depends_on:
+      api-gateway:
+        condition: service_started
+    environment:
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:-https://labsys.frc.utn.edu.ar/aim/realms/backend-tps}
+    volumes:
+      - agencias-db:/data
+      - ./agencia.db:/seed/agencia.db:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      # exec: sqlite-jdbc extrae su libreria nativa (.so) en /tmp y la carga desde ahi;
+      # un tmpfs noexec (el default) falla con 'Operation not permitted'.
+      - /tmp:exec,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8083/api/notificaciones/saludo | grep -q ."]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+    image: agencias-frontend:local
+    container_name: agencias-frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8086}:8080"
+    networks:
+      - agencias-net
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+
+networks:
+  agencias-net:
+    name: agencias-net
+
+volumes:
+  agencias-db:
+    name: agencias-db

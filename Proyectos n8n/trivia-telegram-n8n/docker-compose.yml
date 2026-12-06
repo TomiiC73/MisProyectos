@@ -1,0 +1,56 @@
+# n8n Trivia por Telegram - demo local con la imagen oficial de n8n.
+# Se levanta con:  docker compose up -d --build
+# Abre el editor en http://localhost:5681 (usuario/clave: ver .env.docker).
+#
+# - Importa trivia_telegram.json y lo deja DESACTIVADO.
+# - NO incluye credenciales ni tokens de bots. PENDIENTE (manual): crear las
+#   credenciales "Telegram API" con los dos tokens de @BotFather en la UI.
+# - Los Telegram Trigger necesitan un webhook HTTPS publico; en local (sin
+#   tuneles) el workflow se puede inspeccionar y editar, pero Telegram no puede
+#   llamarlo hasta desplegarlo con una URL publica (decision pendiente).
+name: n8n-trivia
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.4.4
+    container_name: n8n-trivia
+    entrypoint: ["tini", "--", "/scripts/start.sh"]
+    env_file:
+      - path: ./.env.docker
+        required: false
+    environment:
+      GENERIC_TIMEZONE: America/Argentina/Cordoba
+      TZ: America/Argentina/Cordoba
+      N8N_SECURE_COOKIE: "false"          # http://localhost no usa HTTPS
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_HIRING_BANNER_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+    ports:
+      - "127.0.0.1:5681:5678"
+    volumes:
+      - n8n-trivia-data:/home/node/.n8n
+      - ../../../Proyectos/Proyectos n8n/trivia-telegram-n8n/trivia_telegram.json:/import/workflow.json:ro
+      - ./docker/scripts:/scripts:ro
+    networks:
+      - n8n-trivia-net
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:5678/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+networks:
+  n8n-trivia-net:
+    name: n8n-trivia-net
+
+volumes:
+  n8n-trivia-data:
+    name: n8n-trivia-data

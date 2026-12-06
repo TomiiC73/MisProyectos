@@ -1,0 +1,72 @@
+# BonVino: backend Spring Boot (SQLite) + frontend React servido por Nginx.
+# Se levanta con:  docker compose up -d --build
+name: bonvino
+
+services:
+  backend:
+    build:
+      context: "./Backend"
+      dockerfile: "../docker/backend.Dockerfile"
+      additional_contexts:
+        local: ./docker
+    image: bonvino-backend:local
+    container_name: bonvino-backend
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8084}:8084"
+    volumes:
+      - bonvino-data:/data
+      - ./vinos.db:/seed/vinos.db:ro
+    networks:
+      - bonvino-net
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      # exec: sqlite-jdbc extrae su libreria nativa (.so) en /tmp y la carga desde ahi;
+      # un tmpfs noexec (el default) falla con 'Operation not permitted'.
+      - /tmp:exec,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      # Cualquier respuesta HTTP (aunque sea 404) prueba que Tomcat escucha.
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8084/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  frontend:
+    build:
+      context: "./Frontend"
+      dockerfile: "../docker/frontend.Dockerfile"
+    image: bonvino-frontend:local
+    container_name: bonvino-frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - bonvino-net
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  bonvino-net:
+    name: bonvino-net
+
+volumes:
+  bonvino-data:
+    name: bonvino-data

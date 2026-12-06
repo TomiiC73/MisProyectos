@@ -13,6 +13,7 @@ public class IteradorReseñas implements IIterador{
     private Reseña[] reseñas;
     private LocalDate[] filtro;
     private int posicion = 0;
+    private String tipo;
 
     public IteradorReseñas(Reseña[] reseñas, LocalDate[] filtro) {
         this.reseñas = reseñas;
@@ -23,6 +24,11 @@ public class IteradorReseñas implements IIterador{
     public void primero() {
 
         posicion = 0;
+    }
+
+    public IteradorReseñas(Reseña[] reseñas, LocalDate[] filtro, String tipo) {
+        this(reseñas, filtro);
+        this.tipo = tipo;
     }
 
     @Override
@@ -38,7 +44,7 @@ public class IteradorReseñas implements IIterador{
         LocalDate fechaDesde = filtro[0];
         LocalDate fechaHasta = filtro[1];
 
-        if (reseña.sosDeSomelier() && reseña.sosDePeriodo(fechaDesde, fechaHasta)) {
+        if (reseña.sosDeTipo(tipo) && reseña.sosDePeriodo(fechaDesde, fechaHasta)) {
             return true;
         } else {
             return false;

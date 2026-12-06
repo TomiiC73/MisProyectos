@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./marca/avatar-32.png" />
+    <link rel="apple-touch-icon" href="./marca/avatar-180.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portafolio de Tomás Ezequiel Carrió: backend, DevSecOps, ciberseguridad e IA aplicada." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tomás Ezequiel Carrió · TC Systems" />
+    <meta property="og:description" content="Backend, DevSecOps, ciberseguridad e IA aplicada." />
+    <meta property="og:image" content="./marca/og-marca.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>Tomás Carrió · Portafolio</title>
+    <script>
+      // Tema claro por defecto; solo pasa a oscuro si la persona lo eligió con el botón.
+      // Corre antes de pintar para que no haya un destello de otro tema.
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#121110");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

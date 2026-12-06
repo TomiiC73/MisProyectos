@@ -1,0 +1,4 @@
+' Estilo común de los diagramas C4.
+' La leyenda se escribe a mano en cada diagrama para que quede en español.
+scale 1.25
+HIDE_STEREOTYPE()

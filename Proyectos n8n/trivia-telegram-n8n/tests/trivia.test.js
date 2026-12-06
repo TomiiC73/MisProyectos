@@ -99,7 +99,7 @@ test('/comenzar manda la pregunta 1 a todos los anotados en el lobby y pasa a fa
   assert.equal(mensajesJugadores.length, 2);
   const chatIds = mensajesJugadores.map((m) => m.chat_id).sort();
   assert.deepEqual(chatIds, [111, 222]);
-  assert.match(mensajesJugadores[0].mensaje, /Pregunta 1\/5/);
+  assert.match(mensajesJugadores[0].mensaje, new RegExp('Pregunta 1/' + PREGUNTAS.length));
   assert.match(mensajesJugadores[0].mensaje, new RegExp(PREGUNTAS[0].texto.replace(/[?]/g, '\\?')));
   assert.match(confirmacion.mensaje_participante, /2 jugador/);
 });
@@ -120,7 +120,7 @@ test('responder correcto una vez que el juego está "jugando": suma punto y avan
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
 
-  const r = evaluarYAvanzar(data, 'Ana', 'A', 111); // PREGUNTAS[0].correcta === 'A'
+  const r = evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].correcta, 111);
 
   assert.equal(r.correcta, true);
   assert.equal(r.puntaje_actual, 1);
@@ -135,7 +135,7 @@ test('cada respuesta lleva el chat_id del admin que abrió el lobby, para notifi
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
 
-  const r = evaluarYAvanzar(data, 'Ana', 'A', 111);
+  const r = evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].correcta, 111);
 
   assert.equal(r.chat_id_admin, 999);
 });
@@ -146,7 +146,7 @@ test('responder correcto con el texto completo de la opción (no solo la letra)'
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
 
-  const r = evaluarYAvanzar(data, 'Ana', 'application programming interface', 111);
+  const r = evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].opciones[PREGUNTAS[0].correcta].toLowerCase(), 111);
 
   assert.equal(r.correcta, true);
   assert.equal(r.puntaje_actual, 1);
@@ -158,7 +158,8 @@ test('responder incorrecto: no suma punto pero igual avanza (sin reintento)', ()
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
 
-  const r = evaluarYAvanzar(data, 'Ana', 'B', 111); // la correcta era 'A'
+  const incorrecta = Object.keys(PREGUNTAS[0].opciones).find((l) => l !== PREGUNTAS[0].correcta);
+  const r = evaluarYAvanzar(data, 'Ana', incorrecta, 111);
 
   assert.equal(r.correcta, false);
   assert.equal(r.puntaje_actual, 0);
@@ -166,7 +167,7 @@ test('responder incorrecto: no suma punto pero igual avanza (sin reintento)', ()
   assert.equal(r.completado, false);
 });
 
-test('completar las 5 preguntas: queda completado con el puntaje final', () => {
+test('completar todas las preguntas: queda completado con el puntaje final', () => {
   const data = crearEstadoGlobal();
   iniciarJuego(data, 999);
   cargarEstado(data, 'Ana', 111);
@@ -178,8 +179,8 @@ test('completar las 5 preguntas: queda completado con el puntaje final', () => {
   }
 
   assert.equal(ultimo.completado, true);
-  assert.equal(ultimo.etapa_actual, 5);
-  assert.equal(ultimo.puntaje_actual, 5);
+  assert.equal(ultimo.etapa_actual, PREGUNTAS.length);
+  assert.equal(ultimo.puntaje_actual, PREGUNTAS.length);
   assert.equal(ultimo.pregunta_siguiente, null);
 });
 
@@ -199,7 +200,7 @@ test('reiniciar (admin): borra el progreso de todos sin tocar la fase actual', (
   iniciarJuego(data, 999);
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
-  evaluarYAvanzar(data, 'Ana', 'A', 111);
+  evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].correcta, 111);
   cargarEstado(data, 'Beto', 222);
   evaluarYAvanzar(data, 'Beto', 'A', 222);
 
@@ -220,7 +221,7 @@ test('dos participantes juegan en paralelo sin pisarse el progreso', () => {
   cargarEstado(data, 'Beto', 222);
   comenzarJuego(data, 999);
 
-  evaluarYAvanzar(data, 'Ana', 'A', 111); // correcto
+  evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].correcta, 111); // correcto
   evaluarYAvanzar(data, 'Beto', 'Z', 222); // incorrecto
 
   assert.equal(data.participantes.Ana.puntaje, 1);
@@ -234,7 +235,7 @@ test('/resetear borra todos los participantes, pausa el juego y olvida al admin 
   iniciarJuego(data, 999);
   cargarEstado(data, 'Ana', 111);
   comenzarJuego(data, 999);
-  evaluarYAvanzar(data, 'Ana', 'A', 111);
+  evaluarYAvanzar(data, 'Ana', PREGUNTAS[0].correcta, 111);
 
   resetearTodo(data, 999);
 
@@ -266,21 +267,21 @@ test('todos_completaron es true recién cuando el último jugador termina, y arm
   cargarEstado(data, 'Beto', 222);
   comenzarJuego(data, 999);
 
-  for (const pregunta of PREGUNTAS) evaluarYAvanzar(data, 'Ana', pregunta.correcta, 111); // Ana: 5/5
+  for (const pregunta of PREGUNTAS) evaluarYAvanzar(data, 'Ana', pregunta.correcta, 111); // Ana: todas bien
 
   let ultimoDeBeto;
   for (const pregunta of PREGUNTAS) {
-    ultimoDeBeto = evaluarYAvanzar(data, 'Beto', 'Z', 222); // Beto: 0/5 (todo mal)
+    ultimoDeBeto = evaluarYAvanzar(data, 'Beto', 'Z', 222); // Beto: todo mal
   }
 
   assert.equal(ultimoDeBeto.todos_completaron, true); // Beto fue el último en terminar
 
   const tabla = armarTablaClasificacion(data);
   assert.equal(tabla.ranking[0].nombre, 'Ana');
-  assert.equal(tabla.ranking[0].puntaje, 5);
+  assert.equal(tabla.ranking[0].puntaje, PREGUNTAS.length);
   assert.equal(tabla.ranking[1].nombre, 'Beto');
   assert.equal(tabla.ranking[1].puntaje, 0);
   assert.match(tabla.mensaje_telegram, /🏆/);
-  assert.match(tabla.mensaje_telegram, /🥇 Ana - 5\/5/);
+  assert.match(tabla.mensaje_telegram, new RegExp('🥇 Ana - ' + PREGUNTAS.length + '/' + PREGUNTAS.length));
   assert.equal(tabla.chat_id_admin, 999);
 });

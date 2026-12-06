@@ -1,0 +1,207 @@
+# Ejecución completa: API, worker, panel web, base de datos, broker y observabilidad.
+# Uso: cp .env.example .env && docker compose up -d --build --wait
+
+name: alquiler-vehiculos
+
+# Variables que comparten la API y el worker (misma imagen, distinto comando).
+# Se pasan una por una en lugar de usar env_file: RABBITMQ_PORT en .env es el puerto publicado
+# en la máquina, y adentro de la red de Docker el broker siempre escucha en 5672.
+x-backend-env: &backend-env
+  DATABASE_PATH: /data/alquiler.db
+  AUTH0_DOMAIN: ${AUTH0_DOMAIN:-tenant.us.auth0.com}
+  AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-https://api.alquiler-vehiculos.utn}
+  # Vacías = se arman con AUTH0_DOMAIN. Solo se completan para usar el Auth0 simulado.
+  AUTH0_JWKS_URL: ${AUTH0_JWKS_URL:-}
+  AUTH0_ISSUER: ${AUTH0_ISSUER:-}
+  API_KEY: ${API_KEY:?Falta API_KEY. Copiar .env.example a .env}
+  RABBITMQ_HOST: broker
+  RABBITMQ_PORT: 5672
+  RABBITMQ_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER. Copiar .env.example a .env}
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Falta RABBITMQ_PASSWORD. Copiar .env.example a .env}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  # Trazas OpenTelemetry: API -> RabbitMQ -> worker, exportadas a Jaeger por OTLP gRPC.
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+
+services:
+  # API REST y WebSocket. Al arrancar aplica las migraciones y, si SEED=true, carga los datos
+  # iniciales. Guarda alquiler.db en el volumen db-data.
+  api:
+    build: ./api
+    image: alquiler-vehiculos-api
+    environment:
+      <<: *backend-env
+      SEED: ${SEED:-true}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Falta AUTH_JWT_SECRET. Generarlo con openssl rand -hex 32}
+      COOKIE_SEGURA: ${COOKIE_SEGURA:-true}
+      PANEL_URL: http://localhost:${WEB_PORT:-3001}
+      AUTH0_SPA_CLIENT_ID: ${AUTH0_SPA_CLIENT_ID:-}
+      OPERADOR_EMAIL: ${OPERADOR_EMAIL:-}
+      OPERADOR_PASSWORD: ${OPERADOR_PASSWORD:-}
+      # Orígenes que pueden llamar a la API desde el navegador: el panel web y Vite en desarrollo.
+      CORS_ORIGINS: http://localhost:${WEB_PORT:-3001},http://localhost:5173
+    volumes:
+      - db-data:/data
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      broker:
+        condition: service_healthy
+      jaeger:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      retries: 5
+
+  # Worker: consume reserva.confirmada de la cola notificaciones. Usa la imagen de la API sin
+  # migrar: espera a que la API esté sana, así la base ya está migrada.
+  # Expone sus métricas para Prometheus en el puerto 9100 (solo dentro de la red de Docker).
+  worker:
+    image: alquiler-vehiculos-api
+    entrypoint: ["python", "-m", "src.consumers"]
+    environment:
+      <<: *backend-env
+      WORKER_METRICS_PORT: 9100
+    volumes:
+      - db-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/metrics')"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  # Panel web en React. nginx sirve los archivos y pasa /api y /ws a la API: el navegador habla
+  # con un solo origen y no recibe ninguna configuración ni clave.
+  web:
+    build: ./web
+    image: alquiler-vehiculos-web
+    ports:
+      - "${WEB_PORT:-3001}:80"
+    # El healthcheck viene en web/Dockerfile (GET /salud de nginx).
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # SQLite es un archivo, no un servidor. Este servicio es un visor web de ese archivo.
+  db:
+    image: coleifer/sqlite-web:latest
+    platform: linux/amd64
+    environment:
+      SQLITE_DATABASE: alquiler.db
+    volumes:
+      - db-data:/data
+    ports:
+      - "${DB_VIEWER_PORT:-8081}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  broker:
+    image: rabbitmq:4.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER. Copiar .env.example a .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Falta RABBITMQ_PASSWORD. Copiar .env.example a .env}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_UI_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Muestra el contrato de la API (contrato/openapi.yaml).
+  swagger-ui:
+    image: swaggerapi/swagger-ui:v5.33.0
+    environment:
+      SWAGGER_JSON: /contrato/openapi.yaml
+    volumes:
+      - ./contrato:/contrato:ro
+    ports:
+      - "${SWAGGER_UI_PORT:-8080}:8080"
+
+  # Prometheus: lee /metrics de la API y del worker cada 5 segundos.
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./observabilidad/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/healthy"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Grafana: dashboard con latencia p95, throughput, tasa de errores y métricas del negocio.
+  # Los datasources (Prometheus y Jaeger) y el dashboard se cargan desde observabilidad/grafana.
+  # Se puede mirar sin iniciar sesión (rol Viewer); para editar se entra con el admin de .env.
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/alquiler.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      # Sin descargas de plugins al arrancar: los que usa el dashboard vienen con Grafana.
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - ./observabilidad/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observabilidad/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      jaeger:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      retries: 5
+
+  # Jaeger: recibe las trazas por OTLP gRPC (4317, solo dentro de la red) y las muestra en su UI.
+  # Guarda las trazas en memoria: se pierden al reiniciar el contenedor.
+  jaeger:
+    image: jaegertracing/jaeger:2.9.0
+    ports:
+      - "${JAEGER_UI_PORT:-16686}:16686"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:13133/status"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Auth0 simulado, solo para pruebas de punta a punta sin un tenant real. No arranca con un
+  # "docker compose up" común: se activa con --profile pruebas.
+  # Para que la API confíe en sus tokens hay que setear en .env:
+  #   AUTH0_JWKS_URL=http://auth0-simulado:8090/.well-known/jwks.json
+  #   AUTH0_ISSUER=http://localhost:8090/
+  # y pedir los tokens con POST http://localhost:8090/oauth/token (client_credentials).
+  auth0-simulado:
+    profiles: [pruebas]
+    build: ./pruebas/auth0-simulado
+    image: alquiler-vehiculos-auth0-simulado
+    ports:
+      - "${AUTH0_SIMULADO_PORT:-8090}:8090"
+
+volumes:
+  db-data:
+  prometheus-data:
+  grafana-data:

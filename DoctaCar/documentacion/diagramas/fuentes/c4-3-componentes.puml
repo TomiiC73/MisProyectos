@@ -1,0 +1,56 @@
+@startuml c4-3-componentes
+!include <C4/C4_Component>
+!include estilo.iuml
+
+title C4 nivel 3: Componentes de la API REST
+
+Container(panel, "Panel web", "React")
+System_Ext(integrador, "Sistema integrador", "Postman en la demo.")
+System_Ext(reportes, "Sistema de reportes", "Usa la API key.")
+
+Boundary(api, "API REST (Python + FastAPI)", "contenedor") {
+    Boundary(presentacion, "Rutas", "capa") {
+        Component(ws, "WebSocket de disponibilidad", "FastAPI", "Avisa en vivo cuando un auto se ocupa o se libera.")
+        Component(routers, "Routers REST", "FastAPI", "Reciben los pedidos, validan los datos y devuelven la respuesta.")
+        Component(cuentas, "Router de cuentas", "FastAPI", "Registro, ingreso, renovación, salida y retorno de Auth0.")
+    }
+    Boundary(negocio, "Managers", "capa") {
+        Component(managers, "Managers", "Python", "Reglas del negocio, propiedad de los datos y transacciones.")
+        Component(auth, "Manager de cuentas", "Argon2 + PyJWT", "Contraseñas, sesiones y rotación de refresh tokens.")
+    }
+    Boundary(datos, "Services", "capa") {
+        Component(servicios, "Services", "Python", "Llaman a los procedures por nombre.")
+        Component(publicador, "Publicador de eventos", "pika", "Envía reserva.confirmada a RabbitMQ.")
+    }
+    Component(seguridad, "Seguridad", "PyJWT", "Valida JWT de Auth0, cookie de sesión, scopes, CSRF y API key.")
+}
+
+System_Ext(auth0, "Auth0", "Emite los tokens.")
+ContainerDb(db, "Base de datos", "SQLite")
+ContainerQueue(broker, "Broker", "RabbitMQ")
+
+Rel(panel, ws, "Se suscribe a los cambios de disponibilidad", "WebSocket")
+Rel(panel, routers, "Consulta y opera", "REST + cookie HttpOnly")
+Rel(panel, cuentas, "Registra e inicia sesiones", "REST")
+Rel(integrador, routers, "Crea y confirma reservas", "REST + JWT")
+Rel(reportes, routers, "Consulta el resumen de la flota", "REST + x-api-key")
+Rel(routers, seguridad, "Verifica la identidad y los permisos", "Python")
+Rel(routers, managers, "Delega la operación", "Python")
+Rel(cuentas, auth, "Delega la operación", "Python")
+Rel(managers, ws, "Avisa cuando un auto se ocupa o se libera", "Python")
+Rel(seguridad, auth0, "Obtiene las claves públicas", "HTTPS")
+Rel(auth, auth0, "Canjea el código con PKCE", "HTTPS")
+Rel(managers, servicios, "Consulta y guarda datos", "Python")
+Rel(auth, servicios, "Consulta y guarda cuentas", "Python")
+Rel(managers, publicador, "Pide publicar reserva.confirmada", "Python")
+Rel(servicios, db, "Ejecuta procedures", "SQL")
+Rel(publicador, broker, "Publica en alquiler.eventos", "AMQP")
+
+legend right
+<#transparent,#transparent>|<color:#000000>**Referencias**</color> |
+|<#438DD5><color:#FFFFFF> contenedor </color> |
+|<#85BBF0><color:#000000> componente </color> |
+|<#999999><color:#FFFFFF> sistema externo </color> |
+|<#transparent><color:#000000> recuadros punteados: contenedor y capas </color> |
+endlegend
+@enduml

@@ -47,6 +47,10 @@ public class Vino implements IAgregado {
     private List<Reseña> reseñas;
 
     public boolean tenesReseñasEnPeriodo(LocalDate[] fechas) {
+        return tenesReseñasEnPeriodo(fechas, null);
+    }
+
+    public boolean tenesReseñasEnPeriodo(LocalDate[] fechas, String tipo) {
 
         Reseña[] reseñasLista = reseñas.toArray(new Reseña[0]);
 
@@ -55,16 +59,16 @@ public class Vino implements IAgregado {
         LocalDate fechaHasta = fechas[1];
 
         // Creamos el iterador para las reseñas
-        IIterador iteradorReseñas = this.crearIterador(reseñasLista, fechas);
+        IIterador iteradorReseñas = new IteradorReseñas(reseñasLista, new LocalDate[]{fechas[0], fechas[1]}, tipo);
         iteradorReseñas.primero();
 
         while (!iteradorReseñas.haTerminado()) {
             Reseña reseña = (Reseña) iteradorReseñas.actual();
 
+            // Alcanza con una reseña que cumpla: antes se sobrescribía y solo valía la última
             if (iteradorReseñas.cumpleFiltro(reseña, new LocalDate[]{fechaDesde, fechaHasta})) {
-                estado =  true;
-            } else {
-                estado = false;
+                estado = true;
+                break;
             }
             iteradorReseñas.siguiente();
         }
@@ -72,12 +76,16 @@ public class Vino implements IAgregado {
     }
 
     public Double calcularPorcentajeDeSomelierEnPeriodo(LocalDate fechaDesde, LocalDate fechaHasta) {
+        return calcularPromedioEnPeriodo(fechaDesde, fechaHasta, null);
+    }
+
+    public Double calcularPromedioEnPeriodo(LocalDate fechaDesde, LocalDate fechaHasta, String tipo) {
         Integer contador = 0;
         Double acumulador = 0.0;
         Double promedio;
 
         for (Reseña reseña : this.reseñas) {
-            if (reseña.sosDeSomelier() && reseña.sosDePeriodo(fechaDesde, fechaHasta)) {
+            if (reseña.sosDeTipo(tipo) && reseña.sosDePeriodo(fechaDesde, fechaHasta)) {
                 acumulador += reseña.getCalificacion();
                 contador += 1;
             }

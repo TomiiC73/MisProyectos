@@ -1,0 +1,13 @@
+# HackerBank FIDO2: el codigo y el Dockerfile estan en el repo; aca solo el
+# arranque local (puerto solo en 127.0.0.1, sin bind mount de la base: seed.py
+# recrea el esquema en cada arranque).
+name: banco_app
+services:
+  hackerbank:
+    build:
+      context: "./banco_app"
+    container_name: hackerbank
+    ports:
+      # Solo loopback: acceso local, no expuesto en la red.
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped

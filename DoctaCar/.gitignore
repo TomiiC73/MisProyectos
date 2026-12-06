@@ -1,0 +1,16 @@
+# Variables de entorno locales
+.env
+
+# Sistema operativo
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# Node
+node_modules/
+dist/

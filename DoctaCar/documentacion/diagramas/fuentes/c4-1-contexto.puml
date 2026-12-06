@@ -1,0 +1,31 @@
+@startuml c4-1-contexto
+!include <C4/C4_Context>
+!include estilo.iuml
+
+title C4 nivel 1: Contexto
+
+Person(operador, "Operador de sucursal", "Administra la flota y las reservas desde el panel web.")
+System_Ext(integrador, "Sistema integrador", "Sistema de reservas de un socio comercial. En la demo lo representa Postman.")
+System_Ext(reportes, "Sistema de reportes", "Consulta el resumen de la flota.")
+
+System(sistema, "Sistema de Alquiler de Vehículos", "Administra vehículos y reservas. Confirma reservas sin doble alquiler y emite contratos.")
+
+System_Ext(auth0, "Auth0", "Emite los tokens de los sistemas y ofrece un ingreso alternativo.")
+Person(cliente, "Cliente", "Consulta el catálogo, se registra y reserva desde el panel web.")
+
+Rel(operador, sistema, "Administra la flota y las reservas", "HTTPS")
+Rel(cliente, sistema, "Consulta el catálogo, se registra y reserva", "HTTPS")
+Rel(integrador, auth0, "Pide un token", "OAuth 2.0 client_credentials")
+Rel(integrador, sistema, "Crea y confirma reservas", "REST + JWT")
+Rel(reportes, sistema, "Consulta el resumen de la flota", "REST + x-api-key")
+Rel(sistema, auth0, "Obtiene las claves públicas para validar los tokens", "HTTPS")
+Rel(sistema, cliente, "Notifica la confirmación de la reserva", "Email simulado")
+
+legend right
+<#transparent,#transparent>|<color:#000000>**Referencias**</color> |
+|<#08427B><color:#FFFFFF> persona </color> |
+|<#686868><color:#FFFFFF> persona externa </color> |
+|<#1168BD><color:#FFFFFF> sistema </color> |
+|<#999999><color:#FFFFFF> sistema externo </color> |
+endlegend
+@enduml

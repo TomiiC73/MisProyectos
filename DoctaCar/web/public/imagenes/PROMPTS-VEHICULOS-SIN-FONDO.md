@@ -1,0 +1,13 @@
+Imágenes generadas con image_gen integrado. Compartidas por Inicio y Reservas. Modelos no incluidos usan una referencia de su categoría.
+
+### miniatura-fiat-cronos
+Use case: product-mockup. Photorealistic isolated thumbnail of a pearl white Fiat Cronos compact four-door sedan, model year approximately 2023, accurate recognizable body proportions and front grille. Front three-quarter view facing LEFT, full car visible including all wheels, consistent elevated camera angle, centered with generous clear margins. Clean realistic catalog photography with subtle soft contact shadow only. Intended for tiny 80x48 pixel car rental reservation table thumbnail; prioritize clean silhouette and sharp readable detail. Transparent background. No text, no watermark, no environment, no people.
+
+### miniatura-volkswagen-taos
+Use case: product-mockup. Photorealistic isolated thumbnail of a pearl white Volkswagen Taos compact SUV, model year approximately 2024, accurate recognizable body proportions and front grille. Front three-quarter view facing LEFT, full car visible including all wheels, consistent elevated camera angle, centered with generous clear margins. Clean realistic catalog photography with subtle soft contact shadow only. Intended for tiny 80x48 pixel car rental reservation table thumbnail; prioritize clean silhouette and sharp readable detail. Transparent background. No text, no watermark, no environment, no people.
+
+### miniatura-chevrolet-onix
+Use case: product-mockup. Photorealistic isolated thumbnail of a metallic graphite Chevrolet Onix five-door hatchback, model year approximately 2021, accurate recognizable body proportions and front grille. Front three-quarter view facing LEFT, full car visible including all wheels, consistent elevated camera angle, centered with generous clear margins. Clean realistic catalog photography with subtle soft contact shadow only. Intended for tiny 80x48 pixel car rental reservation table thumbnail; prioritize clean silhouette and sharp readable detail. Transparent background. No text, no watermark, no environment, no people.
+
+### miniatura-renault-kangoo
+Use case: product-mockup. Photorealistic isolated catalog image of a white Renault Kangoo compact commercial cargo van, model year approximately 2022, accurate recognizable compact panel van proportions and front grille. Front three-quarter view facing LEFT, full car visible including all wheels, slightly elevated camera angle, centered with generous clear margins. Clean realistic catalog photography with subtle soft contact shadow only. For car rental website catalog and reservation table thumbnails, clean silhouette and sharp readable detail. Transparent background. No text, no watermark, no environment, no people.

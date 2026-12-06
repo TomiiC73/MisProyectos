@@ -363,4 +363,6 @@ if __name__ == "__main__":
     print(f"HackerBank disponible en: http://localhost:{SERVER_PORT}")
     if lan_ip:
         print(f"(o en tu misma wifi: http://{lan_ip}:{SERVER_PORT})")
-    app.run(debug=True, host="0.0.0.0", port=SERVER_PORT)
+    import os as _os
+    # Debug solo si se pide (FLASK_DEBUG=true): la consola de depuracion de Werkzeug permite ejecutar codigo
+    app.run(debug=_os.environ.get("FLASK_DEBUG", "false").lower() in ("1", "true", "yes"), host="0.0.0.0", port=SERVER_PORT)

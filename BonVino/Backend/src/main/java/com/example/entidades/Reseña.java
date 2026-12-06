@@ -42,6 +42,14 @@ public class Reseña {
                 (fechaHasta.isAfter(fecha) || fechaHasta.isEqual(fecha));
     }
 
+    public boolean sosDeTipo(String tipo) {
+        if (tipo == null || tipo.isBlank()) {
+            return sosDeSomelier();
+        }
+        String buscado = "amigos".equalsIgnoreCase(tipo) ? "amigo" : tipo.toLowerCase();
+        return buscado.equals(this.tipoReseña);
+    }
+
     public boolean sosDeSomelier() {
         return "premium".equals(this.tipoReseña);
     }

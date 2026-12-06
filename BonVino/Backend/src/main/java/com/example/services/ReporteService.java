@@ -37,7 +37,9 @@ public class ReporteService {
         LocalDate fechaDesde = interfazRankingVinos.tomarFechaDesde(inputDTO.getFechaDesde());
         LocalDate fechaHasta = interfazRankingVinos.tomarFechaHasta(inputDTO.getFechaHasta());
 
-        interfazRankingVinos.validarPeriodo(fechaDesde, fechaHasta);
+        if (!interfazRankingVinos.validarPeriodo(fechaDesde, fechaHasta)) {
+            throw new IllegalArgumentException("La fecha desde no puede ser posterior a la fecha hasta.");
+        }
         gestorRankingVinos.tomarFechaDesdeYHasta(fechaDesde, fechaHasta);
 
         String tipoReseña = interfazRankingVinos.tomarTipoReseña(inputDTO.getTipoReseña());

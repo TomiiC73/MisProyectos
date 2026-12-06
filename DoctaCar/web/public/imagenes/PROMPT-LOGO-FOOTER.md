@@ -1,0 +1,3 @@
+Edición con image_gen integrado. Referencia: logo.png.
+
+Use case: logo-brand. Edit target: supplied doctaCar car icon. Create its reversed color version for a dark navy website footer. Preserve the same car silhouette shape, orientation, two speed accents and overall identity and framing. Change navy car body and all navy details to crisp solid WHITE, keep speed accents golden yellow #F5B41A. Simplify any glow into clean edges for excellent readability at 54 pixels wide. True transparent background, no colored background, no white rectangular backing, no text, no letters, no mockup. Keep standalone mark centered.

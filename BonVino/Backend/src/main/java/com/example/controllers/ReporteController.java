@@ -18,15 +18,19 @@ public class ReporteController {
     private ReporteService reporteService;
 
     @PostMapping("/reporte-ranking-vinos")
-    public String generarRankingVinos(@RequestBody InputDTO inputDTO) throws IOException {
+    public org.springframework.http.ResponseEntity<String> generarRankingVinos(@RequestBody InputDTO inputDTO) throws IOException {
 
         try {
             reporteService.generarReporte(inputDTO);
-            return "Reporte generado exitosamente.";
+            return org.springframework.http.ResponseEntity.ok("Reporte generado exitosamente.");
+
+        } catch (IllegalArgumentException | java.time.format.DateTimeParseException e) {
+            log.warn("Solicitud inválida: {}", e.getMessage());
+            return org.springframework.http.ResponseEntity.badRequest().body("Solicitud inválida: " + e.getMessage());
 
         } catch (IOException e) {
             log.error("Error al generar el reporte: {}", e.getMessage());
-            return "Error al generar el reporte.";
+            return org.springframework.http.ResponseEntity.status(500).body("Error al generar el reporte.");
         }
     }
 }

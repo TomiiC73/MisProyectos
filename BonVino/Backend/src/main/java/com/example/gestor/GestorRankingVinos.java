@@ -82,7 +82,7 @@ public class GestorRankingVinos implements IAgregado {
         LocalDate fechaDesde = fechas[0];
         LocalDate fechaHasta = fechas[1];
 
-        Double promedio = vino.calcularPorcentajeDeSomelierEnPeriodo(fechaDesde, fechaHasta);
+        Double promedio = vino.calcularPromedioEnPeriodo(fechaDesde, fechaHasta, this.tipoReseñaSeleccionada);
 
         if (promedio != null) {
             acumulador += promedio;
@@ -104,7 +104,7 @@ public class GestorRankingVinos implements IAgregado {
         while (!iteradorVinos.haTerminado()) {
             Vino vino = (Vino) iteradorVinos.actual();
 
-            if (iteradorVinos.cumpleFiltro(vino, filtros) && vino.tenesReseñasEnPeriodo(filtros)) {
+            if (iteradorVinos.cumpleFiltro(vino, filtros) && vino.tenesReseñasEnPeriodo(filtros, this.tipoReseñaSeleccionada)) {
                 String[] infoVino = new String[7]; // Array para almacenar los datos
                 infoVino[0] = vino.getNombre();
                 infoVino[1] = String.valueOf(this.calcularPorcentajeDeSomelierEnPeriodo(filtros, vino));

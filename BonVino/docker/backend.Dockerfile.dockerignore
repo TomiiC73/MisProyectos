@@ -1,0 +1,10 @@
+target/
+.mvn/
+mvnw
+mvnw.cmd
+*.db
+.git/
+.idea/
+HELP.md
+.env
+.env.*

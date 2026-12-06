@@ -7,10 +7,12 @@ import ar.edu.utn.frc.backend.dto.DTONotificacion;
 import ar.edu.utn.frc.backend.dtosApiExterna.DTOCoordenada;
 import ar.edu.utn.frc.backend.dtosApiExterna.DTOPosicionAPI;
 import ar.edu.utn.frc.backend.entities.Posicion;
+import ar.edu.utn.frc.backend.entities.Prueba;
 import ar.edu.utn.frc.backend.entities.Vehiculo;
 import ar.edu.utn.frc.backend.repositorios.EmpleadoRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PosicionRepositorio;
 import ar.edu.utn.frc.backend.repositorios.PruebaRepositorio;
+import java.util.Optional;
 import ar.edu.utn.frc.backend.repositorios.VehiculoRepositorio;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.service.spi.ServiceException;
@@ -117,7 +119,13 @@ public class PosicionService {
 
     public boolean verificarPunto(Posicion posicion, DTOPosicionAPI dtoPosicionAPI, Long vehiculoId) {
         Coordenada punto = new Coordenada(posicion.getLatitud(), posicion.getLongitud());
-        Long legajo = pruebaRepositorio.findEmpleadoIdByVehiculoId(vehiculoId);
+        // Solo se evalúan vehículos con una prueba en curso; si no hay, no hay incidente que registrar
+        Optional<Prueba> pruebaEnCurso = pruebaRepositorio.findPruebaByVehiculoIdAndFechaHoraFinIsNull(vehiculoId);
+        if (pruebaEnCurso.isEmpty()) {
+            log.info("El vehículo {} no está en una prueba: no se evalúan límites.", vehiculoId);
+            return false;
+        }
+        Long legajo = pruebaEnCurso.get().getEmpleado().getLegajo();
 
         // Instanciar la zona y cargar las zonas desde la API
         Zona zonaGeografica = new Zona();
@@ -125,7 +133,8 @@ public class PosicionService {
 
         // Verificar si el punto está dentro de alguna zona restringida
         boolean dentroDeZonaRestringida = zonaGeografica.verificarPunto(punto);
-        boolean dentroDelRadio = false;
+        // Sin configuración de la agencia no se puede medir el radio: no se alerta por radio
+        boolean dentroDelRadio = true;
 
         // Obtenemos las coordenadas de la agencia y el radio admitido
         DTOCoordenada coordenadasAgenciaDto = dtoPosicionAPI.getCoordenadasAgencia();
@@ -138,9 +147,7 @@ public class PosicionService {
             Double distancia = ObtenerDistancia.calcularDistancia(coordenadasAgencia1, punto);
 
             // Si la distancia es menor o igual al radio admitido, el vehículo está dentro del radio
-            if (distancia <= radioAdmitidoKm) {
-                dentroDelRadio = true;
-            }
+            dentroDelRadio = distancia <= radioAdmitidoKm;
         } else {
             log.info("coordenadas nulas");
         }

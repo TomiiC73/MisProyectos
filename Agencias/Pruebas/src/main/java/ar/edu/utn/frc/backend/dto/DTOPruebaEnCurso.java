@@ -10,6 +10,7 @@ import lombok.*;
 
 public class DTOPruebaEnCurso {
 
+    private Long id;
     private String patente;
     private String nombreInteresado;
     private String apellidoInteresado;

@@ -47,6 +47,16 @@ public class PruebaController {
 
             return ResponseEntity.status(HttpStatus.CREATED).body(pruebaCreada); // Devuelve 201 Created
 
+        } catch (jakarta.persistence.EntityNotFoundException e) {
+            log.warn("Recurso inexistente al crear la prueba: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        } catch (IllegalStateException e) {
+            // Interesado restringido, licencia vencida o vehículo en uso
+            log.warn("Prueba rechazada: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+        } catch (IllegalArgumentException e) {
+            log.warn("Solicitud inválida: {}", e.getMessage());
+            return ResponseEntity.badRequest().body(null);
         } catch (Exception e) {
             // Log de error
             log.error("Error al crear la prueba: ", e);
@@ -85,6 +95,9 @@ public class PruebaController {
             return pruebaFinalizadaOpt.map(ResponseEntity::ok)
                     .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(null));
 
+        } catch (IllegalStateException e) {
+            log.warn("Finalización rechazada: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
         } catch (Exception e) {
             log.error("Error al finalizar la prueba: ", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);

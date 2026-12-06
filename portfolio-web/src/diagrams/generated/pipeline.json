@@ -1,0 +1,175 @@
+{
+  "source": ".gitlab-ci.yml + .gitlab/ci/*.yml",
+  "stageCount": 8,
+  "jobCount": 26,
+  "stages": [
+    {
+      "id": "secrets-scan",
+      "title": "1. secrets-scan",
+      "sub": "detect-secrets",
+      "kind": "security",
+      "items": [
+        {
+          "name": "secrets-scan:api",
+          "type": "job"
+        },
+        {
+          "name": "secrets-scan:web",
+          "type": "job"
+        },
+        {
+          "name": "secrets-scan:notifications",
+          "type": "job"
+        },
+        {
+          "name": "secrets-scan:nginx",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "code-lint",
+      "title": "2. code-lint",
+      "sub": "Pylint + Bandit · ESLint",
+      "kind": "security",
+      "items": [
+        {
+          "name": "code-lint:api",
+          "type": "job"
+        },
+        {
+          "name": "code-lint:web",
+          "type": "job"
+        },
+        {
+          "name": "code-lint:notifications",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "docker-lint",
+      "title": "3. docker-lint",
+      "sub": "Hadolint",
+      "kind": "security",
+      "items": [
+        {
+          "name": "docker-lint:api",
+          "type": "job"
+        },
+        {
+          "name": "docker-lint:web",
+          "type": "job"
+        },
+        {
+          "name": "docker-lint:db",
+          "type": "job"
+        },
+        {
+          "name": "docker-lint:notifications",
+          "type": "job"
+        },
+        {
+          "name": "docker-lint:nginx",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "iac-scan",
+      "title": "4. iac-scan",
+      "sub": "Checkov",
+      "kind": "security",
+      "items": [
+        {
+          "name": "iac-scan:dockerfiles",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "5. build",
+      "sub": "docker build + push",
+      "kind": "infra",
+      "items": [
+        {
+          "name": "build:api",
+          "type": "job"
+        },
+        {
+          "name": "build:web",
+          "type": "job"
+        },
+        {
+          "name": "build:db",
+          "type": "job"
+        },
+        {
+          "name": "build:notifications",
+          "type": "job"
+        },
+        {
+          "name": "build:nginx",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "image-scan",
+      "title": "6. image-scan",
+      "sub": "Trivy",
+      "kind": "security",
+      "items": [
+        {
+          "name": "image-scan:api",
+          "type": "job"
+        },
+        {
+          "name": "image-scan:web",
+          "type": "job"
+        },
+        {
+          "name": "image-scan:db",
+          "type": "job"
+        },
+        {
+          "name": "image-scan:notifications",
+          "type": "job"
+        },
+        {
+          "name": "image-scan:nginx",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "title": "7. deploy",
+      "sub": "docker compose (SSH) · curl (health checks)",
+      "kind": "action",
+      "items": [
+        {
+          "name": "deploy:production",
+          "type": "job"
+        },
+        {
+          "name": "verify:deployment",
+          "type": "job"
+        }
+      ]
+    },
+    {
+      "id": "production-tests",
+      "title": "8. production-tests",
+      "sub": "curl (health checks)",
+      "kind": "action",
+      "items": [
+        {
+          "name": "production-tests:health-checks",
+          "type": "job"
+        }
+      ]
+    }
+  ]
+}

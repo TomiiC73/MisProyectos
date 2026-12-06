@@ -1,0 +1,509 @@
+newman
+
+Alquiler de vehículos urbanos
+
+❏ Salud
+↳ Estado de la API
+  POST http://localhost:8090/oauth/token   POST http://localhost:8090/oauth/token [200 OK, 1.13kB, 40ms]
+[200 OK, 984B, 43ms]
+  GET http://localhost:8000/health [200 OK, 218B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  status ok
+
+❏ Vehículos
+↳ Listar vehículos
+  GET http://localhost:8000/api/v1/vehiculos [200 OK, 8.75kB, 10ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  Devuelve una lista con los vehículos del seed
+  ✓  Cada vehículo tiene todos los campos
+
+↳ Listar vehículos por categoría y estado
+  GET http://localhost:8000/api/v1/vehiculos?categoria=SUV&estado=DISPONIBLE [200 OK, 2.47kB, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Solo SUV disponibles
+  ✓  Incluye el VW Taos del seed
+
+↳ Listar vehículos por sucursal
+  GET http://localhost:8000/api/v1/vehiculos?sucursal=Aeropuerto [200 OK, 2.94kB, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Solo de la sucursal Aeropuerto
+
+↳ Listar vehículos disponibles en un período
+  GET http://localhost:8000/api/v1/vehiculos?disponibleDesde=2026-12-16T13:00:00Z&disponibleHasta=2026-12-19T13:00:00Z [200 OK, 8.41kB, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Solo vehículos en estado DISPONIBLE
+  ✓  No incluye el que está en mantenimiento ni el dado de baja
+
+↳ 400 filtro de disponibilidad incompleto
+  GET http://localhost:8000/api/v1/vehiculos?disponibleDesde=2026-12-16T13:00:00Z [400 Bad Request, 463B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 400
+  ✓  Error validacion
+  ✓  Indica el campo que falta
+
+↳ Crear vehículo
+  POST http://localhost:8000/api/v1/vehiculos [201 Created, 368B, 5ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 201
+  ✓  Content-Type application/json
+  ✓  Devuelve el vehículo creado en estado DISPONIBLE
+
+↳ 400 patente con formato inválido
+  POST http://localhost:8000/api/v1/vehiculos [400 Bad Request, 437B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 400
+  ✓  Error validacion
+  ✓  Indica que el error está en la patente
+
+↳ 400 campos faltantes
+  POST http://localhost:8000/api/v1/vehiculos [400 Bad Request, 613B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 400
+  ✓  Error validacion
+  ✓  Lista los campos con error
+
+↳ 409 patente duplicada
+  POST http://localhost:8000/api/v1/vehiculos [409 Conflict, 345B, 3ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error patente-duplicada
+
+↳ Obtener vehículo
+  GET http://localhost:8000/api/v1/vehiculos/51 [200 OK, 363B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Es el vehículo creado
+
+↳ Modificar vehículo
+  PUT http://localhost:8000/api/v1/vehiculos/51 [200 OK, 369B, 6ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Guarda los cambios
+  ✓  La patente no cambia
+
+↳ 404 vehículo inexistente
+  GET http://localhost:8000/api/v1/vehiculos/999999 [404 Not Found, 322B, 3ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+↳ 409 modificar un vehículo dado de baja
+  PUT http://localhost:8000/api/v1/vehiculos/7 [409 Conflict, 359B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error estado-invalido
+
+↳ Reservar el vehículo creado
+  POST http://localhost:8000/api/v1/reservas [201 Created, 413B, 6ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 201
+
+↳ Confirmar la reserva del vehículo creado
+  POST http://localhost:8000/api/v1/reservas/5/confirmacion [200 OK, 528B, 12ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Reserva CONFIRMADA
+
+↳ 409 dar de baja un vehículo con reservas confirmadas
+  DELETE http://localhost:8000/api/v1/vehiculos/51 [409 Conflict, 357B, 3ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error vehiculo-con-reservas
+
+↳ Crear vehículo para dar de baja
+  POST http://localhost:8000/api/v1/vehiculos [201 Created, 368B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 201
+
+↳ Dar de baja vehículo
+  DELETE http://localhost:8000/api/v1/vehiculos/52 [204 No Content, 159B, 4ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 204
+
+↳ Verificar vehículo dado de baja
+  GET http://localhost:8000/api/v1/vehiculos/52 [200 OK, 357B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Estado BAJA
+
+❏ Reservas
+↳ Crear vehículo para reservas
+  POST http://localhost:8000/api/v1/vehiculos [201 Created, 368B, 4ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 201
+
+↳ Crear reserva
+  POST http://localhost:8000/api/v1/reservas [201 Created, 413B, 4ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 201
+  ✓  Content-Type application/json
+  ✓  Reserva PENDIENTE con todos los campos
+  ✓  Precio = tarifa diaria x 3 días
+
+↳ Listar reservas
+  GET http://localhost:8000/api/v1/reservas [200 OK, 1.52kB, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  Incluye la reserva creada
+
+↳ Listar reservas con filtros
+  GET http://localhost:8000/api/v1/reservas?estado=PENDIENTE&clienteDni=30111222&vehiculoId=53 [200 OK, 482B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Solo reservas PENDIENTE de Ana para el vehículo
+
+↳ Obtener reserva
+  GET http://localhost:8000/api/v1/reservas/6 [200 OK, 408B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Es la reserva creada
+
+↳ Modificar reserva
+  PUT http://localhost:8000/api/v1/reservas/6 [200 OK, 408B, 4ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Cambia la fecha de fin
+  ✓  Recalcula el precio (4 días)
+
+↳ 400 DNI con formato inválido
+  POST http://localhost:8000/api/v1/reservas [400 Bad Request, 407B, 1ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 400
+  ✓  Error validacion
+  ✓  Indica el campo clienteDni
+
+↳ 422 fin anterior al inicio
+  POST http://localhost:8000/api/v1/reservas [422 Unprocessable Content, 366B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 422
+  ✓  Error fechas-invalidas
+
+↳ 422 inicio en el pasado
+  POST http://localhost:8000/api/v1/reservas [422 Unprocessable Content, 351B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 422
+  ✓  Error fechas-invalidas
+
+↳ 409 reserva duplicada
+  POST http://localhost:8000/api/v1/reservas [409 Conflict, 377B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error reserva-duplicada
+
+↳ 409 vehículo no disponible en esas fechas
+  POST http://localhost:8000/api/v1/reservas [409 Conflict, 365B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error vehiculo-no-disponible
+
+↳ 409 vehículo en mantenimiento
+  POST http://localhost:8000/api/v1/reservas [409 Conflict, 353B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error vehiculo-no-disponible
+
+↳ 404 vehículo inexistente
+  POST http://localhost:8000/api/v1/reservas [404 Not Found, 322B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+↳ 404 cliente inexistente
+  POST http://localhost:8000/api/v1/reservas [404 Not Found, 330B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+↳ 404 reserva inexistente
+  GET http://localhost:8000/api/v1/reservas/999999 [404 Not Found, 320B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+↳ Cancelar reserva
+  DELETE http://localhost:8000/api/v1/reservas/6 [204 No Content, 159B, 6ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 204
+
+↳ Verificar reserva cancelada
+  GET http://localhost:8000/api/v1/reservas/6 [200 OK, 408B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Estado CANCELADA
+
+↳ 409 cancelar una reserva ya cancelada
+  DELETE http://localhost:8000/api/v1/reservas/6 [409 Conflict, 346B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error estado-invalido
+
+↳ 409 modificar una reserva cancelada
+  PUT http://localhost:8000/api/v1/reservas/6 [409 Conflict, 371B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error estado-invalido
+
+❏ Confirmación
+↳ Preparar escenario de confirmación
+  GET http://localhost:8000/api/v1/reservas?estado=PENDIENTE [200 OK, 889B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ┌
+  │ 'Escenario de confirmación: reservas del seed'
+  └
+
+↳ Confirmar reserva de Ana (Onix): 200 con contrato
+  POST http://localhost:8000/api/v1/reservas/4/confirmacion [200 OK, 527B, 9ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  La reserva queda CONFIRMADA
+  ✓  Genera el contrato
+
+↳ Confirmar reserva de Elena: 409 vehículo no disponible
+  POST http://localhost:8000/api/v1/reservas/2/confirmacion [409 Conflict, 365B, 4ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error vehiculo-no-disponible
+
+↳ Verificar reserva de Elena rechazada
+  GET http://localhost:8000/api/v1/reservas/2 [200 OK, 427B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  RECHAZADA por VEHICULO_NO_DISPONIBLE
+
+↳ Confirmar reserva de Bruno: 422 licencia vencida
+  POST http://localhost:8000/api/v1/reservas/3/confirmacion [422 Unprocessable Content, 379B, 4ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 422
+  ✓  Error verificacion-rechazada
+
+↳ Verificar reserva de Bruno rechazada
+  GET http://localhost:8000/api/v1/reservas/3 [200 OK, 421B, 2ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  RECHAZADA por LICENCIA_VENCIDA
+
+↳ Repetir confirmación: 409 estado inválido
+  POST http://localhost:8000/api/v1/reservas/4/confirmacion [409 Conflict, 372B, 3ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 409
+  ✓  Error estado-invalido
+
+↳ Confirmar reserva inexistente: 404
+  POST http://localhost:8000/api/v1/reservas/999999/confirmacion [404 Not Found, 320B, 4ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+↳ Esperar la notificación del worker
+  GET http://localhost:8000/api/v1/reservas/4 [200 OK, 423B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  El worker notificó al cliente (notificadaEn)
+
+❏ Contratos
+↳ Obtener contrato de la confirmación
+  GET http://localhost:8000/api/v1/contratos/3 [200 OK, 301B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  Es el contrato de la reserva confirmada
+
+↳ Obtener contrato del seed
+  GET http://localhost:8000/api/v1/contratos/1 [200 OK, 302B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Número CTR-000001 de la reserva 1
+
+↳ 404 contrato inexistente
+  GET http://localhost:8000/api/v1/contratos/999999 [404 Not Found, 321B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 404
+  ✓  Error no-encontrado
+
+❏ Flota
+↳ Resumen de la flota con API key
+  GET http://localhost:8000/api/v1/flota/resumen [200 OK, 263B, 3ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Content-Type application/json
+  ✓  Tiene los cuatro contadores
+  ✓  Los contadores suman el total
+  ✓  Incluye los 50 vehículos del seed
+
+↳ 401 sin API key
+  GET http://localhost:8000/api/v1/flota/resumen [401 Unauthorized, 322B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 401
+  ✓  Error no-autenticado
+
+↳ 401 API key incorrecta
+  GET http://localhost:8000/api/v1/flota/resumen [401 Unauthorized, 322B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 401
+  ✓  Error no-autenticado
+
+❏ Seguridad
+↳ 401 sin token
+  GET http://localhost:8000/api/v1/vehiculos [401 Unauthorized, 340B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 401
+  ✓  Error no-autenticado
+
+↳ 401 token inválido
+  GET http://localhost:8000/api/v1/vehiculos [401 Unauthorized, 319B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 401
+  ✓  Error no-autenticado
+
+↳ 401 header Authorization sin Bearer
+  GET http://localhost:8000/api/v1/vehiculos [401 Unauthorized, 352B, 1ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 401
+  ✓  Error no-autenticado
+
+↳ Cliente Consulta lista vehículos: 200
+  GET http://localhost:8000/api/v1/vehiculos [200 OK, 9.23kB, 4ms]
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 200
+  ✓  Devuelve la lista
+
+↳ Cliente Consulta lista reservas: 403
+  GET http://localhost:8000/api/v1/reservas [403 Forbidden, 334B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 403
+  ✓  Error sin-permiso
+  ✓  Indica el scope que falta
+
+↳ Cliente Consulta crea vehículo: 403
+  POST http://localhost:8000/api/v1/vehiculos [403 Forbidden, 336B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 403
+  ✓  Error sin-permiso
+
+↳ Cliente Consulta confirma reserva: 403
+  POST http://localhost:8000/api/v1/reservas/1/confirmacion [403 Forbidden, 337B, 2ms]
+  ✓  Error con formato problem+json (RFC 9457)
+  ✓  Devuelve el mismo X-Correlation-ID
+  ✓  Responde en menos de 2 segundos
+  ✓  Status 403
+  ✓  Error sin-permiso
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              63 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             122 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              65 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             291 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 1321ms                                  │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 42.1kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 43ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

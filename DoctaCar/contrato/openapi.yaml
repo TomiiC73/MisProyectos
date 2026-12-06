@@ -1,0 +1,1191 @@
+openapi: 3.1.0
+
+info:
+  title: API de Alquiler de Vehículos
+  version: 2.0.0
+  description: |
+    API REST para administrar la flota y las reservas de una empresa de alquiler de vehículos.
+    TPI IAEW 2026, dominio 7.
+
+    ## Autenticación
+    - OAuth 2.0 con JWT: se pide un token a Auth0 con `client_credentials` y se envía en el
+      header `Authorization: Bearer <token>`. Cada operación indica el scope que necesita.
+    - API key: solo `GET /api/v1/flota/resumen`, con el header `x-api-key`.
+    - Panel web: cuentas propias con cookies HttpOnly. Las escrituras con cookie llevan el header
+      `X-CSRF-Protection: 1`. Un cliente solo accede a sus reservas y contratos.
+
+    ## WebSocket
+    `GET /ws/disponibilidad` abre un WebSocket y necesita el scope `read:vehiculos`. Un integrador
+    envía el token en `?token=<jwt>`; el panel usa su cookie de sesión. Si falla la autenticación,
+    se cierra con el código 1008.
+
+    | Evento | Campos | Cuándo |
+    |---|---|---|
+    | `conectado` | `mensaje` | Al conectarse. |
+    | `vehiculo.ocupado` | `reservaId`, `vehiculoId`, `patente`, `inicio`, `fin` | Se confirma una reserva. |
+    | `vehiculo.liberado` | `reservaId`, `vehiculoId`, `inicio`, `fin` | Se cancela una reserva confirmada. |
+    | `vehiculo.estado` | `vehiculoId`, `patente`, `estado` | Cambia el estado de un vehículo. |
+
+    ## Paginado
+    `GET /api/v1/catalogo`, `GET /api/v1/vehiculos` y `GET /api/v1/reservas` aceptan `pagina` (desde 1)
+    y `tamanio` (hasta 100). El cuerpo sigue siendo un array, y el backend informa los números en los
+    headers `X-Total-Count`, `X-Total-Paginas`, `X-Pagina` y `X-Tamanio-Pagina`. Sin esos parámetros
+    devuelve todas las filas.
+
+    ## Convenciones
+    - Los errores usan el formato RFC 9457 (`application/problem+json`).
+    - Las fechas van en ISO 8601 y en UTC. Los montos son enteros, en pesos.
+    - Dos reservas no se superponen si una termina justo cuando empieza la otra.
+
+servers:
+  - url: http://localhost:8000
+    description: Local (Docker Compose)
+
+tags:
+  - name: Cuentas
+    description: Registro y sesiones de las personas que usan el panel.
+  - name: Catálogo
+    description: Vehículos disponibles, sin autenticación.
+  - name: Vehículos
+    description: Alta, baja, modificación y consulta de vehículos.
+  - name: Reservas
+    description: Alta, modificación, cancelación, consulta y confirmación de reservas.
+  - name: Contratos
+    description: Contratos generados al confirmar una reserva.
+  - name: Flota
+    description: Resumen de la flota, protegido con API key.
+  - name: Salud
+    description: Estado de la API.
+
+paths:
+  /api/v1/auth/registro:
+    post:
+      tags: [Cuentas]
+      operationId: registrarCuenta
+      summary: Crear una cuenta de cliente
+      description: Público. Deja la sesión iniciada con cookies HttpOnly. Requiere `X-CSRF-Protection`.
+      security: []
+      responses:
+        '201': {description: Cuenta creada.}
+        '400': {description: Datos inválidos o contraseña débil.}
+        '409': {description: El email o el DNI no están disponibles.}
+  /api/v1/auth/ingreso:
+    post:
+      tags: [Cuentas]
+      operationId: ingresar
+      summary: Iniciar sesión
+      description: Público. Cinco intentos fallidos bloquean la cuenta 15 minutos.
+      security: []
+      responses:
+        '200': {description: Sesión iniciada.}
+        '401': {description: Credenciales incorrectas.}
+  /api/v1/auth/refresco:
+    post:
+      tags: [Cuentas]
+      operationId: refrescarSesion
+      summary: Renovar la sesión
+      description: Rota el refresh token. Reusar uno viejo revoca la sesión.
+      security: []
+      responses:
+        '200': {description: Sesión renovada.}
+        '401': {description: Sesión inválida.}
+  /api/v1/auth/salida:
+    post:
+      tags: [Cuentas]
+      operationId: salir
+      summary: Cerrar la sesión
+      security: []
+      responses:
+        '204': {description: Sesión cerrada.}
+  /api/v1/auth/licencia:
+    put:
+      tags: [Cuentas]
+      operationId: guardarLicencia
+      summary: Cargar el vencimiento de la licencia
+      description: La carga el cliente antes de su primer alquiler. Sin ella, crear una reserva da `422`.
+      security: []
+      responses:
+        '200': {description: Licencia guardada.}
+        '400': {description: La fecha no tiene formato válido.}
+        '401': {description: No hay sesión.}
+        '403': {description: La cuenta no es de un cliente.}
+        '422': {description: 'La licencia ya venció (`licencia-vencida`).'}
+  /api/v1/auth/yo:
+    get:
+      tags: [Cuentas]
+      operationId: verCuenta
+      summary: Ver la cuenta de la sesión
+      security: []
+      responses:
+        '200': {description: Datos de la cuenta.}
+        '401': {description: No hay sesión.}
+  /api/v1/catalogo:
+    get:
+      tags: [Catálogo]
+      operationId: verCatalogo
+      summary: Ver los vehículos disponibles
+      description: |
+        Público, sin token. Solo devuelve vehículos en estado `DISPONIBLE`. Si se envían
+        `disponibleDesde` y `disponibleHasta`, se limita a los que se pueden reservar en ese período.
+      security: []
+      parameters:
+        - {name: pagina, in: query, schema: {type: integer, minimum: 1}}
+        - {name: tamanio, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: orden, in: query, schema: {type: string, enum: [precio-asc, precio-desc, nombre, disponibilidad]}}
+        - {name: categoria, in: query, schema: {$ref: '#/components/schemas/Categoria'}}
+        - {name: sucursal, in: query, schema: {type: string}}
+        - {name: disponibleDesde, in: query, schema: {type: string, format: date-time}}
+        - {name: disponibleHasta, in: query, schema: {type: string, format: date-time}}
+      responses:
+        '200':
+          description: Vehículos disponibles.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vehiculo'
+        '400':
+          description: Parámetros inválidos.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/vehiculos:
+    get:
+      tags: [Vehículos]
+      operationId: listarVehiculos
+      summary: Listar vehículos
+      description: |
+        Todos los filtros son opcionales. Si se envían `disponibleDesde` y `disponibleHasta`,
+        devuelve solo los vehículos que se pueden reservar en ese período.
+      security:
+        - auth0: [read:vehiculos]
+      parameters:
+        - {name: pagina, in: query, schema: {type: integer, minimum: 1}}
+        - {name: tamanio, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: orden, in: query, schema: {type: string, enum: [precio-asc, precio-desc, nombre, disponibilidad]}}
+        - {name: texto, in: query, description: 'Busca en marca, modelo, patente y categoría.', schema: {type: string, maxLength: 80}}
+        - name: categoria
+          in: query
+          schema:
+            $ref: '#/components/schemas/Categoria'
+        - name: sucursal
+          in: query
+          schema:
+            type: string
+          example: Córdoba Centro
+        - name: estado
+          in: query
+          schema:
+            $ref: '#/components/schemas/EstadoVehiculo'
+        - name: disponibleDesde
+          in: query
+          schema:
+            type: string
+            format: date-time
+          example: '2026-10-15T13:00:00Z'
+        - name: disponibleHasta
+          in: query
+          schema:
+            type: string
+            format: date-time
+          example: '2026-10-18T13:00:00Z'
+      responses:
+        '200':
+          description: Lista de vehículos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vehiculo'
+              examples:
+                disponibles:
+                  summary: Vehículos libres del 15 al 18 de octubre
+                  value:
+                    - id: 7
+                      patente: AB987MN
+                      marca: Chevrolet
+                      modelo: Onix
+                      anio: 2021
+                      categoria: ECONOMICO
+                      tarifaDiaria: 23000
+                      sucursal: Aeropuerto
+                      estado: DISPONIBLE
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+    post:
+      tags: [Vehículos]
+      operationId: crearVehiculo
+      summary: Crear un vehículo
+      description: El vehículo se crea con estado `DISPONIBLE`.
+      security:
+        - auth0: [write:vehiculos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehiculoNuevo'
+            examples:
+              onix:
+                value:
+                  patente: AB987MN
+                  marca: Chevrolet
+                  modelo: Onix
+                  anio: 2021
+                  categoria: ECONOMICO
+                  tarifaDiaria: 23000
+                  sucursal: Aeropuerto
+      responses:
+        '201':
+          description: Vehículo creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+              examples:
+                onix:
+                  $ref: '#/components/examples/Vehiculo'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '409':
+          description: Ya existe un vehículo con esa patente.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                patenteDuplicada:
+                  value:
+                    type: patente-duplicada
+                    title: Patente duplicada
+                    status: 409
+                    detail: Ya existe un vehículo con la patente AB987MN.
+
+  /api/v1/vehiculos/{vehiculoId}:
+    parameters:
+      - $ref: '#/components/parameters/VehiculoId'
+    get:
+      tags: [Vehículos]
+      operationId: obtenerVehiculo
+      summary: Obtener un vehículo
+      security:
+        - auth0: [read:vehiculos]
+      responses:
+        '200':
+          description: El vehículo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+              examples:
+                onix:
+                  $ref: '#/components/examples/Vehiculo'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    put:
+      tags: [Vehículos]
+      operationId: modificarVehiculo
+      summary: Modificar un vehículo
+      description: |
+        Reemplaza los datos del vehículo. La patente no se puede cambiar. Para dar de baja se usa
+        `DELETE`, por eso `estado` solo acepta `DISPONIBLE` o `EN_MANTENIMIENTO`.
+      security:
+        - auth0: [write:vehiculos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehiculoModificado'
+            examples:
+              mantenimiento:
+                summary: Mandar el auto a mantenimiento
+                value:
+                  marca: Chevrolet
+                  modelo: Onix
+                  anio: 2021
+                  categoria: ECONOMICO
+                  tarifaDiaria: 24500
+                  sucursal: Aeropuerto
+                  estado: EN_MANTENIMIENTO
+      responses:
+        '200':
+          description: Vehículo modificado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: El vehículo está dado de baja y no se puede modificar.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [Vehículos]
+      operationId: darDeBajaVehiculo
+      summary: Dar de baja un vehículo
+      description: |
+        El vehículo no se borra: pasa a estado `BAJA`. No se puede dar de baja si tiene reservas
+        confirmadas a futuro.
+      security:
+        - auth0: [write:vehiculos]
+      responses:
+        '204':
+          description: Vehículo dado de baja.
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: El vehículo tiene reservas confirmadas a futuro.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                conReservas:
+                  value:
+                    type: vehiculo-con-reservas
+                    title: Vehículo con reservas
+                    status: 409
+                    detail: El vehículo tiene 1 reserva confirmada a futuro.
+
+  /api/v1/reservas:
+    get:
+      tags: [Reservas]
+      operationId: listarReservas
+      summary: Listar reservas
+      description: Todos los filtros son opcionales.
+      security:
+        - auth0: [read:reservas]
+      parameters:
+        - {name: pagina, in: query, schema: {type: integer, minimum: 1}}
+        - {name: tamanio, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - name: estado
+          in: query
+          schema:
+            $ref: '#/components/schemas/EstadoReserva'
+        - name: clienteDni
+          in: query
+          schema:
+            $ref: '#/components/schemas/Dni'
+        - name: vehiculoId
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de reservas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reserva'
+              examples:
+                pendientes:
+                  summary: Reservas pendientes
+                  value:
+                    - id: 15
+                      vehiculoId: 7
+                      clienteDni: '30111222'
+                      inicio: '2026-10-15T13:00:00Z'
+                      fin: '2026-10-18T13:00:00Z'
+                      estado: PENDIENTE
+                      precio: 69000
+                      motivoRechazo: null
+                      contratoId: null
+                      notificadaEn: null
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+    post:
+      tags: [Reservas]
+      operationId: crearReserva
+      summary: Crear una reserva
+      description: |
+        La reserva se crea como `PENDIENTE` y todavía no ocupa el auto. Si en ese momento el auto
+        ya está confirmado para esas fechas, se rechaza enseguida con `409`.
+      security:
+        - auth0: [write:reservas]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaNueva'
+            examples:
+              anaOnix:
+                summary: Ana reserva el Onix por tres días
+                value:
+                  vehiculoId: 7
+                  clienteDni: '30111222'
+                  inicio: '2026-10-15T13:00:00Z'
+                  fin: '2026-10-18T13:00:00Z'
+      responses:
+        '201':
+          description: Reserva creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              examples:
+                pendiente:
+                  $ref: '#/components/examples/ReservaPendiente'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: El auto no está disponible o el cliente ya tiene una reserva igual.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                vehiculoNoDisponible:
+                  $ref: '#/components/examples/ErrorVehiculoNoDisponible'
+                reservaDuplicada:
+                  $ref: '#/components/examples/ErrorReservaDuplicada'
+        '422':
+          description: Las fechas no son válidas.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                fechasInvalidas:
+                  $ref: '#/components/examples/ErrorFechasInvalidas'
+
+  /api/v1/reservas/{reservaId}:
+    parameters:
+      - $ref: '#/components/parameters/ReservaId'
+    get:
+      tags: [Reservas]
+      operationId: obtenerReserva
+      summary: Obtener una reserva
+      description: |
+        Después de confirmar la reserva, `notificadaEn` toma valor cuando el worker procesa el
+        evento `reserva.confirmada`.
+      security:
+        - auth0: [read:reservas]
+      responses:
+        '200':
+          description: La reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              examples:
+                confirmada:
+                  $ref: '#/components/examples/ReservaConfirmada'
+                rechazada:
+                  summary: Reserva rechazada por licencia vencida
+                  value:
+                    id: 3
+                    vehiculoId: 5
+                    clienteDni: '28999888'
+                    inicio: '2026-09-30T13:00:00Z'
+                    fin: '2026-10-02T13:00:00Z'
+                    estado: RECHAZADA
+                    precio: 96000
+                    motivoRechazo: LICENCIA_VENCIDA
+                    contratoId: null
+                    notificadaEn: null
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    put:
+      tags: [Reservas]
+      operationId: modificarReserva
+      summary: Modificar una reserva
+      description: Cambia el vehículo o las fechas. Solo se puede si la reserva está `PENDIENTE`. El precio se recalcula.
+      security:
+        - auth0: [write:reservas]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaNueva'
+            examples:
+              otrasFechas:
+                summary: Correr la reserva dos días
+                value:
+                  vehiculoId: 7
+                  clienteDni: '30111222'
+                  inicio: '2026-10-17T13:00:00Z'
+                  fin: '2026-10-20T13:00:00Z'
+      responses:
+        '200':
+          description: Reserva modificada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: La reserva no está pendiente o el auto no está disponible en las nuevas fechas.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                estadoInvalido:
+                  $ref: '#/components/examples/ErrorEstadoInvalido'
+                vehiculoNoDisponible:
+                  $ref: '#/components/examples/ErrorVehiculoNoDisponible'
+        '422':
+          description: Las fechas no son válidas.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                fechasInvalidas:
+                  $ref: '#/components/examples/ErrorFechasInvalidas'
+    delete:
+      tags: [Reservas]
+      operationId: cancelarReserva
+      summary: Cancelar una reserva
+      description: |
+        La reserva no se borra: pasa a estado `CANCELADA`. Se puede cancelar si está `PENDIENTE`,
+        o si está `CONFIRMADA` y todavía no empezó. En ese caso el auto queda libre.
+      security:
+        - auth0: [write:reservas]
+      responses:
+        '204':
+          description: Reserva cancelada.
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: La reserva no se puede cancelar en su estado actual.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                estadoInvalido:
+                  $ref: '#/components/examples/ErrorEstadoInvalido'
+
+  /api/v1/reservas/{reservaId}/confirmacion:
+    parameters:
+      - $ref: '#/components/parameters/ReservaId'
+    post:
+      tags: [Reservas]
+      operationId: confirmarReserva
+      summary: Confirmar una reserva
+      description: |
+        Pasos, dentro de una misma transacción:
+        1. Validar la disponibilidad del auto.
+        2. Bloquear el auto: la reserva pasa a `CONFIRMADA`.
+        3. Verificar al cliente (simulado): activo y con la licencia vigente.
+        4. Generar el contrato.
+
+        Después se publica el evento `reserva.confirmada` y se avisa por WebSocket.
+        Si falla la disponibilidad (`409`) o la verificación (`422`), la reserva queda `RECHAZADA`.
+      security:
+        - auth0: [confirm:reservas]
+      responses:
+        '200':
+          description: Reserva confirmada y contrato generado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Confirmacion'
+              examples:
+                confirmada:
+                  value:
+                    reserva:
+                      id: 15
+                      vehiculoId: 7
+                      clienteDni: '30111222'
+                      inicio: '2026-10-15T13:00:00Z'
+                      fin: '2026-10-18T13:00:00Z'
+                      estado: CONFIRMADA
+                      precio: 69000
+                      motivoRechazo: null
+                      contratoId: 124
+                      notificadaEn: null
+                    contrato:
+                      id: 124
+                      numero: CTR-000124
+                      reservaId: 15
+                      montoTotal: 69000
+                      emitidoEn: '2026-10-01T13:00:05Z'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          description: El auto ya está reservado en esas fechas, o la reserva no está pendiente.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                vehiculoNoDisponible:
+                  $ref: '#/components/examples/ErrorVehiculoNoDisponible'
+                estadoInvalido:
+                  $ref: '#/components/examples/ErrorEstadoInvalido'
+        '422':
+          description: La verificación del cliente fue rechazada.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                verificacionRechazada:
+                  value:
+                    type: verificacion-rechazada
+                    title: Verificación rechazada
+                    status: 422
+                    detail: La licencia del cliente 28999888 vence antes del fin de la reserva.
+
+  /api/v1/contratos:
+    get:
+      tags: [Contratos]
+      operationId: listarContratos
+      summary: Listar contratos
+      description: 'Scope: `read:reservas`. Un cliente solo ve los suyos. `texto` busca por número, cliente, DNI, patente o vehículo.'
+      security:
+        - auth0: [read:reservas]
+      parameters:
+        - {name: pagina, in: query, schema: {type: integer, minimum: 1}}
+        - {name: tamanio, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: texto, in: query, schema: {type: string, maxLength: 80}}
+        - {name: estado, in: query, schema: {$ref: '#/components/schemas/EstadoReserva'}}
+      responses:
+        '200': {description: Contratos con los datos de su reserva, cliente y vehículo.}
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+  /api/v1/contratos/{contratoId}:
+    parameters:
+      - name: contratoId
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 124
+    get:
+      tags: [Contratos]
+      operationId: obtenerContrato
+      summary: Obtener un contrato
+      security:
+        - auth0: [read:reservas]
+      responses:
+        '200':
+          description: El contrato.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contrato'
+              examples:
+                contrato:
+                  value:
+                    id: 124
+                    numero: CTR-000124
+                    reservaId: 15
+                    montoTotal: 69000
+                    emitidoEn: '2026-10-01T13:00:05Z'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+
+  /api/v1/flota/estado:
+    get:
+      tags: [Flota]
+      operationId: obtenerEstadoFlota
+      summary: Estado de la flota para el panel
+      description: 'Scope: `write:vehiculos`. Es el mismo resumen, con la sesión de un operador.'
+      security:
+        - auth0: [write:vehiculos]
+      responses:
+        '200':
+          description: Cantidad de vehículos por estado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenFlota'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+  /api/v1/flota/resumen:
+    get:
+      tags: [Flota]
+      operationId: obtenerResumenFlota
+      summary: Resumen de la flota
+      description: Protegido con API key, para comparar con OAuth 2.0.
+      security:
+        - apiKey: []
+      responses:
+        '200':
+          description: Cantidad de vehículos por estado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenFlota'
+              examples:
+                resumen:
+                  value:
+                    total: 7
+                    disponibles: 5
+                    enMantenimiento: 1
+                    deBaja: 1
+        '401':
+          description: Falta el header `x-api-key` o el valor no es correcto.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                apiKeyInvalida:
+                  value:
+                    type: no-autenticado
+                    title: No autenticado
+                    status: 401
+                    detail: La API key no es válida.
+
+  /health:
+    get:
+      tags: [Salud]
+      operationId: verificarSalud
+      summary: Estado de la API
+      description: No requiere autenticación.
+      security: []
+      responses:
+        '200':
+          description: La API está funcionando.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+              examples:
+                ok:
+                  value:
+                    status: ok
+
+components:
+  securitySchemes:
+    auth0:
+      type: oauth2
+      description: Tokens JWT emitidos por Auth0. Reemplazar `tenant` por el tenant del equipo.
+      flows:
+        clientCredentials:
+          tokenUrl: https://tenant.us.auth0.com/oauth/token
+          scopes:
+            read:vehiculos: Consultar vehículos y ver la disponibilidad en vivo.
+            write:vehiculos: Crear, modificar y dar de baja vehículos.
+            read:reservas: Consultar reservas y contratos.
+            write:reservas: Crear, modificar y cancelar reservas.
+            confirm:reservas: Confirmar reservas.
+    apiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+
+  parameters:
+    VehiculoId:
+      name: vehiculoId
+      in: path
+      required: true
+      schema:
+        type: integer
+      example: 7
+    ReservaId:
+      name: reservaId
+      in: path
+      required: true
+      schema:
+        type: integer
+      example: 15
+
+  responses:
+    ErrorValidacion:
+      description: Faltan datos o tienen un formato incorrecto.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            validacion:
+              value:
+                type: validacion
+                title: Datos inválidos
+                status: 400
+                detail: Hay campos con errores.
+                errores:
+                  - campo: clienteDni
+                    mensaje: Debe tener 7 u 8 dígitos.
+    NoAutenticado:
+      description: Falta el token o no es válido.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            tokenVencido:
+              value:
+                type: no-autenticado
+                title: No autenticado
+                status: 401
+                detail: El token expiró.
+    SinPermiso:
+      description: El token no tiene el scope que necesita la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            sinScope:
+              value:
+                type: sin-permiso
+                title: Sin permiso
+                status: 403
+                detail: La operación necesita el scope confirm:reservas.
+    NoEncontrado:
+      description: No existe el recurso.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            noEncontrado:
+              value:
+                type: no-encontrado
+                title: No encontrado
+                status: 404
+                detail: No existe la reserva 99.
+
+  schemas:
+    Categoria:
+      type: string
+      enum: [ECONOMICO, COMPACTO, SUV, UTILITARIO]
+    EstadoVehiculo:
+      type: string
+      enum: [DISPONIBLE, EN_MANTENIMIENTO, BAJA]
+    EstadoReserva:
+      type: string
+      enum: [PENDIENTE, CONFIRMADA, RECHAZADA, CANCELADA]
+    MotivoRechazo:
+      type: string
+      enum: [VEHICULO_NO_DISPONIBLE, CLIENTE_BLOQUEADO, LICENCIA_VENCIDA]
+    Patente:
+      type: string
+      description: Formato viejo (AAA123) o Mercosur (AA123AA).
+      pattern: '^([A-Z]{3}[0-9]{3}|[A-Z]{2}[0-9]{3}[A-Z]{2})$'
+    Dni:
+      type: string
+      pattern: '^[0-9]{7,8}$'
+
+    Vehiculo:
+      type: object
+      required: [id, patente, marca, modelo, anio, categoria, tarifaDiaria, sucursal, estado]
+      properties:
+        id:
+          type: integer
+        patente:
+          $ref: '#/components/schemas/Patente'
+        marca:
+          type: string
+        modelo:
+          type: string
+        anio:
+          type: integer
+        categoria:
+          $ref: '#/components/schemas/Categoria'
+        tarifaDiaria:
+          type: integer
+          description: Precio por día, en pesos.
+        sucursal:
+          type: string
+        estado:
+          $ref: '#/components/schemas/EstadoVehiculo'
+    VehiculoNuevo:
+      type: object
+      required: [patente, marca, modelo, anio, categoria, tarifaDiaria, sucursal]
+      additionalProperties: false
+      properties:
+        patente:
+          $ref: '#/components/schemas/Patente'
+        marca:
+          type: string
+          minLength: 1
+        modelo:
+          type: string
+          minLength: 1
+        anio:
+          type: integer
+          minimum: 1990
+          maximum: 2100
+        categoria:
+          $ref: '#/components/schemas/Categoria'
+        tarifaDiaria:
+          type: integer
+          minimum: 1
+        sucursal:
+          type: string
+          minLength: 1
+    VehiculoModificado:
+      type: object
+      required: [marca, modelo, anio, categoria, tarifaDiaria, sucursal, estado]
+      additionalProperties: false
+      properties:
+        marca:
+          type: string
+          minLength: 1
+        modelo:
+          type: string
+          minLength: 1
+        anio:
+          type: integer
+          minimum: 1990
+          maximum: 2100
+        categoria:
+          $ref: '#/components/schemas/Categoria'
+        tarifaDiaria:
+          type: integer
+          minimum: 1
+        sucursal:
+          type: string
+          minLength: 1
+        estado:
+          type: string
+          enum: [DISPONIBLE, EN_MANTENIMIENTO]
+
+    Reserva:
+      type: object
+      required: [id, vehiculoId, clienteDni, inicio, fin, estado, precio, motivoRechazo, contratoId, notificadaEn]
+      properties:
+        id:
+          type: integer
+        vehiculoId:
+          type: integer
+        clienteDni:
+          $ref: '#/components/schemas/Dni'
+        inicio:
+          type: string
+          format: date-time
+        fin:
+          type: string
+          format: date-time
+        estado:
+          $ref: '#/components/schemas/EstadoReserva'
+        precio:
+          type: integer
+          description: Tarifa diaria por cantidad de días, en pesos.
+        motivoRechazo:
+          description: Solo tiene valor si la reserva está `RECHAZADA`.
+          oneOf:
+            - $ref: '#/components/schemas/MotivoRechazo'
+            - type: 'null'
+        contratoId:
+          description: Solo tiene valor si la reserva está `CONFIRMADA`.
+          type: [integer, 'null']
+        notificadaEn:
+          description: Cuándo el worker notificó al cliente.
+          type: [string, 'null']
+          format: date-time
+    ReservaNueva:
+      type: object
+      required: [vehiculoId, clienteDni, inicio, fin]
+      additionalProperties: false
+      properties:
+        vehiculoId:
+          type: integer
+        clienteDni:
+          $ref: '#/components/schemas/Dni'
+        inicio:
+          type: string
+          format: date-time
+        fin:
+          type: string
+          format: date-time
+
+    Contrato:
+      type: object
+      required: [id, numero, reservaId, montoTotal, emitidoEn]
+      properties:
+        id:
+          type: integer
+        numero:
+          type: string
+          pattern: '^CTR-[0-9]{6}$'
+        reservaId:
+          type: integer
+        montoTotal:
+          type: integer
+        emitidoEn:
+          type: string
+          format: date-time
+    Confirmacion:
+      type: object
+      required: [reserva, contrato]
+      properties:
+        reserva:
+          $ref: '#/components/schemas/Reserva'
+        contrato:
+          $ref: '#/components/schemas/Contrato'
+
+    ResumenFlota:
+      type: object
+      required: [total, disponibles, enMantenimiento, deBaja]
+      properties:
+        total:
+          type: integer
+        disponibles:
+          type: integer
+        enMantenimiento:
+          type: integer
+        deBaja:
+          type: integer
+
+    Error:
+      type: object
+      description: Formato de error RFC 9457.
+      required: [type, title, status, detail]
+      properties:
+        type:
+          type: string
+          description: Código del error, por ejemplo `vehiculo-no-disponible`.
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        errores:
+          description: Solo en errores 400. Detalle de cada campo inválido.
+          type: array
+          items:
+            type: object
+            required: [campo, mensaje]
+            properties:
+              campo:
+                type: string
+              mensaje:
+                type: string
+
+  examples:
+    Vehiculo:
+      value:
+        id: 7
+        patente: AB987MN
+        marca: Chevrolet
+        modelo: Onix
+        anio: 2021
+        categoria: ECONOMICO
+        tarifaDiaria: 23000
+        sucursal: Aeropuerto
+        estado: DISPONIBLE
+    ReservaPendiente:
+      value:
+        id: 15
+        vehiculoId: 7
+        clienteDni: '30111222'
+        inicio: '2026-10-15T13:00:00Z'
+        fin: '2026-10-18T13:00:00Z'
+        estado: PENDIENTE
+        precio: 69000
+        motivoRechazo: null
+        contratoId: null
+        notificadaEn: null
+    ReservaConfirmada:
+      summary: Reserva confirmada y notificada
+      value:
+        id: 15
+        vehiculoId: 7
+        clienteDni: '30111222'
+        inicio: '2026-10-15T13:00:00Z'
+        fin: '2026-10-18T13:00:00Z'
+        estado: CONFIRMADA
+        precio: 69000
+        motivoRechazo: null
+        contratoId: 124
+        notificadaEn: '2026-10-01T13:00:06Z'
+    ErrorVehiculoNoDisponible:
+      value:
+        type: vehiculo-no-disponible
+        title: Vehículo no disponible
+        status: 409
+        detail: El vehículo AE123BC ya está reservado en esas fechas.
+    ErrorReservaDuplicada:
+      value:
+        type: reserva-duplicada
+        title: Reserva duplicada
+        status: 409
+        detail: El cliente 30111222 ya tiene una reserva de este vehículo en fechas que se superponen.
+    ErrorEstadoInvalido:
+      value:
+        type: estado-invalido
+        title: Estado inválido
+        status: 409
+        detail: La reserva está CONFIRMADA y solo se puede confirmar una reserva PENDIENTE.
+    ErrorFechasInvalidas:
+      value:
+        type: fechas-invalidas
+        title: Fechas inválidas
+        status: 422
+        detail: La fecha de fin tiene que ser posterior a la de inicio.

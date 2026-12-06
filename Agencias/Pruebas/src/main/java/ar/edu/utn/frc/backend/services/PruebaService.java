@@ -10,7 +10,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
@@ -62,11 +64,19 @@ public class PruebaService {
                     return new EntityNotFoundException("No se encontró el vehículo con id " + pruebaDTO.getVehiculoId());
                 });
 
+        // Consigna 1.a: el interesado no puede estar restringido ni tener la licencia vencida
+        if ("true".equalsIgnoreCase(interesado.getRestringido())) {
+            throw new IllegalStateException("El interesado con id " + interesado.getId() + " está restringido para probar vehículos.");
+        }
+        if (!licenciaVigente(interesado.getFechaVencimientoLicencia())) {
+            throw new IllegalStateException("El interesado con id " + interesado.getId() + " no tiene una licencia vigente.");
+        }
+
         Optional<Prueba> pruebas = pruebaRepositorio.findPruebaByVehiculoIdAndFechaHoraFinIsNull(vehiculo.getId());
         if (pruebas.isPresent()) {
             String errorMessage = "El vehículo con id " + vehiculo.getId() + " está actualmente en uso en otra prueba.";
             log.error(errorMessage);
-            throw new IllegalArgumentException(errorMessage);
+            throw new IllegalStateException(errorMessage);
         }
 
         try {
@@ -97,6 +107,19 @@ public class PruebaService {
         }
     }
 
+    // Una licencia sin fecha, con fecha ilegible o ya vencida no es vigente
+    private boolean licenciaVigente(String fechaVencimiento) {
+        if (fechaVencimiento == null || fechaVencimiento.isBlank()) {
+            return false;
+        }
+        try {
+            LocalDate vencimiento = LocalDate.parse(fechaVencimiento.trim().substring(0, Math.min(10, fechaVencimiento.trim().length())));
+            return !vencimiento.isBefore(LocalDate.now());
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
     // Funcion para validar que los datos ingresados no sean nulos
     private void validatePruebaDTO(DTOCrearPrueba pruebaDTO) {
         if (pruebaDTO.getVehiculoId() == null ||
@@ -112,6 +135,7 @@ public class PruebaService {
 
         return pruebas.stream().map(prueba ->
                 new DTOPruebaEnCurso(
+                        prueba.getId(),
                         prueba.getVehiculo().getPatente(),
                         prueba.getInteresado().getNombre(),
                         prueba.getInteresado().getApellido(),
@@ -131,6 +155,9 @@ public class PruebaService {
             String fechaHoraFinFormateada = fechaHoraFin.format(formatter);
 
             Prueba prueba = pruebaOpt.get();
+            if (prueba.getFechaHoraFin() != null) {
+                throw new IllegalStateException("La prueba " + idPrueba + " ya fue finalizada.");
+            }
             prueba.setComentarios(comentarios);
             prueba.setFechaHoraFin(fechaHoraFinFormateada);
             return Optional.of(pruebaRepositorio.save(prueba));

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Alquiler de vehículos urbanos" tests="61" time="0.196">
+  <testsuite name="Salud / Estado de la API" id="2cb980ef-d153-4237-af36-e85396e5b77b" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="status ok" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Listar vehículos" id="7dda793d-8768-4e66-8d2e-c7d98ffd4123" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.010">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve una lista con los vehículos del seed" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Cada vehículo tiene todos los campos" time="0.010" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Listar vehículos por categoría y estado" id="37a6dbeb-ae04-40ef-903d-013be321a264" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Solo SUV disponibles" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Incluye el VW Taos del seed" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Listar vehículos por sucursal" id="cd587ccd-395c-43bb-866e-0dc2b06c2031" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Solo de la sucursal Aeropuerto" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Listar vehículos disponibles en un período" id="b6587c3a-0fe7-4881-86fc-7d82a306b3fe" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Solo vehículos en estado DISPONIBLE" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="No incluye el que está en mantenimiento ni el dado de baja" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 400 filtro de disponibilidad incompleto" id="e4ff97ef-bf27-42f3-ae7c-e2cab55007ed" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 400" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error validacion" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Indica el campo que falta" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Crear vehículo" id="bbe1ff48-498d-4514-89cb-2fac73bd0b94" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.005" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.005" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 201" time="0.005" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.005" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el vehículo creado en estado DISPONIBLE" time="0.005" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 400 patente con formato inválido" id="6d288cf3-3d07-4c2b-8611-d35ec359f6b1" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 400" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error validacion" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Indica que el error está en la patente" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 400 campos faltantes" id="d7eeb2b4-fc56-4a86-99cf-2edf5a353cec" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 400" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error validacion" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Lista los campos con error" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 409 patente duplicada" id="3d86adc0-ec7c-4911-bdf3-5fe280d8e602" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error patente-duplicada" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Obtener vehículo" id="b4221876-14bb-427b-87f9-19a44f2a211e" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Es el vehículo creado" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Modificar vehículo" id="90554df8-7cf2-404d-a693-ff11893f628d" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.006">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Guarda los cambios" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="La patente no cambia" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 404 vehículo inexistente" id="6070432d-373f-4ebb-a4a1-96a5ee9d27e7" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 409 modificar un vehículo dado de baja" id="b6c92cee-ff58-47a5-85ad-05a65bf83671" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error estado-invalido" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Reservar el vehículo creado" id="1b883fc5-6cb4-4961-86a9-ced50ac4d24e" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 201" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Confirmar la reserva del vehículo creado" id="bb728113-e09a-4060-b01c-c34912c05cc4" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.012" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.012" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.012" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Reserva CONFIRMADA" time="0.012" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / 409 dar de baja un vehículo con reservas confirmadas" id="f3172ef5-361e-4def-8dfa-7ad93ee501ee" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error vehiculo-con-reservas" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Crear vehículo para dar de baja" id="25dc4e72-1a51-48d1-8911-28f2cec37e3a" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 201" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Dar de baja vehículo" id="4a98e05d-d8bf-4c14-82b9-94ebdbfbc5ee" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 204" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Vehículos / Verificar vehículo dado de baja" id="a4ed533d-4c06-4319-896c-1cc69102cf0a" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Estado BAJA" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Crear vehículo para reservas" id="22c248eb-8236-49f8-8d38-fa8c0c24b66a" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 201" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Crear reserva" id="d2d3510d-9c3a-4078-8a8e-ec8cf16d55c3" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.004">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 201" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Reserva PENDIENTE con todos los campos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Precio = tarifa diaria x 3 días" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Listar reservas" id="f0e3f335-31d3-4f63-95db-a09cca78acb5" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Incluye la reserva creada" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Listar reservas con filtros" id="9d8db34a-dc8e-43b3-a64f-bc63636d6f15" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Solo reservas PENDIENTE de Ana para el vehículo" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Obtener reserva" id="be676805-4004-47a3-937f-acfd35c5c5e7" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Es la reserva creada" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Modificar reserva" id="73c4410c-7f8a-4cd1-9edc-10e0462ec086" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Cambia la fecha de fin" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Recalcula el precio (4 días)" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 400 DNI con formato inválido" id="eba3a956-54ba-4b93-88f9-fb7b3933b584" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.001">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 400" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error validacion" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Indica el campo clienteDni" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 422 fin anterior al inicio" id="cc3953ad-b754-4d9b-af21-1108ee1956b2" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 422" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error fechas-invalidas" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 422 inicio en el pasado" id="c5accdd7-0cf6-4266-87ec-459c45543faf" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 422" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error fechas-invalidas" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 409 reserva duplicada" id="4dd0ae3f-1f51-4b2e-8cf4-00be6e179ddf" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error reserva-duplicada" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 409 vehículo no disponible en esas fechas" id="29d8f684-3834-4131-a8d9-fea1c4382658" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error vehiculo-no-disponible" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 409 vehículo en mantenimiento" id="c53445ec-17fe-42b1-be78-dded29b05fd7" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error vehiculo-no-disponible" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 404 vehículo inexistente" id="cb10b208-392f-4af0-accc-e8a7ab35a65d" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 404 cliente inexistente" id="45369821-253c-40ec-81e7-3ac295b90096" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 404 reserva inexistente" id="afa534cd-98e4-4e9a-bb97-8572d8dbbc5e" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Cancelar reserva" id="6f9e97b9-2283-46d0-bd06-1d9c6e788142" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 204" time="0.006" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / Verificar reserva cancelada" id="fb367bd8-efe1-458c-9454-9ea47b339038" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Estado CANCELADA" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 409 cancelar una reserva ya cancelada" id="4a04c8d4-ad97-4ffa-9515-744b1b2d11f2" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error estado-invalido" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Reservas / 409 modificar una reserva cancelada" id="fc2dde9c-987e-407f-baa1-35606c059ab5" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error estado-invalido" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Preparar escenario de confirmación" id="8f41476d-5566-40e5-a24d-bc3f7ca1f6e9" timestamp="2026-11-16T16:53:59.937Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Confirmar reserva de Ana (Onix): 200 con contrato" id="c3bb380e-b5f9-401c-bb03-973c893b1bfd" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.009">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="La reserva queda CONFIRMADA" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Genera el contrato" time="0.009" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Confirmar reserva de Elena: 409 vehículo no disponible" id="67b25b73-e9e3-48f0-bf5f-b78826cf665e" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error vehiculo-no-disponible" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Verificar reserva de Elena rechazada" id="f0a2d712-05a1-4196-a21e-bd9c8749f173" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="RECHAZADA por VEHICULO_NO_DISPONIBLE" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Confirmar reserva de Bruno: 422 licencia vencida" id="754debf1-b219-424d-b857-d8269b791cc2" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 422" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error verificacion-rechazada" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Verificar reserva de Bruno rechazada" id="917e366c-2551-4920-b903-8bf99294ca56" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="RECHAZADA por LICENCIA_VENCIDA" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Repetir confirmación: 409 estado inválido" id="7952b15b-47bc-4444-a04b-878819c2faf4" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 409" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error estado-invalido" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Confirmar reserva inexistente: 404" id="58dbe7c5-5ec5-462a-9091-22343c398891" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Confirmación / Esperar la notificación del worker" id="ac616956-3867-44f9-b57e-e4671022a2d6" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="El worker notificó al cliente (notificadaEn)" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Contratos / Obtener contrato de la confirmación" id="ecd31819-35c2-4a1f-be59-f69734b39784" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Es el contrato de la reserva confirmada" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Contratos / Obtener contrato del seed" id="55f2d99f-1b13-4890-8752-99c09de353e2" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Número CTR-000001 de la reserva 1" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Contratos / 404 contrato inexistente" id="1028a4eb-e4dd-4d39-bd73-c0694839c1c7" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 404" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-encontrado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Flota / Resumen de la flota con API key" id="3bf8e632-237f-4d8f-b45d-56030f21b3ae" timestamp="2026-11-16T16:53:59.937Z" tests="7" failures="0" errors="0" time="0.003">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Content-Type application/json" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Tiene los cuatro contadores" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Los contadores suman el total" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Incluye los 50 vehículos del seed" time="0.003" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Flota / 401 sin API key" id="1e52fd58-acbf-40c0-918b-894553b70805" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 401" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-autenticado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Flota / 401 API key incorrecta" id="2f822a86-7df8-4fc3-befa-507af0de8225" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 401" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-autenticado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / 401 sin token" id="1618c8cd-56a6-4619-a65a-0dca19d86ecf" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 401" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-autenticado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / 401 token inválido" id="33d15c55-ecea-4a04-aeca-b7ea95afb190" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 401" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-autenticado" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / 401 header Authorization sin Bearer" id="c51880d9-b025-48b6-8a57-ef7234531b54" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.001">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 401" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error no-autenticado" time="0.001" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / Cliente Consulta lista vehículos: 200" id="82a8b098-1a2f-41b8-8d95-41987913bfa7" timestamp="2026-11-16T16:53:59.937Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 200" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve la lista" time="0.004" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / Cliente Consulta lista reservas: 403" id="7aea8ff4-28fb-42a5-8720-09e16a37d72d" timestamp="2026-11-16T16:53:59.937Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 403" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error sin-permiso" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Indica el scope que falta" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / Cliente Consulta crea vehículo: 403" id="af59d199-507b-48dd-9e16-864a128a3ff7" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 403" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error sin-permiso" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+  <testsuite name="Seguridad / Cliente Consulta confirma reserva: 403" id="48fe1995-89c5-4b1a-8d42-087beda2e938" timestamp="2026-11-16T16:53:59.937Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Error con formato problem+json (RFC 9457)" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Devuelve el mismo X-Correlation-ID" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Responde en menos de 2 segundos" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Status 403" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+    <testcase name="Error sin-permiso" time="0.002" classname="AlquilerDeVehiculosUrbanos"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,97 @@
+name: hackerbank-vulnerable
+
+services:
+  # Servicio principal de la aplicación bancaria
+  banco-app:
+    build:
+      context: "."
+      dockerfile: docker/Dockerfile
+    container_name: banco-nacional
+    image: banco-nacional:latest
+    ports:
+      - "127.0.0.1:5100:5000"
+    environment:
+      - FLASK_APP=app_banco.py
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # La base (banco.db) se crea y se siembra sola dentro del contenedor en
+      # cada arranque limpio: es un laboratorio, no necesita persistir.
+      # (Antes se montaba ../banco.db, que no existe en el repo: Docker lo creaba
+      # como carpeta y la app fallaba al abrir la base.)
+      - "./templates:/app/templates:ro"
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 512m
+    networks:
+      - banco-vuln-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    labels:
+      - "com.banco.description=Sistema bancario vulnerable para práctica educativa"
+      - "com.banco.version=1.0"
+
+  # Servicio de enunciados (opcional)
+  enunciados-app:
+    build:
+      context: "."
+      dockerfile: docker/Dockerfile.enunciados
+    container_name: banco-enunciados
+    image: banco-enunciados:latest
+    ports:
+      - "127.0.0.1:5101:5001"
+    environment:
+      - FLASK_APP=app_enunciados.py
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - "./templates:/app/templates:ro"
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 512m
+    networks:
+      - banco-vuln-net
+    depends_on:
+      - banco-app
+    labels:
+      - "com.banco.description=Sistema de enunciados y desafíos"
+
+  # Base de datos SQLite Admin (opcional - para visualizar la DB)
+  db-admin:
+    image: coleifer/sqlite-web:latest
+    container_name: banco-db-admin
+    ports:
+      - "127.0.0.1:5102:8080"
+    # Opcional y apagado por defecto: sqlite-web necesita ver banco.db, que vive
+    # solo dentro del contenedor del banco. Se deja documentado, no se levanta.
+    profiles: ["admin"]
+    environment:
+      - SQLITE_DATABASE=/data/banco.db
+    restart: unless-stopped
+    networks:
+      - banco-vuln-net
+    labels:
+      - "com.banco.description=Interface web para administrar SQLite"
+
+networks:
+  # Red propia y aislada de los demas proyectos. El banco es vulnerable A
+  # PROPOSITO (RCE, OAuth/JWT): solo se publica en 127.0.0.1, nunca en la LAN.
+  banco-vuln-net:
+    driver: bridge
+    name: banco-vuln-net
+
+volumes:
+  banco-data:
+    driver: local

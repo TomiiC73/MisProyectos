@@ -34,7 +34,12 @@ public class ResourceServerConfig {
                         // Esta ruta puede ser accedida únicamente por usuarios autenticados con el rol de admin
                         .requestMatchers("/api/reportes/**").hasRole("ADMIN")
 
-                        // Cualquier otra peticion
+                        // Datos de clientes y cierre de pruebas: solo empleados
+                        .requestMatchers(HttpMethod.GET, "/api/pruebas/en-curso").hasRole("EMPLEADO")
+                        .requestMatchers(HttpMethod.PUT, "/api/pruebas/finalizar").hasRole("EMPLEADO")
+
+                        // Los telefonos los consulta Notificaciones por localhost; el gateway no los publica
+                        // (ver GWConfig). El resto es publico: saludo y configuracion.
                         .anyRequest().permitAll()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));

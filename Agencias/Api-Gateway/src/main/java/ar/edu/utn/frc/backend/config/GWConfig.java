@@ -15,6 +15,14 @@ public class GWConfig {
                                         @Value("${tpintegrador.url-microservicio-notificaciones}") String uriNotificaciones) {
 
         return builder.routes()
+                // Telefonos de empleados: uso interno (Notificaciones llama directo a Pruebas). No se publican.
+                .route(p -> p.path("/api/pruebas/nro-telefono/**", "/api/pruebas/nros-telefono")
+                        .filters(f -> f.filter((exchange, chain) -> {
+                            exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.FORBIDDEN);
+                            return exchange.getResponse().setComplete();
+                        }))
+                        .uri(uriPruebas))
+
                 // Ruteo al microservicio pruebas
                 .route(p -> p.path("/api/pruebas/**").uri(uriPruebas))
 

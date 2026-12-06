@@ -196,4 +196,6 @@ def internal_server_error(error):
 
 # Iniciar la aplicación en modo de depuración
 if __name__ == '__main__':
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    import os
+    # Debug solo si se pide (FLASK_DEBUG=true): la consola de depuracion de Werkzeug permite ejecutar codigo
+    app.run(debug=os.environ.get("FLASK_DEBUG", "false").lower() in ("1", "true", "yes"), host="0.0.0.0", port=5000)

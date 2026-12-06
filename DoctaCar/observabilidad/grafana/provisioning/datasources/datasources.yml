@@ -1,0 +1,21 @@
+# Datasources de Grafana. Los uid son fijos porque el dashboard los referencia.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      # Igual al scrape_interval de Prometheus: así $__rate_interval queda en 20 segundos.
+      timeInterval: 5s
+
+  - name: Jaeger
+    uid: jaeger
+    type: jaeger
+    access: proxy
+    url: http://jaeger:16686
+    editable: false

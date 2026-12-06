@@ -1,0 +1,7 @@
+Generados con image_gen integrado.
+
+### fondo-llave-auto-minimal
+Use case: stylized-concept. Minimalist 3D decorative background asset for a car rental website. ONE simple modern car key fob with a short metal key blade and a small embossed car silhouette on the fob. Recognizably an automobile rental key. Matte pale powder blue fob, satin light gray blade, softly rounded corners, clean restrained geometry, very few details, no keyring, no extra objects. Gentle natural studio light, no glow, no saturated colors, no glossy finish, no gold, no text, no letters, no watermark. Complete object viewed at a slight diagonal with generous transparent margins. True transparent background. Elegant quiet web background accent.
+
+### fondo-reserva-minimal
+Use case: stylized-concept. Minimalist 3D decorative background asset for a car rental website. ONE small softly rounded desk calendar tile, matte warm off-white with pale powder blue binding rings. On its face only a simple shallow embossed car silhouette and a small blue checkmark, clearly conveying a confirmed rental car booking. Extremely simple clean restrained geometry, minimal detail, gentle natural studio lighting. No numbers, no words, no letters, no extra objects, no gold, no glossy finish, no glow, no watermark. Complete object at a gentle three quarter angle with generous transparent margins. True transparent background. Elegant quiet web background accent.

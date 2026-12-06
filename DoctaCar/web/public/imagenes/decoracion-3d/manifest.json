@@ -1,0 +1,62 @@
+[
+  {
+    "archivo": "01-llave.png",
+    "ancho": 1425,
+    "alto": 1104,
+    "alfa": true
+  },
+  {
+    "archivo": "02-calendario.png",
+    "ancho": 1374,
+    "alto": 1145,
+    "alfa": true
+  },
+  {
+    "archivo": "03-automovil.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "alfa": true
+  },
+  {
+    "archivo": "04-seguridad.png",
+    "ancho": 1210,
+    "alto": 1300,
+    "alfa": true
+  },
+  {
+    "archivo": "05-contrato.png",
+    "ancho": 1374,
+    "alto": 1145,
+    "alfa": true
+  },
+  {
+    "archivo": "06-ubicacion.png",
+    "ancho": 1278,
+    "alto": 1230,
+    "alfa": true
+  },
+  {
+    "archivo": "07-volante.png",
+    "ancho": 1305,
+    "alto": 1205,
+    "alfa": true
+  },
+  {
+    "archivo": "08-neumatico.png",
+    "ancho": 1223,
+    "alto": 1286,
+    "alfa": true
+  },
+  {
+    "archivo": "09-mantenimiento.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "alfa": true
+  },
+  {
+    "archivo": "10-gestion-flota.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "alfa": true
+  }
+]
