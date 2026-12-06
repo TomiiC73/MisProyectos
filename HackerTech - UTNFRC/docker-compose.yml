@@ -13,5 +13,6 @@ services:
     env_file:
       - ./banco_app/.env
     ports:
-      - "5000:5000"
+      # Solo loopback: el tunel ngrok publica lo que haga falta; el puerto no se abre en la red
+      - "127.0.0.1:5000:5000"
     restart: unless-stopped
