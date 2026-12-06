@@ -1,0 +1,18 @@
+# Arranque local: el puerto del proxy solo en 127.0.0.1 (el compose base lo abre en todas las interfaces).
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+services:
+  db:
+    build: ./db
+  api:
+    build: ./api
+  notifications:
+    build: ./notifications
+  web:
+    build: ./web
+  nginx:
+    ports: !override ["127.0.0.1:80:8080"]
+
+volumes:
+  # Volumen propio de esta corrida: el anterior (todos-db-data) es de MySQL 8.0 y no abre con 9.4
+  db_data:
+    name: todos-db-data-m94

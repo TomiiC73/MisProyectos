@@ -2,9 +2,7 @@
 # Archivo: requirements.txt
 
 # === FRAMEWORK WEB ===
-fastapi==0.118.0
-# Se agrega versión actualizada de starlette de la cual depende fastapi
-starlette==0.40.0
+fastapi>=0.119,<1
 uvicorn[standard]==0.24.0
 
 # === VALIDACIÓN DE DATOS ===
@@ -31,7 +29,7 @@ APScheduler==3.10.4
 
 # === BASE DE DATOS ===
 # MongoDB (opcional)
-pymongo==4.6.0
+pymongo==4.18.3
 motor==3.3.2
 
 # PostgreSQL (opcional)
@@ -59,21 +57,17 @@ pytest-asyncio==0.21.1
 httpx==0.25.2  # Para testing de FastAPI
 
 # === DESARROLLO ===
-black==23.11.0
+black==26.10.1
 flake8==6.1.0
 mypy==1.7.1
 
-# === CORS Y MIDDLEWARE ===
-# Ya incluido en FastAPI, pero se puede especificar
-python-jose[cryptography]==3.4.0
-# Dependencia transitiva de python-jose
-ecdsa==0.19.1
+# python-jose y ecdsa se quitaron: no se importan en el servicio y python-jose no tiene version corregida (CVE-2026-85394)
 
 # === CONCURRENCIA ===
 asyncio-mqtt==0.16.1  # Para MQTT si se necesita
 
 # === FORMATO JSON AVANZADO ===
-orjson==3.9.15
+orjson==3.11.6
 
 # === UTILIDADES DE TIEMPO ===
 croniter==2.0.1
@@ -82,7 +76,7 @@ croniter==2.0.1
 python-decouple==3.8
 
 # === COMPRESIÓN ===
-python-multipart==0.0.18
+python-multipart==0.0.22
 
 # === AUTENTICACIÓN (OPCIONAL) ===
 passlib[bcrypt]==1.7.4
