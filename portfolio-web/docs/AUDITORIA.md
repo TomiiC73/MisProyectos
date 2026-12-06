@@ -124,3 +124,48 @@ Revisado en código (sin capturas) contra las pautas de movimiento con propósit
 - **Aplicado**: `MotionConfig reducedMotion="user"` en `main.jsx` (las animaciones de framer-motion ignoraban la preferencia; el CSS solo cubría las CSS); aviso para lectores de pantalla en los enlaces que abren pestaña nueva.
 - **Ya cumplía**: menú modal con foco inicial, `inert` del fondo, cierre con Escape y devolución de foco; `:focus-visible` global; Lenis desactivado con reduced-motion y en táctil; botón de cierre de 44 px.
 - **Sin tocar**: duraciones de `Reveal` (0,85 s, curva expo-out) y estilo visual, por ser decisiones de diseño del autor.
+
+## 5. Dependencias (Trivy en Docker, 2026-12-06)
+
+Alcance: severidad HIGH/CRITICAL, todas las carpetas salvo `Agencias` y `BonVino/Backend` (Java), que **no se pudieron escanear**: Maven Central bloqueó la IP por rate limit al resolver los POM. Reintentar más tarde o con `mvn dependency:resolve` previo.
+
+| Manifiesto | CRITICAL | HIGH |
+|---|---|---|
+| `Banco (Seguridad)/requirements.txt` (vulnerable a propósito) | 1 | 5 |
+| `EscapeRoom…/banco_app/requirements.txt` (vulnerable a propósito) | 4 | 34 |
+| `BonVino/Frontend/package-lock.json` (CRA) | 7 | 110 |
+| `DevOps (Docker)/web/package-lock.json` y copia en CI-CD | 6 | 93 |
+| `DevOps (Docker)/notifications/requirements.txt` y copia en CI-CD | 1 | 12 |
+| `Charla IA/package-lock.json` | 0 | 10 |
+| `DoctaCar/web/package-lock.json` | 0 | 1 |
+
+Notas: la mayoría de los `package-lock` son de `react-scripts` (herramientas de build, no corren en producción). `python-jose` y `ecdsa` no tienen versión corregida. No se aplicó ninguna actualización: subir versiones mayores puede romper los proyectos.
+
+## 6. Stack DevOps (Docker) completo (2026-12-06)
+
+Levantado con `docker-compose.local.yml` (nuevo: `build` por servicio, proxy en `127.0.0.1:80`, volumen propio). 5/5 healthy; crear y listar tareas por el proxy funciona; CORS devuelve `http://localhost` y no el origen ajeno. Hallazgos: el `db_data` existente (`todos-db-data`) es de MySQL 8.0 y el Dockerfile usa `mysql:9.4` (no abre; se usa `todos-db-data-m94`); la API corre con el servidor de desarrollo de Flask; MySQL avisa de root con contraseña vacía en la inicialización.
+
+## 7. Lighthouse (2026-12-06, medido por el autor en Chrome)
+
+| | Rendimiento | Accesibilidad | Mejores prácticas | SEO |
+|---|---|---|---|---|
+| Escritorio | 100 | 96 | 100 | 91 |
+| Móvil | 92 | 96 | 100 | 91 |
+
+Móvil: FCP 2,0 s, LCP 3,0 s, TBT 110 ms, CLS 0. Corregido: contraste del texto de la franja superior del hero (3,77:1) y del pie (2,81:1), subidos de `fg/55` y `fg/45` a `fg/70`; `robots.txt` inexistente (el servidor devolvía el `index.html`), se agregó uno válido. Sin tocar: JavaScript sin usar (~90 KiB, framer-motion), mapas de código fuente ausentes y CSS que bloquea el render (150 ms en móvil). **Re-medido en móvil tras los arreglos: rendimiento 93, accesibilidad 100, mejores prácticas 100, SEO 100** (LCP 2,9 s, TBT 60 ms, CLS 0). Escritorio sin re-medir.
+
+axe DevTools (ejecutado por el autor, 2026-12-06): **0 problemas**. Con accesibilidad 100 en Lighthouse móvil queda sin hallazgos automáticos; falta solo la prueba manual con teclado y lector de pantalla.
+
+## 8. Actualización de dependencias (2026-12-06)
+
+- **Aplicado** `DevOps (Docker)/notifications` y su copia en CI-CD: `fastapi` a la última 0.x (con `starlette` resuelto por pip, ya sin pin), `pymongo` 4.18.3, `orjson` 3.11.6, `python-multipart` 0.0.22, `black` 26.10.1; se quitaron `python-jose` y `ecdsa` (no se importan y no tienen versión corregida). Imagen reconstruida: healthy.
+- **Aplicado** `Charla IA`: `multer` 2.x; el servidor arranca y responde. Queda 1 vulnerabilidad moderada (`qs`).
+- **No se tocó (a propósito)**: `Banco (Seguridad)` y `EscapeRoom` (vulnerables a propósito) y el frontend de `DoctaCar` (pedido del autor). Los `react-scripts` de `BonVino/Frontend` y `DevOps/web` arrastran ~100 alertas de herramientas de build; actualizarlos es un salto mayor.
+- **Java (Agencias, BonVino Backend)**: sin escanear; Maven Central sigue bloqueando la IP.
+
+## 9. Diagramas y stack (2026-12-06)
+
+- `StageFlow` (pipelines de 5 proyectos) se leía de izquierda a derecha sin flecha al saltar de fila; ahora se lee en S (serpiente) con flecha ▾ al cambiar de fila y ◂ en filas invertidas. Verificado por DOM en 1024 y 375 px.
+- `LayeredDiagram` (10 proyectos): extremos de las flechas medidos contra los bordes de las tarjetas en 1024 y 1440 px, sin desfases.
+- Stack: agregados "Research & Planning" (ChatGPT, Gemini) y "Code Assistants" (Claude Code, Codex, Antigravity). Logos de Claude Code y Gemini de simple-icons; los de ChatGPT, Codex y Antigravity son marcas simplificadas propias.
+- Índice de proyectos: columna con la categoría de cada uno. No se agregó año ni vista previa flotante: no hay datos de año y el autor había pedido que la portada tuviera solo los nombres.

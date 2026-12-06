@@ -46,6 +46,8 @@ export const profile = {
     { area: "DevOps y cloud", items: ["Linux", "Docker", "Docker Compose", "Kubernetes", "GitLab CI/CD", "GitHub Actions", "Nginx", "AWS", "Azure (VM)"] },
     { area: "Observabilidad y pruebas", items: ["Prometheus", "Grafana", "Jaeger", "JMeter", "Postman/Newman", "pytest", "JUnit"] },
     { area: "Seguridad", items: ["OAuth 2.0 / OIDC", "SAML", "JWT", "Auth0", "MFA/2FA", "WebAuthn/FIDO2 (passkeys)", "SIEM y operaciones SOC", "detect-secrets", "Checkov", "Trivy", "Nmap", "Wireshark", "Burp Suite"] },
+    { area: "Research & Planning", items: ["ChatGPT", "Gemini"] },
+    { area: "Code Assistants", items: ["Claude Code", "Codex (ChatGPT)", "Antigravity"] },
   ],
   languages: [
     { name: "Español", level: "Nativo" },

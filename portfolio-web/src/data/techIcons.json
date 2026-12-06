@@ -210,5 +210,25 @@
   "Spring Data": {
     "slug": "spring-boot",
     "color": "#6db33f"
+  },
+  "ChatGPT": {
+    "slug": "chatgpt",
+    "color": "#10a37f"
+  },
+  "Gemini": {
+    "slug": "gemini",
+    "color": "#8e75b2"
+  },
+  "Claude Code": {
+    "slug": "claude-code",
+    "color": "#d97757"
+  },
+  "Codex (ChatGPT)": {
+    "slug": "codex",
+    "color": "#000000"
+  },
+  "Antigravity": {
+    "slug": "antigravity",
+    "color": "#4285f4"
   }
 }

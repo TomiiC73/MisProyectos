@@ -16,7 +16,7 @@ export default function Hero({ projectCount }) {
     <section id="inicio" className="relative">
       <div className="wrap pt-24 sm:pt-28 lg:pt-10">
         {/* Franja de metadatos, estilo colofón */}
-        <motion.div {...fade(0.05)} className="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-4 text-fg/55">
+        <motion.div {...fade(0.05)} className="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-4 text-fg/70">
           <span>Portafolio {new Date().getFullYear()}</span>
           <span className="hidden sm:inline">{profile.city}</span>
           <span>UTN FRC</span>

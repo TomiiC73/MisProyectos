@@ -35,17 +35,18 @@ export default function ProjectIndex() {
             </button>
           ))}
         </div>
-        <ol className="border-t border-line">
+        <ol className="group/list border-t border-line">
           {visibles.map((p, i) => (
-            <li key={p.id} className="border-b border-line">
+            <li key={p.id} className="border-b border-line transition-opacity duration-300 ease-out group-hover/list:opacity-35 hover:!opacity-100 focus-within:!opacity-100">
               <a
                 href={`#/proyecto/${p.id}`}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-4 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-3 sm:grid-cols-[4rem_1fr_auto] sm:py-5"
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-4 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-3 sm:grid-cols-[4rem_1fr_11rem_auto] sm:py-5"
               >
-                <span className="label text-ember-400">{String(i + 1).padStart(2, "0")}</span>
+                <span className="label tabular-nums text-ember-400">{String(i + 1).padStart(2, "0")}</span>
                 <span className="display text-[1.5rem] text-fg transition-colors duration-300 group-hover:text-ember-400 sm:text-[2.1rem]">
                   {p.short}
                 </span>
+                <span className="label hidden text-fg/70 sm:block">{p.tag}</span>
                 <span
                   aria-hidden="true"
                   className="label text-fg/40 transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-ember-400"

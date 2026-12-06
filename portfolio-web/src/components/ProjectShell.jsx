@@ -29,10 +29,10 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
         </Reveal>
 
         <Reveal delay={0.05} className="lg:col-span-9">
-          <h3 id={`h-${id}`} className="display text-[clamp(2rem,4.2vw,3.5rem)] text-fg">
+          <h1 id={`h-${id}`} className="display text-[clamp(2rem,4.2vw,3.5rem)] text-fg">
             {lead}{" "}
             <span className="text-ember-400">{tail}</span>
-          </h3>
+          </h1>
           <p className="mt-6 max-w-3xl text-base leading-[1.7] text-fg/75 sm:text-[1.075rem]">{problem}</p>
           <ul className="mt-7 flex flex-wrap gap-2" aria-label="Stack">
             {stack.map((s) => (
@@ -46,11 +46,11 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
 
       <Reveal className="mt-12 grid gap-8 border-t border-line pt-8 lg:grid-cols-12 lg:gap-8" delay={0.05}>
         <div className="lg:col-span-3">
-          <h4 className="label text-lagoon-400">Mi rol</h4>
+          <h2 className="label text-lagoon-400">Mi rol</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-fg/80">{role}</p>
         </div>
         <div className="lg:col-span-9">
-          <h4 className="label text-lagoon-400">Qué hice</h4>
+          <h2 className="label text-lagoon-400">Qué hice</h2>
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {did.map((d, i) => (
               <li key={d} className="flex gap-5 py-3.5 text-[15px] leading-relaxed text-fg/85">
@@ -104,10 +104,10 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
 
       {Demo && (
         <section id={`demo-${id}`} className="mt-14 scroll-mt-20" aria-label="Demostración">
-          <h4 className="label mb-4 flex items-center gap-4 text-fg/55">
+          <h2 className="label mb-4 flex items-center gap-4 text-fg/55">
             Demostración
             <span className="h-px flex-1 bg-line" aria-hidden="true" />
-          </h4>
+          </h2>
           <Suspense fallback={<p className="text-fg/50">Cargando demo…</p>}>
             <Demo />
           </Suspense>
@@ -115,10 +115,10 @@ export default function ProjectShell({ id, number, kicker, name, problem, stack,
       )}
 
       <Reveal className="mt-14" delay={0.05}>
-        <h4 className="label mb-4 flex items-center gap-4 text-fg/55">
+        <h2 className="label mb-4 flex items-center gap-4 text-fg/55">
           Estructura del proyecto
           <span className="h-px flex-1 bg-line" aria-hidden="true" />
-        </h4>
+        </h2>
         {children}
       </Reveal>
     </article>
