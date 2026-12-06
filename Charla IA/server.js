@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const path = require("path");
 const { validateEnvironment, getConfig } = require("./src/config/environment");
 const atsController     = require("./src/controllers/ats-controller");
@@ -22,7 +23,34 @@ const config = getConfig();
 const app = express();
 
 // Middleware global
-app.use(cors());
+// Cabeceras de seguridad. La CSP queda desactivada: las paginas del laboratorio usan scripts y
+// estilos en linea y activarla las romperia sin una reescritura del frontend.
+app.use(helmet({ contentSecurityPolicy: false }));
+
+// CORS: el frontend se sirve desde este mismo servidor (mismo origen), asi que por defecto no se
+// habilita ningun origen externo. CORS_ORIGINS="http://a.com,http://b.com" agrega los que hagan falta.
+const corsOrigins = (process.env.CORS_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
+app.use(cors({ origin: corsOrigins.length ? corsOrigins : false }));
+
+// Limite simple de peticiones por IP a la API (protege la API key de Groq de un uso abusivo)
+const ventanaMs = 60 * 1000;
+const maxPorVentana = Number(process.env.RATE_LIMIT_PER_MIN || 60);
+const contadores = new Map();
+app.use("/api", (req, res, next) => {
+  const ahora = Date.now();
+  const e = contadores.get(req.ip);
+  if (!e || ahora - e.inicio > ventanaMs) {
+    contadores.set(req.ip, { inicio: ahora, n: 1 });
+    return next();
+  }
+  e.n += 1;
+  if (e.n > maxPorVentana) {
+    res.set("Retry-After", String(Math.ceil((e.inicio + ventanaMs - ahora) / 1000)));
+    return res.status(429).json({ error: "Demasiadas solicitudes. Intentá de nuevo en un minuto." });
+  }
+  return next();
+});
+setInterval(() => { const l = Date.now() - ventanaMs; for (const [k, v] of contadores) if (v.inicio < l) contadores.delete(k); }, ventanaMs).unref();
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
