@@ -6,7 +6,7 @@ export const profile = {
   headline: "Backend · DevSecOps · Ciberseguridad · IA aplicada",
   city: "Córdoba, Argentina",
   summary:
-    "Estudiante avanzado de Ingeniería en Sistemas de Información (UTN FRC), con solo la tesis por cursar, y de la Licenciatura en Inteligencia Artificial; integrante del grupo de investigación GISSIC, orientado a backend, DevSecOps e IA aplicada.",
+    "Estudiante avanzado de Ingeniería en Sistemas de Información (UTN FRC) y de la Licenciatura en Inteligencia Artificial; integrante del grupo de investigación GISSIC, orientado a backend, DevSecOps e IA aplicada.",
   highlights: [
     "Desarrollo APIs y microservicios con Java/Spring Boot y Python/FastAPI.",
     "Automatizo despliegues con pipelines CI/CD con escaneo de seguridad.",

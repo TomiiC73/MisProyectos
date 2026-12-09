@@ -21,10 +21,12 @@
       <h2 id="t-token">Acceso</h2>
       <p class="hint">
         Listar y crear pruebas exige el rol EMPLEADO y los reportes el rol ADMIN, con un JWT emitido por Keycloak.
-        Pegá un token válido; se guarda solo en esta pestaña.
+        Con un token válido ves los datos reales; se guarda solo en esta pestaña.
+        Para recorrer la demo, escribí cualquier texto: el backend lo rechaza y la pantalla usa datos ficticios.
       </p>
       <label for="token">Bearer token (opcional)</label>
-      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="eyJ…" />
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="eyJ… o cualquier texto para la demo" />
+      <p class="empty" id="aviso-demo" role="status" hidden></p>
     </section>
 
     <section class="card" aria-labelledby="t-curso">
@@ -80,7 +82,8 @@
     </section>
   </main>
 
-  <footer>Consume la API a través del API Gateway (<code>/api</code>). Sin datos propios: todo viene del backend.</footer>
+  <footer>Consume la API a través del API Gateway (<code>/api</code>). Los datos reales vienen del backend; el modo demostración usa datos ficticios.</footer>
+  <script src="./demo.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

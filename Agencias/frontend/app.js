@@ -11,11 +11,17 @@ async function api(path, { method = "GET", body, query } = {}) {
   const headers = {};
   if (body) headers["Content-Type"] = "application/json";
   const tk = tokenInput.value.trim();
-  if (tk) headers.Authorization = "Bearer " + tk;
+  if (tk && !path.endsWith("/saludo")) headers.Authorization = "Bearer " + tk;
   const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
   const text = await res.text();
   let data = text;
   try { data = text ? JSON.parse(text) : null; } catch { /* texto plano */ }
+  const rechazado = res.status === 401 || res.status === 403;
+  $("aviso-demo").hidden = !(tk && rechazado);
+  if (tk && rechazado) {
+    $("aviso-demo").textContent = "Modo demostración: el backend rechazó el token (" + res.status + "). Lo que ves son datos ficticios simulados en el navegador.";
+    return demo(path, { body, query });
+  }
   if (!res.ok) {
     const why = res.status === 401 ? "No autenticado: falta un token válido."
       : res.status === 403 ? "Sin permiso: el token no tiene el rol requerido."
@@ -117,6 +123,8 @@ $("f-rep").addEventListener("submit", (e) => {
     } catch (err) { show(o, err.message, true); }
   });
 });
+
+tokenInput.addEventListener("change", () => { $("aviso-demo").hidden = true; cargarCurso(); });
 
 estado();
 cargarCurso();
