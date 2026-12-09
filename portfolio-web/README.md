@@ -68,7 +68,7 @@ secundaria. Los tokens están en `src/index.css` (`:root` y `:root.dark`).
 Vive en `Proyectos\portfolio-web`. Cada proyecto tiene su propio compose dentro de su carpeta (`Agencias`,
 `BonVino`, `Proyectos n8n\...`; `HackerTech - UTNFRC` y `Banco (Seguridad)` usan `docker-compose.local.yml`
 para no pisar los archivos existentes). `scripts/` tiene `dev-up` y `dev-down`. La puerta de entrada de ngrok
-(`ngrok-up.ps1`, `ngrok/`) quedó en `Desktop\Portafolio`; sus contenedores no cambian.
+(`scripts/ngrok-up.ps1`, `ngrok/`) vive ahora acá; `Desktop\Portafolio` se borró. Al correr `scripts\ngrok-up.ps1` se recrea el contenedor `ngrok-gateway` desde esta carpeta.
 
 ## Mostrarlo con ngrok
 
@@ -77,8 +77,7 @@ para no pisar los archivos existentes). `scripts/` tiene `dev-up` y `dev-down`. 
 ```
 
 ```powershell
-..
-grok-up.ps1
+.\scripts\ngrok-up.ps1
 ```
 
 Requiere tu authtoken ya cargado (`ngrok config add-authtoken <token>`). Compartí la URL `Forwarding`; Ctrl+C la baja.

@@ -1,0 +1,76 @@
+{
+  "_LEEME": "Configuracion usada solo detras del gateway ngrok: cada demo se activa con /__demo/<id>.",
+  "projects": {
+    "agencias": {
+      "demoEnabled": true,
+      "demoUrl": "/__demo/agencias",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/Agencias"
+    },
+    "bonvino": {
+      "demoEnabled": true,
+      "demoUrl": "/__demo/bonvino",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/BonVino"
+    },
+    "pipeline": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/DevOps%20(Gitlab%20CI-CD)"
+    },
+    "hackerbank-vulnerable": {
+      "_nota": "Vulnerable a proposito (RCE, OAuth2/JWT). Sin demo ni repo en la web publica: solo descripcion y diagrama.",
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": ""
+    },
+    "hackerbank-fido2": {
+      "demoEnabled": true,
+      "demoUrl": "/__demo/hackerbank-fido2",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/HackerTech%20-%20UTNFRC"
+    },
+    "n8n-aeropuertos": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/Proyectos%20n8n/aeropuertos-cierre-rampa-n8n"
+    },
+    "n8n-trivia": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/Proyectos%20n8n/trivia-telegram-n8n"
+    },
+    "deteccion-objetos": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes"
+    },
+    "dino-rl": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo"
+    },
+    "pln-toxicidad": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/IA%20-%20PLN%20para%20detectar%20comentarios%20toxicos"
+    },
+    "va-monedas": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/IA%20-%20Vision%20artificial%20para%20medir%20monedas"
+    },
+    "prompt-injection": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/Charla%20IA"
+    },
+    "escape-room": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/EscapeRoomHackerTech%20-%20UTNFRC"
+    },
+    "todo-docker": {
+      "demoEnabled": false,
+      "demoUrl": "",
+      "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/DevOps%20(Docker)"
+    }
+  }
+}

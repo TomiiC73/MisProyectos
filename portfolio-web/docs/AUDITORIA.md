@@ -103,12 +103,12 @@ Sin hallazgos de lógica evaluables: IA (notebooks), DevOps, Charla IA (no hay r
 | S11 | Parcial: `npm audit fix` en Charla IA, de 10 vulnerabilidades a 1 moderada (`qs`) |
 | L5, L6 (Agencias) | Aplicado: los incidentes se guardan en la tabla `Incidentes` (creada y verificada en la base) y se alerta solo al cruzar el límite, sin repetir por la misma posición. Sin prueba funcional (requiere token de Keycloak) |
 | L13, L14 (BonVino) | Aplicado: el tipo de reseña viaja por parámetro (sin estado compartido) y el ranking desempata por nombre. Verificado por API |
-| S6 | Aplicado: fila 1 de `Interesados` en `Agencias/agencia.db` anonimizada (nombre y documento ficticios). Respaldo del original en `Desktop\Portafolio\respaldos\`. El dato real sigue en el historial de git |
+| S6 | Aplicado: fila 1 de `Interesados` en `Agencias/agencia.db` anonimizada (nombre y documento ficticios). Respaldo del original en `Desktop\respaldos-portafolio`. El dato real sigue en el historial de git |
 | S12 | Aplicado: `helmet` (sin CSP, por los scripts en línea del laboratorio), CORS cerrado por defecto (`CORS_ORIGINS`) y límite de 60 pedidos/min por IP a `/api`. Verificado: sin cabecera CORS para un origen ajeno |
 | S15 | Aplicado: CORS con origen explícito (`CORS_ORIGIN` / `CORS_ORIGINS`, por defecto el propio panel) en nginx, API y notificaciones de DevOps (Docker) y CI-CD. Sin probar el stack completo |
 | S17 | Aplicado en DevOps (Docker): `db` corre como `mysql` y `nginx` como `nginx` en el puerto 8080 (compose publica `80:8080`). Probados solos: arrancan y responden |
 | S4 | **Falso positivo**: las "claves" del workflow son marcadores (`TU_OPENWEATHER_KEY`, `TU_AVIATIONSTACK_KEY`). No hay clave real |
-| S2 | Aplicado: `shadow.pem` movida a `Desktop\Portafolio\respaldos\` (fuera del repo). Si se usó para algo real, rotarla |
+| S2 | Aplicado: `shadow.pem` movida a `Desktop\respaldos-portafolio` (fuera del repo). Si se usó para algo real, rotarla |
 | L3 | **Aplicado**: posición inicial y origen del reporte de km salen de `APIExternaService.coordenadasAgencia()` (fallback a las coordenadas anteriores). Compila y el servicio arranca healthy; el flujo con token Keycloak no se probó |
 | L16 | **Aplicado**: `RankingVinosTest` (8 tests: reseña fuera del período, tipo, extremos inclusivos, desempate, top 10); 8/8 en Maven vía Docker |
 | L9 | **Aplicado**: decisión documentada en `ObtenerDistancia.java` (comentario; sin cambio de lógica) |
