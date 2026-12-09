@@ -831,7 +831,7 @@ components:
   securitySchemes:
     auth0:
       type: oauth2
-      description: Tokens JWT emitidos por Auth0. Reemplazar `tenant` por el tenant del equipo.
+      description: Tokens JWT emitidos por Auth0. Reemplazar `tenant` por el tenant propio.
       flows:
         clientCredentials:
           tokenUrl: https://tenant.us.auth0.com/oauth/token

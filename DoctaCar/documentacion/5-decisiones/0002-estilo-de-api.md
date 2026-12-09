@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Somos cinco personas escribiendo endpoints. Si no acordamos convenciones, cada uno va a nombrar
+Sin convenciones acordadas de antemano, cada endpoint termina nombrando
 rutas, campos y errores de una forma distinta.
 
 ## Decisión
@@ -63,7 +63,7 @@ con el detalle de cada campo inválido.
 
 ### Programar primero y generar el contrato desde el código
 
-El diseño de la API quedaría definido recién cuando cada uno programe su parte, y el panel y
+El diseño de la API quedaría definido recién cuando se programe cada endpoint, y el panel y
 Postman no se podrían preparar hasta tener el código.
 
 ### Un formato de error propio

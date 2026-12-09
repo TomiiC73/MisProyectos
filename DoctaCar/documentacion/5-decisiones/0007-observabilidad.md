@@ -30,5 +30,5 @@ medir latencia p95, throughput y tasa de errores.
 
 ## Alternativas descartadas
 
-- **Stack ELK:** pesado para un equipo y una máquina de desarrollo.
+- **Stack ELK:** pesado para una sola persona y una máquina de desarrollo.
 - **Solo logs:** no da percentiles de latencia ni el recorrido entre servicios.

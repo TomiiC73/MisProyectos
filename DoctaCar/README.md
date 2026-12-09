@@ -32,7 +32,7 @@ Trabajo práctico integrador de **Integración de Aplicaciones en Entornos Web**
 
 Una empresa alquila autos en varias sucursales y necesita evitar que **el mismo auto quede reservado dos veces** para fechas que se superponen. Cualquier persona ve los autos disponibles, se registra y reserva; un operador administra la flota y las reservas. Al confirmar, el sistema valida la disponibilidad, bloquea el auto, verifica al cliente y genera el contrato.
 
-Es el **dominio 7** del TPI de la cátedra y se desarrolló en equipo. El sistema se llama **doctaCar**.
+Es el **dominio 7** del TPI de la cátedra y lo desarrolló de forma individual Tomás Ezequiel Carrió. El sistema se llama **doctaCar**.
 
 ## ✨ Qué hace
 
@@ -131,11 +131,9 @@ DoctaCar/
 - [Observabilidad](documentacion/8-observabilidad.md) y [pruebas](documentacion/9-pruebas.md)
 - [Reporte de la prueba de carga](documentacion/reportes/carga/html/index.html)
 
-## 👥 Equipo
+## 👤 Autor
 
-Julián Eduardo Bailey · **Tomás Ezequiel Carrió** · Claudia Carina Noto · Martín Horacio Castro Monzón · David Franco Nass
-
-Repositorio del equipo: <https://github.com/Shadow987654/TPI-IAEW>
+**Tomás Ezequiel Carrió**
 
 <div align="center">
 

@@ -30,7 +30,7 @@ Usamos REST sobre HTTP con JSON, descripto con un contrato OpenAPI 3.1.
 | Uso desde el navegador | Directo con `fetch` | Necesita gRPC-Web y un proxy |
 | Postman y JMeter | Soporte completo | Soporte parcial |
 | Rendimiento | Suficiente para este volumen | Mejor |
-| Experiencia del equipo | Alta | Baja |
+| Experiencia propia | Alta | Baja |
 
 gRPC rinde más, pero en este trabajo esa diferencia no se nota y nos obligaría a agregar un
 proxy para el navegador y a mantener otro tipo de contrato.

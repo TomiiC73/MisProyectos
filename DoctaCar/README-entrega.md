@@ -7,15 +7,9 @@ Dominio 7: Alquiler de vehículos urbanos. El sistema se llama **doctaCar**.
 - [Enunciado del TPI](https://utn-frc-iaew.github.io/iaew-2026-ecommerce-api/tpi/)
 - [Detalle de los dominios](https://utn-frc-iaew.github.io/iaew-2026-ecommerce-api/tpi/detalle-dominios.html)
 
-## Integrantes
+## Autor
 
-| Integrante | Legajo |
-|---|---|
-| Bailey, Julián Eduardo | 96032 |
-| Carrió, Tomás Ezequiel | 94763 |
-| Noto, Claudia Carina | 95215 |
-| Castro Monzón, Martín Horacio | 91429 |
-| Nass, David Franco | 88534 |
+Carrió, Tomás Ezequiel (legajo 94763)
 
 ## Checklist de la entrega
 

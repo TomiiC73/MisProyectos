@@ -5,7 +5,7 @@ TPI IAEW 2026, dominio 7: alquiler de vehículos. El [README](README-entrega.md)
 ## Commits
 
 - Sin coautoría ni atribución de herramientas: nada de `Co-Authored-By` ni `Claude-Session`.
-- El autor es el integrante que pide el commit.
+- El autor es quien pide el commit.
 - Mensajes en español, en infinitivo y en una línea.
 
 ## Código
