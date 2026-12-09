@@ -330,7 +330,7 @@ fi
 | 2048 | ~2-3 minutos  | ✅ Alta   | ✅ Aceptado |
 | 4096 | ~10-15 minutos | ✅ Muy alta | ✅ Aceptado |
 
-**Decisión**: Usamos **2048 bits** por balance entre seguridad y tiempo de deploy.
+**Decisión**: Uso **2048 bits** por balance entre seguridad y tiempo de deploy.
 
 ---
 

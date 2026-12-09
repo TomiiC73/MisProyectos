@@ -22,7 +22,7 @@ Aplicación de gestión de tareas completamente dockerizada con **énfasis en se
 ## Objetivo
 Aplicar conocimientos adquiridos en la materia Desarrollo y Operaciones para levantar una aplicación con contenedores en su host, compuesto de 3 microservicios utilizando un proxy para que tanto front y back salgan por el mismo dominio.
 
-Fomentar el trabajo en equipo, la documentación clara y la presentación de resultados.
+Fomentar la documentación clara y la presentación de resultados.
 
 ## Arquitectura del Sistema
 
