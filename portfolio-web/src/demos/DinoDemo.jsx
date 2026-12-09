@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Chip, Note, Panel, asset } from "./ui";
+import { useT } from "../lib/i18n";
 
 // Port a JavaScript de DinoEnv y del agente Q-Learning de dino.py (mismas
 // recompensas e hiperparámetros iniciales).
@@ -53,6 +54,7 @@ function promedio(a, n = 200) {
 }
 
 export default function DinoDemo() {
+  const t = useT();
   const [agente, setAgente] = useState(nuevoAgente);
   const [media, setMedia] = useState(null);
   const [juego, setJuego] = useState(() => ({ s: reset(), choque: false, fin: false }));
@@ -83,8 +85,8 @@ export default function DinoDemo() {
             const hayObs = col === s.distancia && OCUPA[s.tipo].includes(alt);
             return (
               <div key={`${alt}-${col}`} className="flex h-20 items-center justify-center bg-[#f6f2e9]">
-                {hayDino && <img src={asset(`dino/${dino}.png`)} alt="dinosaurio" className="max-h-[72px] max-w-full" />}
-                {!hayDino && hayObs && <img src={asset(`dino/${s.tipo ? "pajaro" : "cactus"}.png`)} alt={s.tipo ? "pájaro" : "cactus"} className="max-h-[72px] max-w-full" />}
+                {hayDino && <img src={asset(`dino/${dino}.png`)} alt={t("dinosaurio")} className="max-h-[72px] max-w-full" />}
+                {!hayDino && hayObs && <img src={asset(`dino/${s.tipo ? "pajaro" : "cactus"}.png`)} alt={s.tipo ? t("pájaro") : t("cactus")} className="max-h-[72px] max-w-full" />}
               </div>
             );
           }),
@@ -98,7 +100,7 @@ export default function DinoDemo() {
       </div>
       <dl className="mt-5 grid gap-4 border-t border-line pt-4 sm:grid-cols-4" aria-live="polite">
         {[["Episodios", agente.episodios], ["ε (exploración)", agente.eps.toFixed(3)], ["Promedio esquivado", media === null ? "—" : `${media.toFixed(1)} / ${TOPE}`], ["Partida actual", s.esquivados]].map(([k, v]) => (
-          <div key={k}><dt className="label text-fg/50">{k}</dt><dd className="mt-1 text-2xl font-bold text-fg">{v}</dd></div>
+          <div key={k}><dt className="label text-fg/50">{t(k)}</dt><dd className="mt-1 text-2xl font-bold text-fg">{v}</dd></div>
         ))}
       </dl>
       <Note>El agente se entrena en tu navegador: port a JavaScript del entorno y del Q-Learning de dino.py.</Note>

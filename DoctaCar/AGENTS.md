@@ -1,6 +1,6 @@
 # Reglas del proyecto
 
-TPI IAEW 2026, dominio 7: alquiler de vehículos. El [README](README-entrega.md) explica cómo usarlo.
+TPI IAEW 2026, dominio 7: alquiler de vehículos. El [README](README.md) explica cómo usarlo.
 
 ## Commits
 

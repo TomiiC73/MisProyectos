@@ -108,7 +108,7 @@ docker compose up -d --build --wait
 | Grafana | <http://localhost:3000> |
 | Jaeger | <http://localhost:16686> |
 
-Antes de levantar hay que completar en `.env` las variables obligatorias. La guía completa, con Auth0, cuentas y pruebas, está en el [README de la entrega](README-entrega.md).
+Antes de levantar hay que completar en `.env` las variables obligatorias. Los nombres de las variables están en `.env.example`.
 
 ## 📁 Estructura
 
@@ -125,7 +125,6 @@ DoctaCar/
 
 ## 📚 Documentación
 
-- [README de la entrega](README-entrega.md): checklist del TPI, variables de entorno, Auth0 y pruebas.
 - [Problema y alcance](documentacion/1-problema-y-alcance.md) y [casos de uso](documentacion/2-casos-de-uso.md)
 - [Arquitectura](documentacion/4-arquitectura.md) y [modelo de datos](documentacion/6-modelo-de-datos.md)
 - [Observabilidad](documentacion/8-observabilidad.md) y [pruebas](documentacion/9-pruebas.md)

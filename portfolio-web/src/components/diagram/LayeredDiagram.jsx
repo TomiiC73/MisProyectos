@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useT } from "../../lib/i18n";
 
 /**
  * Diagrama en capas, 100% HTML + un SVG de flechas encima.
@@ -44,6 +45,7 @@ function useIsDesktop() {
 }
 
 function NodeCard({ node, index }) {
+  const t = useT();
   const k = KINDS[node.kind] ?? KINDS.service;
   return (
     <div
@@ -52,23 +54,23 @@ function NodeCard({ node, index }) {
       style={{ borderLeft: `5px solid ${k.color}` }}
     >
       <div className="flex items-start justify-between gap-3">
-        <h4 className="text-base font-semibold leading-snug text-fg">{node.title}</h4>
+        <h4 className="text-base font-semibold leading-snug text-fg">{t(node.title)}</h4>
         {node.port && (
           <span className="shrink-0 rounded-[3px] border border-line px-2 py-0.5 font-mono text-xs text-ember-300">:{node.port}</span>
         )}
       </div>
-      {node.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60">{node.sub}</p>}
+      {node.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60">{t(node.sub)}</p>}
       {node.items && (
         <ul className="mt-3 space-y-1.5">
           {node.items.map((it) => (
             <li key={it.name} className="flex flex-wrap items-start justify-between gap-x-2 gap-y-0.5 text-[13px] leading-snug text-fg/90">
-              <span className="min-w-0 break-words">{it.name}</span>
-              <span className="shrink-0 rounded bg-fg/5 px-1.5 py-px font-mono text-[11px] text-fg/60">{it.type}</span>
+              <span className="min-w-0 break-words">{t(it.name)}</span>
+              <span className="shrink-0 rounded bg-fg/5 px-1.5 py-px font-mono text-[11px] text-fg/60">{t(it.type)}</span>
             </li>
           ))}
         </ul>
       )}
-      <span className="sr-only">Tipo: {k.label}. Posición {index + 1}.</span>
+      <span className="sr-only">{t("Tipo: {tipo}. Posición {n}.", { tipo: t(k.label), n: index + 1 })}</span>
     </div>
   );
 }
@@ -82,6 +84,7 @@ function bezierPoint(p0, p1, p2, p3, t) {
 }
 
 export default function LayeredDiagram({ layers, edges, caption }) {
+  const t = useT();
   const desktop = useIsDesktop();
   const rootRef = useRef(null);
   const markerId = useId().replace(/:/g, "");
@@ -178,15 +181,15 @@ export default function LayeredDiagram({ layers, edges, caption }) {
     return [...s];
   }, [layers]);
 
-  const title = (id) => nodeIndex.get(id)?.node.title ?? id;
+  const title = (id) => t(nodeIndex.get(id)?.node.title ?? id);
 
   return (
     <figure className="w-full">
-      <div className="mb-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Leyenda">
+      <div className="mb-4 flex flex-wrap gap-x-5 gap-y-2" aria-label={t("Leyenda")}>
         {kindsUsed.map((k) => (
           <span key={k} className="inline-flex items-center gap-2 text-[13px] text-fg/80">
             <span className="h-3 w-3 rounded-sm" style={{ background: KINDS[k]?.color }} />
-            {KINDS[k]?.label}
+            {t(KINDS[k]?.label)}
           </span>
         ))}
       </div>
@@ -222,7 +225,7 @@ export default function LayeredDiagram({ layers, edges, caption }) {
             {layers.map((layer, li) => (
               <div key={layer.id} className="flex min-w-0 flex-col">
                 {layer.label && (
-                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] font-mono text-lagoon-400">{layer.label}</p>
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] font-mono text-lagoon-400">{t(layer.label)}</p>
                 )}
                 <div className="flex flex-col gap-4">
                   {layer.nodes.map((n, ni) => (
@@ -240,7 +243,7 @@ export default function LayeredDiagram({ layers, edges, caption }) {
           </div>
         </div>
 
-        <ol className="mt-8 grid gap-x-8 gap-y-3 border-t border-line pt-6 sm:grid-cols-2" aria-label="Conexiones">
+        <ol className="mt-8 grid gap-x-8 gap-y-3 border-t border-line pt-6 sm:grid-cols-2" aria-label={t("Conexiones")}>
           {edges.map((e, i) => (
             <li key={`${e.from}-${e.to}-${i}`} className="flex items-start gap-3 text-[14px] leading-snug text-fg/80">
               <span className="mt-px inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-lagoon-400/70 bg-page font-mono text-[12px] font-bold text-fg">
@@ -250,13 +253,13 @@ export default function LayeredDiagram({ layers, edges, caption }) {
                 <strong className="font-semibold text-fg">{title(e.from)}</strong>
                 <span className="mx-1.5 text-fg/45">→</span>
                 <strong className="font-semibold text-fg">{title(e.to)}</strong>
-                {e.label && <span className="block text-fg/60">{e.label}</span>}
+                {e.label && <span className="block text-fg/60">{t(e.label)}</span>}
               </span>
             </li>
           ))}
         </ol>
       </div>
-      {caption && <figcaption className="mt-3 text-[13px] leading-relaxed text-fg/45">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-[13px] leading-relaxed text-fg/45">{t(caption)}</figcaption>}
     </figure>
   );
 }

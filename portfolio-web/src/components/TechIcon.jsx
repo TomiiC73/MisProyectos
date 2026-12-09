@@ -10,9 +10,17 @@ function tooDarkOrLight(hex) {
   return lum < 70;
 }
 
+// Logos a color (recortados de las hojas de logos): se muestran como imagen, sin máscara.
+const coloredFiles = import.meta.glob("../assets/tech-color/*.{png,svg}", { eager: true, query: "?url", import: "default" });
+const colored = Object.fromEntries(Object.entries(coloredFiles).map(([ruta, url]) => [ruta.split("/").pop().replace(/\.(png|svg)$/, ""), url]));
+
 export default function TechIcon({ name }) {
   const size = "h-12 w-12";
   const m = meta[name];
+  const img = m?.png && colored[m.png];
+  if (img) {
+    return <img src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" className="tech-img h-12 w-auto max-w-[5.5rem] shrink-0 object-contain" />;
+  }
   const url = m && files[`../assets/tech/${m.slug}.svg`];
   if (!url) {
     // sin logo disponible: inicial en un recuadro

@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 
-// Router por hash, apto para exportar el sitio como estático (sin reglas de
-// servidor):  "#/proyecto/<id>" = página de un proyecto; cualquier otro hash
-// = página principal (y, si es el id de una sección, ancla a esa sección).
+// Router por hash, apto para exportar el sitio como estático (sin reglas de servidor):
+//   #/stack                 = vista del stack
+//   #/proyectos             = mapa de proyectos
+//   #/proyecto/<id>         = página de un proyecto (con /demo salta a su demostración)
+//   cualquier otro hash     = portada (y, si es el id de una sección, ancla a esa sección).
+// "#stack" y "#proyectos" (sin barra) siguen funcionando: eran anclas de la versión anterior.
 function parse() {
   const hash = window.location.hash;
-  const m = hash.match(/^#\/proyecto\/([\w-]+)/);
-  if (m) return { page: "project", id: m[1], anchor: "" };
-  return { page: "home", id: "", anchor: hash.replace(/^#\/?/, "") };
+  const m = hash.match(/^#\/proyecto\/([\w-]+)(\/demo)?/);
+  if (m) return { page: "project", id: m[1], demo: !!m[2], anchor: "" };
+  const limpio = hash.replace(/^#\/?/, "");
+  if (limpio === "stack") return { page: "stack", id: "", demo: false, anchor: "" };
+  if (limpio === "proyectos") return { page: "proyectos", id: "", demo: false, anchor: "" };
+  return { page: "home", id: "", demo: false, anchor: limpio };
 }
 
 export function useRoute() {

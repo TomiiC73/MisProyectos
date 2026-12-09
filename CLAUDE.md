@@ -12,8 +12,7 @@ Monorepo de proyectos académicos y personales **independientes** (una carpeta p
 - Todo puerto local se publica solo en `127.0.0.1`. No desplegar nada sin pedido explícito.
 - Los commits y pushes los hace el usuario, salvo que pida lo contrario.
 - Los `.db` versionados son intencionales.
-- No copiar secretos (incluidas URLs con token) a la web ni a imágenes Docker. En contenido público: sin DNI, CUIL, teléfono, dirección ni foto; contacto solo email, GitHub y LinkedIn.
-- No inventar logros ni funcionalidades en textos del portafolio.
+- No copiar secretos (incluidas URLs con token) a la web ni a imágenes Docker.- No inventar logros ni funcionalidades en textos del portafolio.
 - No sacar capturas de pantalla del portafolio: verificar por DOM (`read_page`, JavaScript).
 - No modificar el frontend de DoctaCar (`DoctaCar/web`) sin pedido explícito.
 - `DoctaCar/` tiene reglas propias en `DoctaCar/AGENTS.md` (capas, SQL en `procedures`, commits en español **sin** líneas de coautoría). Leerlas antes de tocarlo.

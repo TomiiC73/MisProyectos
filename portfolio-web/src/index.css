@@ -94,11 +94,11 @@
 }
 
 html {
-  scroll-padding-top: 3.5rem;
+  scroll-padding-top: 7rem;
   background: var(--page);
 }
 @media (min-width: 1024px) {
-  html { scroll-padding-top: 0; }
+  html { scroll-padding-top: 4rem; }
 }
 
 /* Menú desplegable: carbón en los dos temas. */
@@ -129,7 +129,7 @@ html:not(.lenis) {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--page);
+  background: transparent; /* el color de la página lo pone html; así se ve el fondo dinámico */
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -217,3 +217,51 @@ html.theme-anim *::after {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---- Subrayado de marcador ----
+   Resalta lo importante (componente Mark) y, tachado, lo que se descartó (del). */
+:root { --marca-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0.15'%3E%3Cstop offset='0' stop-color='%23fff06a'/%3E%3Cstop offset='.55' stop-color='%23ffd23f'/%3E%3Cstop offset='1' stop-color='%23ffa95c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' fill-opacity='1' d='M1 34 C12 22 30 28 52 20 S88 8 99 13 C101 30 98 60 99 80 C82 92 58 84 34 91 S8 97 1 91 C-1 70 3 52 1 34Z'/%3E%3C/svg%3E"); }
+:root.dark { --marca-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0.15'%3E%3Cstop offset='0' stop-color='%23ffe14a'/%3E%3Cstop offset='.55' stop-color='%23ffc02e'/%3E%3Cstop offset='1' stop-color='%23ff8f4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' fill-opacity='.42' d='M1 34 C12 22 30 28 52 20 S88 8 99 13 C101 30 98 60 99 80 C82 92 58 84 34 91 S8 97 1 91 C-1 70 3 52 1 34Z'/%3E%3C/svg%3E"); }
+/* Resaltador "a mano": una mancha inclinada con degradé (amarillo a naranja), no un rectángulo recto.
+   Es una imagen SVG estirada al tamaño del texto; el barrido de izquierda a derecha anima su ancho. */
+.marca {
+  color: inherit;
+  padding: 0.04em 0.22em 0.1em;
+  margin: 0 -0.22em;
+  background: var(--marca-img) no-repeat 0 55% / 0% 135%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.marca-on { background-size: 100% 135%; }
+del.descartado { color: rgb(var(--line-rgb) / 0.7); text-decoration: line-through 2px var(--k-risk); }
+@media (prefers-reduced-motion: reduce) {
+  .marca { transition: none; background-size: 100% 135%; }
+}
+
+/* Monograma grande de la portada: arriba del nombre en pantallas medianas y, donde el margen
+   lo permite (>= 1600 px), en el espacio vacío a la izquierda del nombre. */
+.hero-logo {
+  display: block;
+  width: 6.5rem;
+  aspect-ratio: 380 / 273;
+  margin-bottom: 1.5rem;
+  background: var(--fg);
+  -webkit-mask: url("./assets/marca/monograma.png") left center / contain no-repeat;
+  mask: url("./assets/marca/monograma.png") left center / contain no-repeat;
+}
+@media (min-width: 1600px) {
+  .hero-logo {
+    position: absolute;
+    right: 100%;
+    top: 55%;
+    margin: 0 1.5rem 0 0;
+    width: min(15rem, calc((100vw - 4rem - 76rem) / 2 - 0.5rem));
+    transform: translateY(-50%);
+    -webkit-mask-position: right center;
+    mask-position: right center;
+  }
+}
+
+/* Logos a color con partes oscuras: en el tema oscuro van sobre una tarjeta clara para no perderse. */
+:root.dark .tech-img { background: #f4f2ed; border-radius: 10px; padding: 5px; }

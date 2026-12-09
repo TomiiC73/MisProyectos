@@ -60,7 +60,7 @@ export default function DoctaCarProject({ links }) {
       name="doctaCar"
       problem="Una empresa alquila autos en varias sucursales y necesita evitar que el mismo auto quede reservado dos veces para fechas que se superponen. Cualquier persona ve los autos disponibles, se registra y reserva; un operador administra la flota y las reservas. Al confirmar, el sistema valida la disponibilidad, bloquea el auto, verifica al cliente y genera el contrato."
       stack={["Python", "FastAPI", "SQLAlchemy", "Alembic", "SQLite", "React", "TypeScript", "Vite", "RabbitMQ", "Auth0", "JWT", "OpenTelemetry", "Prometheus", "Grafana", "Jaeger", "Docker", "Nginx", "Postman"]}
-      role="Desarrollo individual del TPI (dominio 7 de la cátedra)."
+      role="Desarrollo individual del TPI."
       did={[
         "API REST con contrato OpenAPI y Swagger UI: CRUD de vehículos y reservas.",
         "Confirmación de reserva en varios pasos, que valida disponibilidad, bloquea el vehículo, verifica la licencia y genera el contrato.",

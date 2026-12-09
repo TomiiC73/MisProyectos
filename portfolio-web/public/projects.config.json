@@ -7,8 +7,8 @@
       "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/Agencias"
     },
     "doctacar": {
-      "_nota": "Se levanta con su propio compose (requiere .env y Auth0). Activar la demo cuando este corriendo.",
-      "demoEnabled": false,
+      "_nota": "Se levanta con su propio compose: docker compose -f docker-compose.yml -f docker-compose.local.yml --profile pruebas up -d --build (Auth0 simulado). Desactivar la demo si no esta corriendo.",
+      "demoEnabled": true,
       "demoUrl": "http://localhost:3001",
       "repoUrl": "https://github.com/TomiiC73/Proyectos/tree/main/DoctaCar"
     },

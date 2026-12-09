@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { getTheme, setTheme } from "../lib/theme";
+import { useT } from "../lib/i18n";
 
 function Sun() {
   return (
@@ -20,6 +21,7 @@ function Moon() {
 
 // Botón de tema: el ícono gira y se funde con un resorte casi sin rebote.
 export default function ThemeToggle({ compact = false }) {
+  const t = useT();
   const [theme, set] = useState(getTheme);
   const dark = theme === "dark";
   // Hay un botón en la barra lateral y otro en la superior: se mantienen iguales.
@@ -39,8 +41,8 @@ export default function ThemeToggle({ compact = false }) {
       type="button"
       onClick={toggle}
       aria-pressed={dark}
-      aria-label={dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      title={dark ? "Modo claro" : "Modo oscuro"}
+      aria-label={dark ? t("Cambiar a modo claro") : t("Cambiar a modo oscuro")}
+      title={dark ? t("Modo claro") : t("Modo oscuro")}
       className="label inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[3px] border border-line-strong px-3 text-fg transition-colors duration-300 hover:border-ember-400 hover:text-ember-400"
     >
       <span className="relative grid h-[18px] w-[18px] place-items-center">
@@ -57,7 +59,7 @@ export default function ThemeToggle({ compact = false }) {
           </motion.span>
         </AnimatePresence>
       </span>
-      {!compact && <span className="hidden sm:inline">{dark ? "Claro" : "Oscuro"}</span>}
+      {!compact && <span className="hidden sm:inline">{dark ? t("Claro") : t("Oscuro")}</span>}
     </button>
   );
 }

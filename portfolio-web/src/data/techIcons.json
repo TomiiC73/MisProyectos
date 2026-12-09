@@ -1,7 +1,7 @@
 {
   "Java": {
     "slug": "java",
-    "color": "#ed8b00"
+    "color": "#ea2d2e"
   },
   "Python": {
     "slug": "python",
@@ -41,19 +41,23 @@
   },
   "Flask": {
     "slug": "flask",
-    "color": "#000000"
+    "color": "#000000",
+    "png": "flask"
   },
   "Express": {
     "slug": "express",
-    "color": "#000000"
+    "color": "#000000",
+    "png": "express"
   },
   "OpenAPI": {
     "slug": "openapi",
-    "color": "#6ba539"
+    "color": "#6ba539",
+    "png": "openapi"
   },
   "WebSocket": {
     "slug": "websocket",
-    "color": "#010101"
+    "color": "#010101",
+    "png": "websocket"
   },
   "React": {
     "slug": "react",
@@ -81,7 +85,8 @@
   },
   "n8n": {
     "slug": "n8n",
-    "color": "#ea4b71"
+    "color": "#ea4b71",
+    "png": "n8n"
   },
   "PyTorch": {
     "slug": "pytorch",
@@ -105,7 +110,8 @@
   },
   "Qwen": {
     "slug": "qwen",
-    "color": "#615ced"
+    "color": "#615ced",
+    "png": "qwen"
   },
   "Ollama": {
     "slug": "ollama",
@@ -117,7 +123,8 @@
   },
   "pandas": {
     "slug": "pandas",
-    "color": "#150458"
+    "color": "#150458",
+    "png": "pandas"
   },
   "Jupyter": {
     "slug": "jupyter",
@@ -141,7 +148,8 @@
   },
   "GitLab CI/CD": {
     "slug": "gitlab-ci",
-    "color": "#fc6d26"
+    "color": "#fc6d26",
+    "png": "gitlab"
   },
   "GitHub Actions": {
     "slug": "github-actions",
@@ -177,19 +185,23 @@
   },
   "JUnit": {
     "slug": "junit",
-    "color": "#25a162"
+    "color": "#25a162",
+    "png": "junit"
   },
   "OAuth 2.0 / OIDC": {
     "slug": "oauth-2-0",
-    "color": "#eb5424"
+    "color": "#eb5424",
+    "png": "oauth"
   },
   "JWT": {
     "slug": "jwt",
-    "color": "#000000"
+    "color": "#000000",
+    "png": "jwt"
   },
   "Auth0": {
     "slug": "auth0",
-    "color": "#eb5424"
+    "color": "#eb5424",
+    "png": "auth0"
   },
   "WebAuthn/FIDO2 (passkeys)": {
     "slug": "webauthn-fido2",
@@ -197,11 +209,13 @@
   },
   "Trivy": {
     "slug": "trivy",
-    "color": "#1904da"
+    "color": "#1904da",
+    "png": "trivy"
   },
   "Wireshark": {
     "slug": "wireshark",
-    "color": "#1679a7"
+    "color": "#1679a7",
+    "png": "wireshark"
   },
   "Burp Suite": {
     "slug": "burp-suite",
@@ -213,11 +227,13 @@
   },
   "ChatGPT": {
     "slug": "chatgpt",
-    "color": "#10a37f"
+    "color": "#10a37f",
+    "png": "chatgpt"
   },
   "Gemini": {
     "slug": "gemini",
-    "color": "#8e75b2"
+    "color": "#8e75b2",
+    "png": "gemini"
   },
   "Claude Code": {
     "slug": "claude-code",
@@ -225,10 +241,128 @@
   },
   "Codex (ChatGPT)": {
     "slug": "codex",
-    "color": "#000000"
+    "color": "#000000",
+    "png": "codex"
   },
   "Antigravity": {
     "slug": "antigravity",
-    "color": "#4285f4"
+    "color": "#4285f4",
+    "png": "antigravity"
+  },
+  "JetBrains": {
+    "slug": "jetbrains",
+    "color": "#000000",
+    "png": "jetbrains"
+  },
+  "APIs REST": {
+    "slug": "apis-rest",
+    "color": "#3d8fb8"
+  },
+  "Microservicios": {
+    "slug": "microservicios",
+    "color": "#3d8fb8"
+  },
+  "Webhooks": {
+    "slug": "webhooks",
+    "color": "#3d8fb8",
+    "png": "webhooks"
+  },
+  "SQL Server": {
+    "slug": "sql-server",
+    "color": "#3d8fb8"
+  },
+  "Grounding DINO": {
+    "slug": "grounding-dino",
+    "color": "#8b5cf6"
+  },
+  "Groq": {
+    "slug": "groq",
+    "color": "#8b5cf6"
+  },
+  "MCP": {
+    "slug": "mcp",
+    "color": "#8b5cf6",
+    "png": "mcp"
+  },
+  "Aprendizaje por refuerzo": {
+    "slug": "aprendizaje-refuerzo",
+    "color": "#8b5cf6"
+  },
+  "PySpark": {
+    "slug": "pyspark",
+    "color": "#8b5cf6",
+    "png": "pyspark"
+  },
+  "AWS": {
+    "slug": "aws",
+    "color": "#ff9900",
+    "png": "aws"
+  },
+  "SAML": {
+    "slug": "saml",
+    "color": "#d9480f",
+    "png": "saml"
+  },
+  "MFA/2FA": {
+    "slug": "mfa-2fa",
+    "color": "#d9480f"
+  },
+  "SIEM y operaciones SOC": {
+    "slug": "siem-soc",
+    "color": "#d9480f"
+  },
+  "detect-secrets": {
+    "slug": "detect-secrets",
+    "color": "#d9480f"
+  },
+  "Checkov": {
+    "slug": "checkov",
+    "color": "#d9480f"
+  },
+  "Nmap": {
+    "slug": "nmap",
+    "color": "#d9480f",
+    "png": "nmap"
+  },
+  "Azure (VM)": {
+    "slug": "azure",
+    "color": "#0078d4",
+    "png": "azure"
+  },
+  "VS Code": {
+    "slug": "vscode",
+    "color": "#007acc"
+  },
+  "HTML": {
+    "slug": "html5",
+    "color": "#e34f26"
+  },
+  "CSS": {
+    "slug": "css3",
+    "color": "#1572b6"
+  },
+  "TypeScript": {
+    "slug": "typescript",
+    "color": "#3178c6"
+  },
+  "Vue.js": {
+    "slug": "vuejs",
+    "color": "#42b883"
+  },
+  "Angular": {
+    "slug": "angular",
+    "color": "#e8334a"
+  },
+  "Next.js": {
+    "slug": "nextjs",
+    "color": "#000000"
+  },
+  "Git": {
+    "slug": "git",
+    "color": "#f34f29"
+  },
+  "GitHub": {
+    "slug": "github",
+    "color": "#181717"
   }
 }

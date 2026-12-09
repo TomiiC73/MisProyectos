@@ -7,10 +7,10 @@ import wordmark from "../assets/marca/wordmark.png";
 // máscara con el color del texto: blanco sobre oscuro, negro sobre claro, sin
 // duplicar archivos por tema.
 const VARIANTS = {
-  monograma: { src: monograma, ratio: 383 / 272, label: "TC" },
-  horizontal: { src: horizontal, ratio: 1040 / 251, label: "TC Systems · Tomás Ezequiel Carrió" },
-  vertical: { src: vertical, ratio: 623 / 398, label: "TC Systems · Tomás Ezequiel Carrió" },
-  wordmark: { src: wordmark, ratio: 842 / 196, label: "TC Systems · Tomás Ezequiel Carrió" },
+  monograma: { src: monograma, ratio: 380 / 273, label: "TC" },
+  horizontal: { src: horizontal, ratio: 1022 / 251, label: "TC Systems · Tomás Ezequiel Carrió" },
+  vertical: { src: vertical, ratio: 614 / 397, label: "TC Systems · Tomás Ezequiel Carrió" },
+  wordmark: { src: wordmark, ratio: 829 / 203, label: "TC Systems · Tomás Ezequiel Carrió" },
 };
 
 export default function Brand({ variant, className = "", height = 32, decorative = false }) {

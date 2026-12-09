@@ -1,4 +1,6 @@
-// Piezas compartidas por las demos.
+// Piezas compartidas por las demos. Los textos que reciben como cadena se traducen acá.
+import { useT } from "../lib/i18n";
+
 export const asset = (p) => `${import.meta.env.BASE_URL}demos/${p}`;
 
 export function Panel({ children, className = "" }) {
@@ -6,6 +8,7 @@ export function Panel({ children, className = "" }) {
 }
 
 export function Chip({ active, children, ...props }) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -15,22 +18,24 @@ export function Chip({ active, children, ...props }) {
         active ? "border-fg bg-fg text-page" : "border-line-strong text-fg hover:border-ember-400 hover:text-ember-400"
       }`}
     >
-      {children}
+      {typeof children === "string" ? t(children) : children}
     </button>
   );
 }
 
 export function Note({ children }) {
-  return <p className="mt-3 text-[13px] leading-relaxed text-fg/50">{children}</p>;
+  const t = useT();
+  return <p className="mt-3 text-[13px] leading-relaxed text-fg/50">{typeof children === "string" ? t(children) : children}</p>;
 }
 
 export function Figure({ src, alt, caption }) {
+  const t = useT();
   return (
     <figure>
       <a href={src} target="_blank" rel="noopener noreferrer">
-        <img src={src} alt={alt} loading="lazy" className="w-full rounded-md border border-line bg-white" />
+        <img src={src} alt={t(alt)} loading="lazy" className="w-full rounded-md border border-line bg-white" />
       </a>
-      <figcaption className="mt-2 text-[13px] text-fg/55">{caption}</figcaption>
+      <figcaption className="mt-2 text-[13px] text-fg/55">{t(caption)}</figcaption>
     </figure>
   );
 }

@@ -1,0 +1,117 @@
+/* Mapa de subte dentro del portafolio: usa los tokens del tema (claro y oscuro) y cinco colores de línea
+   con versión clara y oscura. El color nunca es la única señal: cada línea tiene nombre y patrón. */
+.sb {
+  --l-backend: #d0021b; --l-backend-t: #ffffff;
+  --l-devsecops: #c98300; --l-devsecops-t: #111418;
+  --l-ciber: #00875a; --l-ciber-t: #ffffff;
+  --l-ia: #0057b8; --l-ia-t: #ffffff;
+  --l-auto: #7b2d8e; --l-auto-t: #ffffff;
+  --suave: rgb(var(--line-rgb) / 0.72);
+  --linea: rgb(var(--line-rgb) / 0.2);
+  --hover: rgb(var(--line-rgb) / 0.06);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root.dark .sb {
+  --l-backend: #ff6b7a; --l-backend-t: #111418;
+  --l-devsecops: #e9a92e; --l-devsecops-t: #111418;
+  --l-ciber: #3dcb94; --l-ciber-t: #111418;
+  --l-ia: #5aa2ff; --l-ia-t: #111418;
+  --l-auto: #c58be0; --l-auto-t: #111418;
+}
+.sb p { margin: 0 0 1em; }
+.sb ul { margin: 0 0 1em; padding-left: 1.25em; list-style: disc; }
+.sb h2, .sb h3, .sb h4 { margin: 0; }
+.sb button { cursor: pointer; font: inherit; color: inherit; }
+.sb :focus-visible { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+.sb-enlace, .sb-ficha a:not(.sb-btn) { color: var(--lagoon); text-decoration: underline; text-underline-offset: 3px; }
+
+.sb-h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.6rem !important; }
+.sb-intro { max-width: 46rem; color: var(--suave); }
+.sb-mapa-sec, .sb-ficha, .sb-lista { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* Botones, con el lenguaje de la portada */
+.sb-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1.25rem;
+  border: 1px solid rgb(var(--line-rgb) / 0.32); border-radius: 3px; background: transparent; color: var(--fg);
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; transition: border-color 0.3s, color 0.3s, background-color 0.3s;
+}
+.sb-btn:hover { border-color: var(--ember); color: var(--ember); }
+.sb-btn-p { background: var(--fg); color: var(--page); border-color: var(--fg); }
+.sb-btn-p:hover { background: var(--ember); border-color: var(--ember); color: var(--page); }
+.sb-btn-texto { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Mapa */
+.sb-leyenda { list-style: none !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 16px !important; }
+.sb-leyenda li { display: flex; align-items: center; gap: 8px; }
+/* Todas las líneas son continuas y finas, con un degradé del color de la línea a una versión más tenue. */
+.sb-muestra { display: inline-block; width: 40px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, transparent)); }
+.sb-cerrada-marca { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--fg); background: var(--page); }
+.sb-mapa { display: none; width: 100%; height: auto; max-width: 1100px; }
+@media (min-width: 900px) { .sb-mapa { display: block; } }
+.sb-guia { stroke: var(--linea); stroke-width: 1.5; }
+.sb-linea-nombre { font: 800 18px var(--font-sans); fill: var(--fg); }
+.sb-trazo, .sb-est { transition: opacity 0.3s var(--ease); }
+.sb-est { cursor: pointer; }
+.sb-circulo, .sb-capsula { fill: var(--page); stroke: var(--fg); stroke-width: 2; }
+.sb-trasbordo { fill: var(--fg); }
+.sb-num { font: 800 15px var(--font-sans); }
+.sb-sel .sb-circulo, .sb-sel .sb-capsula { fill: var(--fg); }
+.sb-est:hover .sb-circulo, .sb-est:hover .sb-capsula { stroke-width: 3.5; }
+
+/* Ficha */
+.sb-hint { max-width: 46rem; color: var(--suave); border-left: 4px solid var(--linea); padding-left: 14px; }
+.sb-ficha-cuerpo { border: 1px solid rgb(var(--line-rgb) / 0.5); border-radius: 3px; background: var(--surface); padding: clamp(16px, 3vw, 28px); max-width: 56rem; }
+.sb-ficha-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.sb-ficha-cab h3 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.08; }
+.sb-ficha h4 { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lagoon); margin: 1.6em 0 0.5em; }
+.sb-lineas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sb-estado { font-weight: 600; color: var(--suave); }
+.sb-ctx { color: var(--suave); font-style: italic; }
+.sb-stack { list-style: none !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.sb-stack li:not(:last-child)::after { content: ",\00a0"; }
+.sb-acciones { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 1.6rem; }
+.sb-sindemo { color: var(--suave); font-weight: 600; padding-right: 8px; }
+.sb-tabla-env { overflow-x: auto; }
+.sb table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+.sb th, .sb td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--linea); }
+.sb thead th { border-bottom: 1px solid var(--fg); font-weight: 600; color: var(--suave); }
+.sb td ul { list-style: none; padding: 0; margin: 0; }
+@media (max-width: 639px) {
+  .sb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sb tr, .sb td, .sb th { display: block; }
+  .sb tr { border-bottom: 1px solid var(--fg); padding: 8px 0; }
+  .sb th, .sb td { border: 0; padding: 4px 0; }
+  .sb td::before { content: attr(data-etiqueta) ": "; font-weight: 700; }
+}
+
+/* Insignias y números */
+.sb-insignia { display: inline-block; padding: 2px 10px; border-radius: 3px; font-weight: 800; font-size: 1rem; line-height: 1.5; }
+.sb-numero { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--fg); font-weight: 800; font-size: 1rem; line-height: 1; }
+
+/* Líneas y estaciones (en pantallas chicas es el "diagrama de vagón") */
+.sb-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 28px 24px; }
+.sb-linea { position: relative; }
+/* La línea nace dentro de la caja con el nombre (queda detrás de ella) y pasa por el centro de cada número. */
+.sb-linea::before {
+  content: ""; position: absolute; left: 25.5px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--c) 0%, color-mix(in srgb, var(--c) 30%, transparent) 100%);
+}
+.sb-linea h3 { position: relative; z-index: 2; margin-bottom: 8px; }
+.sb-linea ul { position: relative; z-index: 1; list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.sb-est-btn {
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; width: 100%; min-height: 44px; padding: 14px 10px 16px;
+  text-align: left; background: transparent; border: 1px solid transparent; border-bottom-color: var(--linea);
+}
+.sb-est-btn:hover { background: var(--hover); }
+.sb-est-btn[aria-pressed="true"] { border-color: var(--fg); background: var(--hover); }
+.sb-est-texto { display: grid; gap: 4px; justify-items: start; }
+.sb-est-nombre { font-weight: 800; }
+.sb-est-resumen { font-size: 1rem; color: var(--suave); line-height: 1.4; }
+.sb-est-comb { margin-top: 8px; padding: 2px 10px; border: 1px solid var(--linea); border-radius: 999px; font-size: 0.875rem; line-height: 1.4; color: var(--suave); }
+/* Estación sin código público: número hueco, con el aro del color de la línea. */
+.sb-cerrada-btn .sb-numero { background: var(--page) !important; color: var(--fg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-trazo, .sb-est, .sb-btn { transition: none; }
+}

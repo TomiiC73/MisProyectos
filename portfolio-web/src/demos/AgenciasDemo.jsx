@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Chip, Note, Panel } from "./ui";
+import { useT } from "../lib/i18n";
 
 // Rutas y campos tomados de los controllers y DTO de Agencias/.
 const API = {
@@ -26,6 +27,7 @@ const API = {
 };
 
 export default function AgenciasDemo() {
+  const t = useT();
   const [grupo, setGrupo] = useState("Pruebas de manejo");
   const [sel, setSel] = useState(0);
   const [metodo, ruta, que, campos] = API[grupo][sel];
@@ -33,7 +35,7 @@ export default function AgenciasDemo() {
     <Panel>
       <div className="flex flex-wrap gap-2">
         {Object.keys(API).map((g) => (
-          <Chip key={g} active={g === grupo} onClick={() => { setGrupo(g); setSel(0); }}>{g}</Chip>
+          <Chip key={g} active={g === grupo} onClick={() => { setGrupo(g); setSel(0); }}>{t(g)}</Chip>
         ))}
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -48,11 +50,11 @@ export default function AgenciasDemo() {
           ))}
         </ul>
         <div className="rounded-md border border-line bg-raised p-5" aria-live="polite">
-          <p className="text-xl font-bold text-fg">{que}</p>
+          <p className="text-xl font-bold text-fg">{t(que)}</p>
           <p className="mt-2 break-all text-[14px] text-fg/65">{metodo} {ruta}</p>
           {campos && (
             <>
-              <p className="label mt-5 text-fg/50">Campos del cuerpo</p>
+              <p className="label mt-5 text-fg/50">{t("Campos del cuerpo")}</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {campos.map((c) => <li key={c} className="rounded-[3px] border border-line-strong px-2.5 py-1 text-[13px] text-fg">{c}</li>)}
               </ul>

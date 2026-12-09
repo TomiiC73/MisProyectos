@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { KINDS } from "./LayeredDiagram";
+import { useT } from "../../lib/i18n";
 
 // Cantidad de columnas según el ancho: 1 (celular), 2 (tablet), 4 (escritorio). Igual que Tailwind sm/lg.
 function useColumns() {
@@ -21,15 +22,16 @@ function useColumns() {
  * siguiente, también al saltar de fila (▾ debajo de la última de la fila).
  */
 export default function StageFlow({ stages, caption }) {
+  const t = useT();
   const cols = useColumns();
   const kinds = [...new Set(stages.map((s) => s.kind))];
   return (
     <figure className="w-full">
-      <div className="mb-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Leyenda">
+      <div className="mb-4 flex flex-wrap gap-x-5 gap-y-2" aria-label={t("Leyenda")}>
         {kinds.map((k) => (
           <span key={k} className="inline-flex items-center gap-2 text-[13px] text-fg/80">
             <span className="h-3 w-3 rounded-sm" style={{ background: KINDS[k]?.color }} />
-            {KINDS[k]?.label}
+            {t(KINDS[k]?.label)}
           </span>
         ))}
       </div>
@@ -48,12 +50,12 @@ export default function StageFlow({ stages, caption }) {
           return (
             <li key={s.id} className="relative" style={{ gridColumn: col + 1, gridRow: row + 1 }}>
               <div className="h-full rounded-md border border-line bg-raised py-4 pl-5 pr-4" style={{ borderLeft: `5px solid ${color}` }}>
-                <h4 className="text-base font-semibold text-fg">{s.title}</h4>
-                {s.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60">{s.sub}</p>}
+                <h4 className="text-base font-semibold text-fg">{t(s.title)}</h4>
+                {s.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60">{t(s.sub)}</p>}
                 <ul className="mt-3 space-y-1.5">
                   {s.items.map((it) => (
                     <li key={it.name} className="break-words font-mono text-[12.5px] leading-snug text-fg/90">
-                      {it.name}
+                      {t(it.name)}
                     </li>
                   ))}
                 </ul>
@@ -75,7 +77,7 @@ export default function StageFlow({ stages, caption }) {
           );
         })}
       </ol>
-      {caption && <figcaption className="mt-3 text-[13px] leading-relaxed text-fg/45">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-[13px] leading-relaxed text-fg/45">{t(caption)}</figcaption>}
     </figure>
   );
 }
