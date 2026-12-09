@@ -126,10 +126,6 @@ IA - PLN para detectar comentarios toxicos/
 └── evidencias/                      Capturas de Orange, Voyant y AntConc, y gráfico de Zipf
 ```
 
-## 👥 Equipo
-
-Trabajo realizado en grupo con **Julián Eduardo Bailey** y **Matías Nicolás Espósito**.
-
 <div align="center">
 
 [⬅️ Volver al portafolio](../README.md)

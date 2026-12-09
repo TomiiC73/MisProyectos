@@ -105,10 +105,6 @@ IA - Vision artificial para medir monedas/
 └── img/                                   Imagen original, histogramas, pipeline y capturas de Fiji
 ```
 
-## 👥 Equipo
-
-Trabajo realizado en grupo con **Julián Eduardo Bailey** y **Matías Nicolás Espósito**.
-
 <div align="center">
 
 [⬅️ Volver al portafolio](../README.md)
