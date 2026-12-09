@@ -100,7 +100,7 @@ export default function MonedasProject({ links }) {
       name={"Medición de monedas con visión artificial"}
       problem={"Un pipeline clásico de procesamiento de imágenes que cuenta y mide monedas en una foto con iluminación despareja y monedas que se tocan: 12 de 12 detectadas."}
       stack={["Fiji (ImageJ)", "Filtro Gaussiano", "CLAHE", "Otsu", "Morfología", "Watershed"]}
-      role={"Trabajo práctico integrador realizado en grupo."}
+      role={"Trabajo práctico integrador."}
       did={["Diagnóstico del histograma, la iluminación y el ruido de la imagen.", "Pipeline en Fiji: filtro Gaussiano, CLAHE, umbral de Otsu, morfología y Watershed.", "Cada etapa comparada contra alternativas medidas (mediana, ecualización global, umbrales manuales).", "Conteo, área, perímetro y circularidad por moneda."]}
       links={links}
     >
