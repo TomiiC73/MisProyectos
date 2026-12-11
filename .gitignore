@@ -1,6 +1,9 @@
 # Reglas comunes a todos los proyectos. Cada carpeta puede sumar las suyas en su propio .gitignore.
 # Los .db no se ignoran acá: los que están en el repo son intencionales.
 
+# El portafolio tiene su propio repositorio: https://github.com/TomiiC73/Portafolio
+/portfolio-web/
+
 # Herramientas de IA y asistentes
 CLAUDE.md
 .claude/
