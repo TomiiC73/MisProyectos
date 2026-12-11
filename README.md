@@ -18,10 +18,9 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 ## 📑 Índice
 
-- [🤖 Inteligencia Artificial](#ia) · 5 proyectos
+- [🤖 Inteligencia Artificial](#ia) · 7 proyectos
 - [🔐 Ciberseguridad](#ciberseguridad) · 3 proyectos
 - [⚙️ DevOps](#devops) · 2 proyectos
-- [🔁 Automatización](#automatizacion) · 2 proyectos
 - [🧩 Backend y Full-Stack](#backend) · 3 proyectos
 - [🎓 Contexto académico](#contexto-academico)
 - [🛠️ Tecnologías](#tecnologias)
@@ -30,7 +29,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 <h2 id="ia">🤖 Inteligencia Artificial</h2>
 
-### [👁️ Detección y Comprensión de Objetos en Imágenes](./IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes)
+### [👁️ Detección y Comprensión de Objetos en Imágenes](./Inteligencia%20Artificial/IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes)
 
 <p>Sistema que <b>mira una imagen y la entiende</b>: detecta y segmenta cada objeto, describe la escena en un formato estructurado y responde preguntas sobre ella en lenguaje natural.</p>
 
@@ -53,7 +52,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🦖 Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome](./IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
+### [🦖 Agente de Aprendizaje por Refuerzo – Dinosaurio de Chrome](./Inteligencia%20Artificial/IA%20-%20Dinosaurio%20con%20aprendizaje%20por%20refuerzo)
 
 <p>Un agente que <b>aprende solo a jugar</b> al juego del dinosaurio de Chrome, esquivando cactus y pájaros a partir de recompensas.</p>
 
@@ -71,7 +70,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [💬 Detección de Toxicidad en Redes Sociales](./IA%20-%20PLN%20para%20detectar%20comentarios%20toxicos)
+### [💬 Detección de Toxicidad en Redes Sociales](./Inteligencia%20Artificial/IA%20-%20PLN%20para%20detectar%20comentarios%20toxicos)
 
 <p>Clasificación de comentarios en español como <b>no tóxicos, agresivos o discurso de odio</b>, comparando PLN clásico contra embeddings de un <b>Transformer</b>.</p>
 
@@ -88,7 +87,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🪙 Inspección Metrológica de Monedas con Visión Artificial](./IA%20-%20Vision%20artificial%20para%20medir%20monedas)
+### [🪙 Inspección Metrológica de Monedas con Visión Artificial](./Inteligencia%20Artificial/IA%20-%20Vision%20artificial%20para%20medir%20monedas)
 
 <p>Pipeline clásico de procesamiento de imágenes que <b>cuenta y mide monedas</b> en una foto con iluminación despareja y monedas que se tocan: <b>12 de 12</b> detectadas.</p>
 
@@ -103,7 +102,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🎤 Laboratorio de Prompt Injection](./Charla%20IA)
+### [🎤 Laboratorio de Prompt Injection](./Inteligencia%20Artificial/Charla%20IA)
 
 <p>Simulador de un <b>filtro de candidatos (ATS) con IA</b> que evalúa CVs en PDF con un LLM. Lo usé en una charla para mostrar en vivo cómo instrucciones ocultas en un documento o un correo <b>manipulan la decisión del modelo</b>.</p>
 
@@ -119,11 +118,47 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
+### [🛫 Cierre de Rampa en Aeropuertos (n8n)](./Inteligencia%20Artificial/Proyectos%20n8n/aeropuertos-cierre-rampa-n8n)
+
+<p>Automatización que evalúa <b>condiciones meteorológicas y avisos aeronáuticos (NOTAMs)</b>, decide si hay que cerrar la rampa y avisa en paralelo a cada área del aeropuerto.</p>
+
+<ul>
+  <li>Workflow de n8n autohospedado en una <b>VM Linux en Azure</b>, con un <b>LLM local (Ollama)</b> que extrae datos de los NOTAMs.</li>
+  <li>Integración con APIs de clima y vuelos, reportes en PDF y notificaciones por Telegram, correo y Trello.</li>
+</ul>
+
+<p>
+  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
+  <img src="assets/badges/ollama-000000-e79cad.svg" alt="Ollama"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
+  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
+  <img src="assets/badges/azure-0078d4-1d8c45.svg" alt="Azure"/>
+  <img src="assets/badges/linux-fcc624-f9875a.svg" alt="Linux"/>
+  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
+</p>
+
+
+### [🎮 Trivia en Vivo por Telegram (n8n)](./Inteligencia%20Artificial/Proyectos%20n8n/trivia-telegram-n8n)
+
+<p>Bot de <b>trivia en vivo</b> para charlas: los participantes juegan desde Telegram y un bot de administrador controla la partida y ve las respuestas en tiempo real.</p>
+
+<ul>
+  <li>Máquina de estados (lobby, juego, ranking final) en n8n, con dos bots separados y tabla de clasificación automática.</li>
+  <li>Scripts para importar y activar el workflow por la API REST de n8n, con tests de la lógica.</li>
+</ul>
+
+<p>
+  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
+  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
+  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
+  <img src="assets/badges/node-js-339933-83689d.svg" alt="Node.js"/>
+</p>
+
 ---
 
 <h2 id="ciberseguridad">🔐 Ciberseguridad</h2>
 
-### [🏦 HackerBank – Autenticación FIDO2 (Hackertech UTN-FRC)](./HackerTech%20-%20UTNFRC)
+### [🏦 HackerBank – Autenticación FIDO2 (Hackertech UTN-FRC)](./Ciberseguridad/HackerTech%20-%20UTNFRC)
 
 <p>Banco ficticio usado como <b>laboratorio de seguridad</b> en el evento Hackertech de la UTN FRC, con un segundo factor de autenticación moderno basado en <b>passkeys</b>.</p>
 
@@ -145,7 +180,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [💣 Escape Room HackerTech](./EscapeRoomHackerTech%20-%20UTNFRC)
+### [💣 Escape Room HackerTech](./Ciberseguridad/EscapeRoomHackerTech%20-%20UTNFRC)
 
 <p>Primera versión del banco: un <b>escape room de ciberseguridad</b> donde los participantes tenían que vulnerar un reconocimiento facial sin detección de vida usando una foto.</p>
 
@@ -161,7 +196,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🕵️ Banco Vulnerable para Práctica de Pentesting](./Banco%20%28Seguridad%29)
+### [🕵️ Banco Vulnerable para Práctica de Pentesting](./Ciberseguridad/Banco%20%28Seguridad%29)
 
 <p>Sistema bancario web con <b>vulnerabilidades intencionales</b> para practicar hacking ético: un CTF con desafíos y pistas escondidas en un sistema de archivos simulado.</p>
 
@@ -185,7 +220,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 <h2 id="devops">⚙️ DevOps</h2>
 
-### [🛡️ Pipeline CI/CD con Seguridad Automatizada](./DevOps%20%28Gitlab%20CI-CD%29)
+### [🛡️ Pipeline CI/CD con Seguridad Automatizada](./DevOps/DevOps%20%28Gitlab%20CI-CD%29)
 
 <p>Aplicación de microservicios desplegada con un <b>pipeline de 8 etapas en GitLab</b> que incluye controles de seguridad en cada paso.</p>
 
@@ -207,7 +242,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🐳 Aplicación de Microservicios Dockerizada](./DevOps%20%28Docker%29)
+### [🐳 Aplicación de Microservicios Dockerizada](./DevOps/DevOps%20%28Docker%29)
 
 <p>Aplicación de tareas con <b>arquitectura de microservicios</b> totalmente contenerizada.</p>
 
@@ -228,50 +263,9 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 
 ---
 
-<h2 id="automatizacion">🔁 Automatización</h2>
-
-### [🛫 Cierre de Rampa en Aeropuertos (n8n)](./Proyectos%20n8n/aeropuertos-cierre-rampa-n8n)
-
-<p>Automatización que evalúa <b>condiciones meteorológicas y avisos aeronáuticos (NOTAMs)</b>, decide si hay que cerrar la rampa y avisa en paralelo a cada área del aeropuerto.</p>
-
-<ul>
-  <li>Workflow de n8n autohospedado en una <b>VM Linux en Azure</b>, con un <b>LLM local (Ollama)</b> que extrae datos de los NOTAMs.</li>
-  <li>Integración con APIs de clima y vuelos, reportes en PDF y notificaciones por Telegram, correo y Trello.</li>
-</ul>
-
-<p>
-  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
-  <img src="assets/badges/ollama-000000-e79cad.svg" alt="Ollama"/>
-  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
-  <img src="assets/badges/docker-2496ed-fb548f.svg" alt="Docker"/>
-  <img src="assets/badges/azure-0078d4-1d8c45.svg" alt="Azure"/>
-  <img src="assets/badges/linux-fcc624-f9875a.svg" alt="Linux"/>
-  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
-</p>
-
-
-### [🎮 Trivia en Vivo por Telegram (n8n)](./Proyectos%20n8n/trivia-telegram-n8n)
-
-<p>Bot de <b>trivia en vivo</b> para charlas: los participantes juegan desde Telegram y un bot de administrador controla la partida y ve las respuestas en tiempo real.</p>
-
-<ul>
-  <li>Máquina de estados (lobby, juego, ranking final) en n8n, con dos bots separados y tabla de clasificación automática.</li>
-  <li>Scripts para importar y activar el workflow por la API REST de n8n, con tests de la lógica.</li>
-</ul>
-
-<p>
-  <img src="assets/badges/n8n-ea4b71-e79392.svg" alt="n8n"/>
-  <img src="assets/badges/telegram-26a5e4-27d2df.svg" alt="Telegram"/>
-  <img src="assets/badges/javascript-f7df1e-b2cb50.svg" alt="JavaScript"/>
-  <img src="assets/badges/node-js-339933-83689d.svg" alt="Node.js"/>
-</p>
-
-
----
-
 <h2 id="backend">🧩 Backend y Full-Stack</h2>
 
-### [🚙 Agencias – Pruebas de Manejo con Microservicios](./Agencias)
+### [🚙 Agencias – Pruebas de Manejo con Microservicios](./Backend/Agencias)
 
 <p>Backend para que las agencias de autos <b>gestionen pruebas de manejo</b> de sus vehículos y notifiquen a los interesados.</p>
 
@@ -290,7 +284,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🚗 doctaCar – Alquiler de Vehículos Urbanos](./DoctaCar)
+### [🚗 doctaCar – Alquiler de Vehículos Urbanos](./Backend/DoctaCar)
 
 <p>Sistema de <b>alquiler de autos en varias sucursales</b> que evita reservar el mismo vehículo dos veces para fechas superpuestas, con panel web para clientes y operadores.</p>
 
@@ -312,7 +306,7 @@ Backend · Ciberseguridad · DevOps · Inteligencia Artificial
 </p>
 
 
-### [🍷 BonVino – Ranking de Vinos](./BonVino)
+### [🍷 BonVino – Ranking de Vinos](./Backend/BonVino)
 
 <p>Aplicación web que <b>arma rankings de vinos</b> de bodegas a partir de las reseñas de sommeliers y los exporta a reportes.</p>
 
