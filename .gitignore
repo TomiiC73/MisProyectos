@@ -1,0 +1,80 @@
+# Reglas comunes a todos los proyectos. Cada carpeta puede sumar las suyas en su propio .gitignore.
+# Los .db no se ignoran acá: los que están en el repo son intencionales.
+
+# Herramientas de IA y asistentes
+CLAUDE.md
+.claude/
+.cursor/
+.aider*
+.github/modernize/
+
+# Secretos y configuración local (cada proyecto trae su .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# CV en español: tiene datos personales
+CV-Tomas_Carrio*.pdf
+CV-Tomas_Carrio*.docx
+
+# Dependencias
+node_modules/
+.venv/
+venv/
+
+# Compilados y salidas de build
+dist/
+target/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.class
+*.tsbuildinfo
+.vite/
+
+# Cachés, reportes de tests y notebooks
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.eslintcache
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Logs y temporales
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+~$*
+
+# Configuración propia de una máquina
+docker-compose.override.yml
+compose.override.yml
+
+# Editores
+.idea/
+.vscode/
+.vs/
+*.iml
+*.sublime-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
