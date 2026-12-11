@@ -1,4 +1,5 @@
 import LangSwitch from "./LangSwitch";
+import { SketchyNav } from "./ui/SketchyNav";
 import { useT, useLang } from "../lib/i18n";
 
 // CV tal cual. En español se baja la versión en español; en inglés y portugués, la versión en inglés.
@@ -7,45 +8,36 @@ export function useCvUrl() {
   return `${import.meta.env.BASE_URL}cv/${lang === "es" ? "CV-Tomas_Carrio-ES" : "Resume-Tomas_Carrio-EN"}.pdf`;
 }
 
-const base = "label inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-5 transition-colors duration-300";
+// Enlace de cada vista; el nombre de la clave es el `page` del router.
+export const HREF = { home: "#/", stack: "#/stack", proyectos: "#/proyectos", certificaciones: "#/certificaciones" };
 
-// Barra de arriba: queda fija al hacer scroll. Stack y Proyectos cambian de vista;
-// el CV se descarga. "Principal" es la portada (nombre y perfil profesional).
+// Barra de arriba (solo escritorio; en celular está BottomTabs): queda fija al hacer scroll. Las secciones cambian de vista y el CV se descarga.
+// "Principal" es la portada (nombre y perfil profesional).
 export default function TopTabs({ page }) {
   const t = useT();
   const cvUrl = useCvUrl();
   return (
-    <div className="sticky top-14 z-40 border-b border-line bg-page/90 backdrop-blur-md lg:top-0">
-    <nav aria-label={t("Secciones")} className="wrap label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
-      <span aria-hidden="true" />
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="sticky top-0 z-40 hidden border-b border-line bg-page/90 backdrop-blur-md lg:block">
+      <div className="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 sm:gap-y-2 sm:py-2.5">
+        <SketchyNav
+          label={t("Secciones")}
+          activeTab={HREF[page]}
+          items={[
+            { name: t("Principal"), href: HREF.home },
+            { name: t("Stack"), href: HREF.stack },
+            { name: t("Proyectos"), href: HREF.proyectos },
+            { name: t("Cursos/Certificaciones"), href: HREF.certificaciones },
+          ]}
+        />
         <a
-          href="#/"
-          aria-current={page === "home" ? "page" : undefined}
-          className={`${base} ${page === "home" ? "border-fg bg-fg text-page" : "border-line-strong text-fg hover:border-ember-400 hover:text-ember-400"}`}
+          href={cvUrl}
+          download
+          className="label inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-line px-5 text-fg/75 transition-colors duration-300 hover:border-ember-400 hover:text-ember-400"
         >
-          {t("Principal")}
-        </a>
-        <a
-          href="#/stack"
-          aria-current={page === "stack" ? "page" : undefined}
-          className={`${base} ${page === "stack" ? "border-fg bg-fg text-page" : "border-line-strong text-fg hover:border-ember-400 hover:text-ember-400"}`}
-        >
-          {t("Stack")}
-        </a>
-        <a
-          href="#/proyectos"
-          aria-current={page === "proyectos" ? "page" : undefined}
-          className={`${base} ${page === "proyectos" ? "border-fg bg-fg text-page" : "border-line-strong text-fg hover:border-ember-400 hover:text-ember-400"}`}
-        >
-          {t("Proyectos")}
-        </a>
-        <a href={cvUrl} download className={`${base} border-line text-fg/75 hover:border-ember-400 hover:text-ember-400`}>
           {t("Descargar CV")} <span aria-hidden="true">↓</span>
         </a>
         <LangSwitch />
       </div>
-    </nav>
     </div>
   );
 }

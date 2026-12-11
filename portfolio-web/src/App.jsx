@@ -5,6 +5,10 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import TopTabs from "./components/TopTabs";
+import BottomTabs from "./components/BottomTabs";
+import Certificaciones from "./components/Certificaciones";
+import NotFound from "./components/NotFound";
+import { projects } from "./projects";
 import Subte from "./components/subte/Subte";
 import ProjectPage from "./components/ProjectPage";
 import Footer from "./components/Footer";
@@ -37,13 +41,18 @@ export default function App() {
     else window.scrollTo(0, 0);
   }, [route.page, route.id, route.anchor, route.demo]);
 
+  const noExiste =
+    route.page === "notfound" || (route.page === "project" && !projects.some((p) => p.id === route.id));
+  if (noExiste) return <NotFound />;
+
   return (
     <>
       <SmoothScroll />
       <FondoDinamico />
       <ScrollProgress />
       <NavBar />
-      <div data-behind-menu className={`lg:pl-16 ${route.page === "project" ? "" : "pt-14 lg:pt-0"}`}>
+      <BottomTabs page={route.page} />
+      <div data-behind-menu className={`pb-16 lg:pb-0 lg:pl-16 ${route.page === "project" ? "" : "pt-14 lg:pt-0"}`}>
       {route.page !== "project" && <TopTabs page={route.page} />}
       {route.page === "project" ? (
         <ProjectPage id={route.id} config={config} />
@@ -51,6 +60,11 @@ export default function App() {
         <main>
           <h1 className="sr-only">{t("Stack")} · {profile.name}</h1>
           <Skills />
+        </main>
+      ) : route.page === "certificaciones" ? (
+        <main>
+          <h1 className="sr-only">{t("Cursos/Certificaciones")} · {profile.name}</h1>
+          <Certificaciones />
         </main>
       ) : route.page === "proyectos" ? (
         <main>

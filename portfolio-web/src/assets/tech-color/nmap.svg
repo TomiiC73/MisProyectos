@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 78 216 100">
+  <defs>
+    <linearGradient id="nmap-eye-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F6FC" />
+      <stop offset="100%" stop-color="#9AD3EB" />
+    </linearGradient>
+    <radialGradient id="nmap-iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#216D8A" />
+      <stop offset="50%" stop-color="#2D85A6" />
+      <stop offset="85%" stop-color="#3BA1C4" />
+      <stop offset="100%" stop-color="#1A5168" />
+    </radialGradient>
+  </defs>
+  <g transform="translate(12, 32)">
+    
+    <path d="M12 96 C40 38 184 38 220 96 C184 154 40 154 12 96 Z" fill="url(#nmap-eye-grad)" stroke="#2D85A6" stroke-width="6" stroke-linejoin="round" />
+    
+    <ellipse cx="116" cy="96" rx="64" ry="46" fill="none" stroke="#52A9C9" stroke-width="1" opacity="0.5" />
+    <ellipse cx="116" cy="96" rx="52" ry="38" fill="none" stroke="#52A9C9" stroke-width="1" opacity="0.5" />
+    <ellipse cx="116" cy="96" rx="40" ry="30" fill="none" stroke="#52A9C9" stroke-width="1" opacity="0.5" />
+    
+    <line x1="52" y1="96" x2="180" y2="96" stroke="#52A9C9" stroke-width="1" opacity="0.6" />
+    <line x1="116" y1="50" x2="116" y2="142" stroke="#52A9C9" stroke-width="1" opacity="0.6" />
+    <line x1="72" y1="62" x2="160" y2="130" stroke="#52A9C9" stroke-width="1" opacity="0.4" />
+    <line x1="72" y1="130" x2="160" y2="62" stroke="#52A9C9" stroke-width="1" opacity="0.4" />
+    
+    <circle cx="116" cy="96" r="32" fill="url(#nmap-iris)" stroke="#1A5168" stroke-width="3" />
+    
+    <circle cx="116" cy="96" r="16" fill="#1C2833" />
+    <circle cx="116" cy="96" r="8" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+    <line x1="116" y1="76" x2="116" y2="116" stroke="#FFFFFF" stroke-width="1.5" />
+    <line x1="96" y1="96" x2="136" y2="96" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle cx="116" cy="96" r="2" fill="#FFFFFF" />
+    
+    <ellipse cx="132" cy="74" rx="8" ry="5" transform="rotate(-15 132 74)" fill="#FFFFFF" opacity="0.8" />
+  </g>
+</svg>

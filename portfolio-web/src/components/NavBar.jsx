@@ -64,14 +64,16 @@ export default function NavBar() {
         aria-label={t("Barra lateral")}
         className="fixed inset-y-0 left-0 z-50 hidden w-16 flex-col items-center justify-between border-r border-line bg-page/90 py-4 backdrop-blur-md lg:flex"
       >
-        <a href="#inicio" aria-label={t("{nombre}, inicio", { nombre: profile.shortName })}>
-          <Logo />
-        </a>
-        <div className="flex flex-col items-center gap-4">
-          <MenuButton buttonRef={desktopButton} onClick={openFrom(desktopButton)} />
-          <span aria-hidden="true" className="label rotate-180 text-fg/45 [writing-mode:vertical-rl]">
-            {t("Menú")}
-          </span>
+        <div className="flex flex-col items-center gap-6">
+          <a href="#inicio" aria-label={t("{nombre}, inicio", { nombre: profile.shortName })}>
+            <Logo />
+          </a>
+          <div className="flex flex-col items-center gap-2">
+            <MenuButton buttonRef={desktopButton} onClick={openFrom(desktopButton)} />
+            <span aria-hidden="true" className="label text-fg/70">
+              {t("Menú")}
+            </span>
+          </div>
         </div>
         <ThemeToggle compact />
       </aside>
@@ -107,7 +109,7 @@ export default function NavBar() {
               animate={reduce ? { opacity: 1 } : { x: 0 }}
               exit={reduce ? { opacity: 0 } : { x: "-100%" }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 left-0 w-[min(24rem,100vw)] border-r border-line-strong shadow-2xl"
+              className="absolute inset-y-0 left-0 w-[min(40rem,100vw)] border-r border-line-strong shadow-2xl"
             >
               <SideMenu onClose={close} />
             </motion.div>

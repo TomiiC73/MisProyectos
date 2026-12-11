@@ -3,12 +3,15 @@ import { motion } from "framer-motion";
 import Brand from "./Brand";
 import { profile } from "../data/profile";
 import { useT } from "../lib/i18n";
+import LangSwitch from "./LangSwitch";
+import { useCvUrl } from "./TopTabs";
 import { GithubLogo, LinkedinLogo } from "./ContactIcons";
 
 const LINKS = [
   { href: "#inicio", label: "Inicio" },
   { href: "#/stack", label: "Stack" },
   { href: "#/proyectos", label: "Proyectos" },
+  { href: "#/certificaciones", label: "Cursos/Certificaciones" },
   { href: "#contacto", label: "Contacto" },
 ];
 
@@ -18,6 +21,7 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function SideMenu({ onClose }) {
   const t = useT();
   const closeRef = useRef(null);
+  const cvUrl = useCvUrl();
   useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
   const { email, github, githubLabel, linkedin, linkedinLabel } = profile.contact;
 
@@ -56,12 +60,24 @@ export default function SideMenu({ onClose }) {
                   transition={{ duration: 0.8, delay: 0.18 + i * 0.055, ease: EASE }}
                   className="inline-block pb-[0.08em] text-[clamp(2.25rem,min(9vw,8vh),3.5rem)] font-bold leading-[1.05] tracking-[-0.05em] transition-[color,opacity] duration-300 group-hover/list:opacity-35 hover:!opacity-100 hover:text-ember-400 focus-visible:!opacity-100"
                 >
-                  {t(l.label)}
+                  {t(l.label).replace("/", "/\u200B")}
                 </motion.a>
               </li>
             ))}
           </ul>
         </nav>
+
+        {/* En celular no hay barra de arriba: el CV y el idioma viven acá. */}
+        <div className="flex flex-wrap items-center gap-3 lg:hidden">
+          <a
+            href={cvUrl}
+            download
+            className="label inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-line-strong px-5 transition-colors duration-300 hover:border-ember-400 hover:text-ember-400"
+          >
+            {t("Descargar CV")} <span aria-hidden="true">↓</span>
+          </a>
+          <LangSwitch />
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}

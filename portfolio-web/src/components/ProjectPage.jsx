@@ -9,14 +9,6 @@ import LangSwitch from "./LangSwitch";
 export default function ProjectPage({ id, config }) {
   const t = useT();
   const idx = projects.findIndex((p) => p.id === id);
-  if (idx < 0) {
-    return (
-      <main className="wrap pt-28 pb-24">
-        <p className="display text-5xl text-fg">{t("Proyecto no encontrado")}</p>
-        <a href="#proyectos" className="label link-draw mt-6 inline-block text-lagoon-400">← {t("Volver a los proyectos")}</a>
-      </main>
-    );
-  }
   const { Component } = projects[idx];
   const prev = projects[idx - 1];
   const next = projects[idx + 1];

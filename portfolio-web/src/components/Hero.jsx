@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { profile } from "../data/profile";
-import SplitReveal from "./SplitReveal";
+import SplitReveal, { DEGRADE } from "./SplitReveal";
 import Magnetic from "./Magnetic";
 import { conMarcas } from "./Mark";
 import { useT } from "../lib/i18n";
@@ -32,21 +32,21 @@ export default function Hero() {
             as="p"
             delay={0.35}
             className="display -mt-[0.04em] text-[clamp(2.9rem,8.4vw,7.6rem)]"
-            parts={[{ t: last, className: "text-ember-400" }]}
+            parts={[{ t: last, className: "text-ember-400", degrade: DEGRADE }]}
           />
         </div>
 
         <div className="mt-12 grid gap-10 border-t border-line pt-8 lg:grid-cols-12 lg:gap-8">
-          <motion.div {...fade(0.55)} className="lg:col-span-4">
-            <ul aria-label={t("Foco")} className="space-y-1.5 text-2xl font-semibold leading-snug tracking-[-0.03em] text-fg">
+          <motion.div {...fade(0.55)} className="lg:col-span-6">
+            <ul aria-label={t("Foco")} className="display space-y-1 text-[clamp(2.2rem,10vw,2.9rem)] text-fg lg:text-[clamp(2.7rem,4.5vw,4.25rem)]">
               {t(profile.headline).split(" · ").map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>
           </motion.div>
 
-          <motion.div {...fade(0.65)} className="lg:col-span-6 lg:col-start-6">
-            <p className="text-[1.05rem] leading-[1.7] text-fg/80 sm:text-lg">{conMarcas(t(profile.summary), [t("backend, DevSecOps e IA aplicada")])}</p>
+          <motion.div {...fade(0.65)} className="lg:col-span-6 lg:col-start-7">
+            <p className="text-[1.35rem] font-medium leading-[1.45] tracking-[-0.02em] text-fg sm:text-[1.6rem]">{conMarcas(t(profile.summary), [t("backend, DevSecOps e IA aplicada")])}</p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Magnetic>
                 <a

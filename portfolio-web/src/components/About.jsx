@@ -11,12 +11,11 @@ export default function About() {
   const t = useT();
   return (
     <section id="sobre-mi" className="wrap py-20 sm:py-28">
-      <SectionHeading title="Perfil" accent="profesional" centrado />
+      <SectionHeading title="Perfil" accent="profesional" centrado degradado />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-6 lg:col-start-2">
-          <p className="text-[1.35rem] font-medium leading-[1.45] tracking-[-0.02em] text-fg sm:text-[1.6rem]">{t(profile.summary)}</p>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line border-y border-line">
             {profile.highlights.map((h, i) => (
               <li key={h} className="flex gap-5 py-4 text-base leading-relaxed text-fg/80">
                 <span className="label pt-1 text-ember-400">{String(i + 1).padStart(2, "0")}</span>
@@ -24,7 +23,6 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-base leading-relaxed text-fg/60">{t(profile.closing)}</p>
         </Reveal>
 
         <Reveal delay={0.1} className="space-y-12 lg:col-span-4">

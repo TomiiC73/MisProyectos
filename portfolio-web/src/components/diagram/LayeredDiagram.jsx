@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useT } from "../../lib/i18n";
+import { espacioCarriles, rutear } from "./route";
 
 /**
  * Diagrama en capas, 100% HTML + un SVG de flechas encima.
  *
- * - Escritorio (>= 1024px): una columna por capa, flechas curvas entre tarjetas
- *   (calculadas midiendo el DOM) con un numero en cada flecha.
+ * - Escritorio (>= 1024px): una columna por capa, flechas en ángulo recto entre
+ *   tarjetas (calculadas midiendo el DOM, ver route.js) con un numero en cada flecha.
  * - Celular / tablet: las capas se apilan, de arriba hacia abajo, sin escalar
  *   nada: el texto mantiene su tamaño real.
  * - En ambos casos debajo va la lista numerada de conexiones, que es la que
@@ -30,7 +31,8 @@ export const KINDS = {
   infra: { label: "Infraestructura", color: "var(--k-infra)" },
 };
 
-const GAP = 72; // ancho (px) del canal entre columnas, donde viajan las flechas
+// ancho (px) del canal entre columnas, donde viajan las flechas: más angosto si hay muchas columnas
+const canalDe = (columnas) => (columnas > 4 ? 56 : 88);
 
 function useIsDesktop() {
   const query = "(min-width: 1024px)";
@@ -53,19 +55,19 @@ function NodeCard({ node, index }) {
       className="relative z-10 rounded-md border border-line bg-raised pl-5 pr-4 py-4"
       style={{ borderLeft: `5px solid ${k.color}` }}
     >
-      <div className="flex items-start justify-between gap-3">
-        <h4 className="text-base font-semibold leading-snug text-fg">{t(node.title)}</h4>
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+        <h4 className="min-w-0 text-base font-semibold leading-snug text-fg [overflow-wrap:anywhere]">{t(node.title)}</h4>
         {node.port && (
           <span className="shrink-0 rounded-[3px] border border-line px-2 py-0.5 font-mono text-xs text-ember-300">:{node.port}</span>
         )}
       </div>
-      {node.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60">{t(node.sub)}</p>}
+      {node.sub && <p className="mt-1 text-[13px] leading-snug text-fg/60 [overflow-wrap:anywhere]">{t(node.sub)}</p>}
       {node.items && (
         <ul className="mt-3 space-y-1.5">
           {node.items.map((it) => (
             <li key={it.name} className="flex flex-wrap items-start justify-between gap-x-2 gap-y-0.5 text-[13px] leading-snug text-fg/90">
               <span className="min-w-0 break-words">{t(it.name)}</span>
-              <span className="shrink-0 rounded bg-fg/5 px-1.5 py-px font-mono text-[11px] text-fg/60">{t(it.type)}</span>
+              <span className="rounded bg-fg/5 px-1.5 py-px font-mono text-[11px] text-fg/60 [overflow-wrap:anywhere]">{t(it.type)}</span>
             </li>
           ))}
         </ul>
@@ -73,14 +75,6 @@ function NodeCard({ node, index }) {
       <span className="sr-only">{t("Tipo: {tipo}. Posición {n}.", { tipo: t(k.label), n: index + 1 })}</span>
     </div>
   );
-}
-
-function bezierPoint(p0, p1, p2, p3, t) {
-  const u = 1 - t;
-  return {
-    x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-    y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
-  };
 }
 
 export default function LayeredDiagram({ layers, edges, caption }) {
@@ -106,59 +100,7 @@ export default function LayeredDiagram({ layers, edges, caption }) {
       rect[el.dataset.nodeId] = { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top };
     });
 
-    // Reparto vertical de los puntos de salida/entrada para que las flechas
-    // de un mismo nodo no salgan todas del mismo punto.
-    const out = {}, inn = {};
-    edges.forEach((e, i) => {
-      const la = nodeIndex.get(e.from)?.layer, lb = nodeIndex.get(e.to)?.layer;
-      const sideA = la <= lb ? "r" : "l";
-      const sideB = la < lb ? "l" : la === lb ? "r" : "r";
-      (out[`${e.from}:${sideA}`] ??= []).push(i);
-      (inn[`${e.to}:${sideB}`] ??= []).push(i);
-    });
-    const spread = (list, idx, r) => {
-      const n = list.length, pos = list.indexOf(idx);
-      if (n === 1) return (r.t + r.b) / 2;
-      const pad = Math.min(26, (r.b - r.t) * 0.22);
-      return r.t + pad + ((r.b - r.t - 2 * pad) * pos) / (n - 1);
-    };
-
-    const paths = edges.map((e, i) => {
-      const a = rect[e.from], b = rect[e.to];
-      const la = nodeIndex.get(e.from)?.layer, lb = nodeIndex.get(e.to)?.layer;
-      if (!a || !b) return null;
-      let p0, p1, p2, p3, d, badge;
-      if (la < lb) {
-        p0 = { x: a.r, y: spread(out[`${e.from}:r`], i, a) };
-        p3 = { x: b.l, y: spread(inn[`${e.to}:l`], i, b) };
-        const dx = Math.max(40, (p3.x - p0.x) / 2);
-        p1 = { x: p0.x + dx, y: p0.y }; p2 = { x: p3.x - dx, y: p3.y };
-      } else if (la > lb) {
-        p0 = { x: a.l, y: spread(out[`${e.from}:l`], i, a) };
-        p3 = { x: b.r, y: spread(inn[`${e.to}:r`], i, b) };
-        const dx = Math.max(40, (p0.x - p3.x) / 2);
-        p1 = { x: p0.x - dx, y: p0.y }; p2 = { x: p3.x + dx, y: p3.y };
-      } else {
-        // Misma capa: el arco sale por la derecha de ambas tarjetas.
-        const bulge = 34;
-        p0 = { x: a.r, y: spread(out[`${e.from}:r`], i, a) };
-        p3 = { x: b.r, y: spread(inn[`${e.to}:r`], i, b) };
-        p1 = { x: Math.max(a.r, b.r) + bulge, y: p0.y }; p2 = { x: Math.max(a.r, b.r) + bulge, y: p3.y };
-      }
-      d = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
-      // El numero se pega al extremo de llegada (justo antes de la punta): cada
-      // tarjeta ya reparte sus entradas en alturas distintas, asi que los numeros
-      // no se pisan aunque varias flechas converjan en el mismo canal.
-      let best = { x: p0.x, y: p0.y }, bestDist = Infinity;
-      const targetX = la < lb ? p3.x - 24 : la > lb ? p3.x + 24 : Math.max(a.r, b.r) + 22;
-      for (let s = 0; s <= 60; s++) {
-        const pt = bezierPoint(p0, p1, p2, p3, s / 60);
-        const dist = Math.abs(pt.x - targetX);
-        if (dist < bestDist) { bestDist = dist; best = pt; }
-      }
-      badge = best;
-      return { d, badge, dashed: !!e.dashed };
-    });
+    const paths = rutear(rect, edges, (id) => nodeIndex.get(id)?.layer);
     setGeo({ w: base.width, h: base.height, paths });
   }, [desktop, edges, nodeIndex]);
 
@@ -181,6 +123,8 @@ export default function LayeredDiagram({ layers, edges, caption }) {
     return [...s];
   }, [layers]);
 
+  const carriles = desktop ? espacioCarriles(edges, (id) => nodeIndex.get(id)?.layer) : 0;
+
   const title = (id) => t(nodeIndex.get(id)?.node.title ?? id);
 
   return (
@@ -195,9 +139,9 @@ export default function LayeredDiagram({ layers, edges, caption }) {
       </div>
 
       <div className="rounded-[10px] border border-line bg-surface p-4 sm:p-6 lg:p-8">
-        <div ref={rootRef} className="relative">
+        <div ref={rootRef} className="relative" style={{ paddingBottom: carriles }}>
           {desktop && geo && (
-            <svg className="pointer-events-none absolute left-0 top-0 z-0" width={geo.w} height={geo.h} aria-hidden="true">
+            <svg className="pointer-events-none absolute left-0 top-0 z-0 overflow-visible" width={geo.w} height={geo.h} aria-hidden="true">
               <defs>
                 <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
                   <path d="M0 1 L10 5 L0 9 z" style={{ fill: "var(--arrow)" }} />
@@ -219,15 +163,15 @@ export default function LayeredDiagram({ layers, edges, caption }) {
           )}
 
           <div
-            className={desktop ? "relative z-10 grid items-center" : "relative z-10 flex flex-col gap-2"}
-            style={desktop ? { gridTemplateColumns: `repeat(${layers.length}, minmax(0, 1fr))`, columnGap: GAP } : undefined}
+            className={desktop ? "relative z-10 grid items-stretch" : "relative z-10 flex flex-col gap-2"}
+            style={desktop ? { gridTemplateColumns: `repeat(${layers.length}, minmax(0, 1fr))`, columnGap: canalDe(layers.length) } : undefined}
           >
             {layers.map((layer, li) => (
               <div key={layer.id} className="flex min-w-0 flex-col">
                 {layer.label && (
                   <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] font-mono text-lagoon-400">{t(layer.label)}</p>
                 )}
-                <div className="flex flex-col gap-4">
+                <div className={`flex flex-col gap-5 ${desktop ? "flex-1 justify-center" : ""}`}>
                   {layer.nodes.map((n, ni) => (
                     <NodeCard key={n.id} node={n} index={ni} />
                   ))}

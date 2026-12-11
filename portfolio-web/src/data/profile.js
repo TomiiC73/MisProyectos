@@ -13,7 +13,6 @@ export const profile = {
     "Aplico autenticación y autorización con OAuth 2.0, JWT y MFA con FIDO2.",
     "Integro modelos de visión por computadora y LLMs en sistemas funcionales.",
   ],
-  closing: "Me apasionan la ciberseguridad y la IA, y tengo muy buena actitud para seguir aprendiendo.",
   education: [
     {
       place: "Universidad Tecnológica Nacional · Facultad Regional Córdoba",

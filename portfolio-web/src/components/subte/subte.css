@@ -91,6 +91,10 @@
 
 /* Líneas y estaciones (en pantallas chicas es el "diagrama de vagón") */
 .sb-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 28px 24px; }
+/* En compu las líneas van siempre en una sola fila, repartiendo el ancho en partes iguales. */
+@media (min-width: 1024px) {
+  .sb-columnas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+}
 .sb-linea { position: relative; }
 /* La línea nace dentro de la caja con el nombre (queda detrás de ella) y pasa por el centro de cada número. */
 .sb-linea::before {
@@ -111,6 +115,17 @@
 .sb-est-comb { margin-top: 8px; padding: 2px 10px; border: 1px solid var(--linea); border-radius: 999px; font-size: 0.875rem; line-height: 1.4; color: var(--suave); }
 /* Estación sin código público: número hueco, con el aro del color de la línea. */
 .sb-cerrada-btn .sb-numero { background: var(--page) !important; color: var(--fg) !important; }
+
+/* Compu angosta: cinco columnas entran si se achican márgenes y letra. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sb-columnas { gap: 10px; }
+  .sb-linea::before { left: 17.5px; }
+  .sb-est-btn { gap: 8px; padding-inline: 2px; }
+  .sb-insignia { padding-inline: 7px; font-size: 0.875rem; }
+  .sb-est-nombre { font-size: 0.9375rem; }
+  .sb-est-resumen { font-size: 0.875rem; }
+  .sb-est-comb { padding-inline: 7px; font-size: 0.75rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sb-trazo, .sb-est, .sb-btn { transition: none; }

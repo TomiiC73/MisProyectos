@@ -14,12 +14,24 @@ function tooDarkOrLight(hex) {
 const coloredFiles = import.meta.glob("../assets/tech-color/*.{png,svg}", { eager: true, query: "?url", import: "default" });
 const colored = Object.fromEntries(Object.entries(coloredFiles).map(([ruta, url]) => [ruta.split("/").pop().replace(/\.(png|svg)$/, ""), url]));
 
+// Logos de un solo color negro: en el tema oscuro se invierten a blanco.
+const NEGROS = ["flask", "express", "chatgpt", "codex"];
+
 export default function TechIcon({ name }) {
   const size = "h-12 w-12";
   const m = meta[name];
   const img = m?.png && colored[m.png];
   if (img) {
-    return <img src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" className="tech-img h-12 w-auto max-w-[5.5rem] shrink-0 object-contain" />;
+    // `nombre.oscuro.svg`, si existe, reemplaza al logo en el tema oscuro.
+    const oscuro = colored[`${m.png}.oscuro`];
+    const logo = (src, extra) => <img src={src} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`h-12 w-auto max-w-[5.5rem] shrink-0 object-contain ${extra}`} />;
+    if (!oscuro) return logo(img, NEGROS.includes(m.png) ? "logo-negro" : "");
+    return (
+      <>
+        {logo(img, "logo-claro")}
+        {logo(oscuro, "logo-oscuro")}
+      </>
+    );
   }
   const url = m && files[`../assets/tech/${m.slug}.svg`];
   if (!url) {
