@@ -1,5 +1,7 @@
 package ar.edu.utn.frc.backend.services;
 
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import ar.edu.utn.frc.backend.distancias.*;
 import ar.edu.utn.frc.backend.dto.DTOActualizarPosicion;
 import ar.edu.utn.frc.backend.dto.DTOReporteIncidente;
@@ -97,6 +99,11 @@ public class PosicionService {
             // Crear los encabezados para la solicitud JSON
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
+
+            // Notificaciones exige el token del empleado que disparo la verificacion
+            if (SecurityContextHolder.getContext().getAuthentication() instanceof JwtAuthenticationToken token) {
+                headers.setBearerAuth(token.getToken().getTokenValue());
+            }
 
             // Crear la entidad con el cuerpo JSON y los encabezados
             HttpEntity<DTONotificacion> entity = new HttpEntity<>(DTONotificacion, headers);

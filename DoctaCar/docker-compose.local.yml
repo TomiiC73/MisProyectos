@@ -1,5 +1,5 @@
-# Arranque local: publica todos los puertos solo en 127.0.0.1 (el compose base los abre en
-# todas las interfaces). Uso:
+# Arranque local: publica todos los puertos solo en 127.0.0.1 (el compose base deja abiertos a la
+# red el panel web y Swagger). Uso:
 #   docker compose -f docker-compose.yml -f docker-compose.local.yml --profile pruebas up -d --build
 # Con --profile pruebas se usa el Auth0 simulado (ver .env); sin tenant real de Auth0.
 services:

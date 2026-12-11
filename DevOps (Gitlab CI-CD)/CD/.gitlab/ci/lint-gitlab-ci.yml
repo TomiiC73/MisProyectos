@@ -103,7 +103,7 @@ docker-lint:api:
       optional: true                      # No falla si code-lint:api se saltea
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker (solo ejecuta hadolint)
-  image: hadolint/hadolint:latest-alpine  # Imagen oficial de Hadolint en Alpine
+  image: hadolint/hadolint:v2.16.1-alpine  # Imagen oficial de Hadolint en Alpine
   script:                                 # Comandos
     - echo "Linting Dockerfile de API..." # Mensaje
     - hadolint api/Dockerfile --format json > hadolint-api-report.json || true  # Ejecuta hadolint, genera JSON (|| true no falla pipeline)
@@ -123,7 +123,7 @@ docker-lint:web:
       optional: true                      # No falla si code-lint:web se saltea
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Runner sin Docker
-  image: hadolint/hadolint:latest-alpine  # Hadolint Alpine
+  image: hadolint/hadolint:v2.16.1-alpine  # Hadolint Alpine
   script:                                 # Comandos
     - echo "Linting Dockerfile de Web..." # Mensaje
     - hadolint web/Dockerfile --format json > hadolint-web-report.json || true  # Hadolint JSON
@@ -143,7 +143,7 @@ docker-lint:db:
       optional: true                      # No falla si secrets-scan:api se saltea
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker
-  image: hadolint/hadolint:latest-alpine  # Hadolint Alpine
+  image: hadolint/hadolint:v2.16.1-alpine  # Hadolint Alpine
   script:                                 # Comandos
     - echo "Linting Dockerfile de DB..."  # Mensaje
     - hadolint db/Dockerfile --format json > hadolint-db-report.json || true  # Hadolint JSON
@@ -163,7 +163,7 @@ docker-lint:notifications:
       optional: true                      # No falla si code-lint:notifications se saltea
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker
-  image: hadolint/hadolint:latest-alpine  # Hadolint Alpine
+  image: hadolint/hadolint:v2.16.1-alpine  # Hadolint Alpine
   script:                                 # Comandos
     - echo "Linting Dockerfile de Notifications..."  # Mensaje
     - hadolint notifications/Dockerfile --format json > hadolint-notifications-report.json || true  # Hadolint JSON
@@ -183,7 +183,7 @@ docker-lint:nginx:
       optional: true                      # No falla si secrets-scan:nginx se saltea
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker
-  image: hadolint/hadolint:latest-alpine  # Hadolint Alpine
+  image: hadolint/hadolint:v2.16.1-alpine  # Hadolint Alpine
   script:                                 # Comandos
     - echo "Linting Dockerfile de Nginx..."  # Mensaje
     - hadolint nginx/Dockerfile --format json > hadolint-nginx-report.json || true  # Hadolint JSON

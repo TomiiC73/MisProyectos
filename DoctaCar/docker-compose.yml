@@ -1,4 +1,6 @@
 # Ejecución completa: API, worker, panel web, base de datos, broker y observabilidad.
+# Hacia afuera solo quedan el panel web y Swagger; la API (que el panel usa por dentro) y las
+# herramientas internas se publican en 127.0.0.1.
 # Uso: cp .env.example .env && docker compose up -d --build --wait
 
 name: alquiler-vehiculos
@@ -42,7 +44,7 @@ services:
     volumes:
       - db-data:/data
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
       broker:
         condition: service_healthy
@@ -90,16 +92,18 @@ services:
       api:
         condition: service_healthy
 
-  # SQLite es un archivo, no un servidor. Este servicio es un visor web de ese archivo.
+  # SQLite es un archivo, no un servidor. Este servicio es un visor web de ese archivo, en solo
+  # lectura (-r) y solo desde esta máquina.
   db:
-    image: coleifer/sqlite-web:latest
+    image: coleifer/sqlite-web@sha256:1e5b86237968ed747554f951c6df2fc2fe4bf4ef070b8ca23d553d7f6c6426f7
     platform: linux/amd64
     environment:
       SQLITE_DATABASE: alquiler.db
+    command: ["/bin/ash", "-c", "sqlite_web -H 0.0.0.0 -x -r $$SQLITE_DATABASE"]
     volumes:
       - db-data:/data
     ports:
-      - "${DB_VIEWER_PORT:-8081}:8080"
+      - "127.0.0.1:${DB_VIEWER_PORT:-8081}:8080"
     depends_on:
       api:
         condition: service_healthy
@@ -110,8 +114,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER. Copiar .env.example a .env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Falta RABBITMQ_PASSWORD. Copiar .env.example a .env}
     ports:
-      - "${RABBITMQ_PORT:-5672}:5672"
-      - "${RABBITMQ_UI_PORT:-15672}:15672"
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -135,7 +139,7 @@ services:
       - ./observabilidad/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
     ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/healthy"]
       interval: 10s
@@ -149,7 +153,7 @@ services:
     image: grafana/grafana:12.1.1
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Falta GRAFANA_ADMIN_PASSWORD. Completarla en .env}
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/alquiler.json
@@ -163,7 +167,7 @@ services:
       - ./observabilidad/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
     depends_on:
       prometheus:
         condition: service_healthy
@@ -181,7 +185,7 @@ services:
   jaeger:
     image: jaegertracing/jaeger:2.9.0
     ports:
-      - "${JAEGER_UI_PORT:-16686}:16686"
+      - "127.0.0.1:${JAEGER_UI_PORT:-16686}:16686"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:13133/status"]
       interval: 10s

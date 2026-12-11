@@ -119,14 +119,14 @@ for file in "${required_files[@]}"; do
             "secrets/db_password.txt")
                 mkdir -p secrets
                 chmod 700 secrets
-                echo "TodosUserP@ssw0rd2024!" > "$file"
+                openssl rand -hex 24 > "$file"
                 chmod 600 "$file"
                 print_success "Creado: $file"
                 ;;
             "secrets/db_root_password.txt")
                 mkdir -p secrets
                 chmod 700 secrets
-                echo "MySecureRootP@ssw0rd2024!" > "$file"
+                openssl rand -hex 24 > "$file"
                 chmod 600 "$file"
                 print_success "Creado: $file"
                 ;;

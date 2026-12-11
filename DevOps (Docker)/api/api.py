@@ -1,3 +1,4 @@
+import logging
 from flask import request, jsonify  # Importamos Flask y sus módulos para manejar solicitudes y respuestas JSON
 from app import app
 from db import get_db_connection  # Importamos la función para obtener la conexión a la base de datos
@@ -36,7 +37,8 @@ def create_todo():
         
         return jsonify(new_todo), 201  # Retornamos la tarea creada con código 201 (Created)
     except mysql.connector.Error as err:
-        return jsonify({"error": str(err)}), 500  # Manejo de errores en caso de fallo en la base de datos
+        logging.exception("Error de base de datos")
+        return jsonify({"error": "Error de base de datos"}), 500  # Manejo de errores en caso de fallo en la base de datos
     finally:
         cursor.close()  # Cerramos el cursor
         connection.close()  # Cerramos la conexión a la base de datos
@@ -58,7 +60,8 @@ def get_todos():
         
         return jsonify(todos)  # Retornamos la lista de tareas en formato JSON
     except mysql.connector.Error as err:
-        return jsonify({"error": str(err)}), 500  # Manejo de errores en caso de fallo en la base de datos
+        logging.exception("Error de base de datos")
+        return jsonify({"error": "Error de base de datos"}), 500  # Manejo de errores en caso de fallo en la base de datos
     finally:
         cursor.close()  # Cerramos el cursor
         connection.close()  # Cerramos la conexión a la base de datos
@@ -84,7 +87,8 @@ def get_todo(todo_id):
             
         return jsonify(todo)  # Retornamos la tarea encontrada en formato JSON
     except mysql.connector.Error as err:
-        return jsonify({"error": str(err)}), 500  # Manejo de errores en caso de fallo en la base de datos
+        logging.exception("Error de base de datos")
+        return jsonify({"error": "Error de base de datos"}), 500  # Manejo de errores en caso de fallo en la base de datos
     finally:
         cursor.close()  # Cerramos el cursor
         connection.close()  # Cerramos la conexión a la base de datos
@@ -132,7 +136,8 @@ def update_todo(todo_id):
     
     except mysql.connector.Error as err:
         # En caso de error en la consulta, devolver un mensaje de error
-        return jsonify({"error": str(err)}), 500
+        logging.exception("Error de base de datos")
+        return jsonify({"error": "Error de base de datos"}), 500
     
     finally:
         # Cerrar el cursor y la conexión
@@ -172,7 +177,8 @@ def delete_todo(todo_id):
     
     except mysql.connector.Error as err:
         # En caso de error, devolver un mensaje de error
-        return jsonify({"error": str(err)}), 500
+        logging.exception("Error de base de datos")
+        return jsonify({"error": "Error de base de datos"}), 500
     
     finally:
         # Cerrar el cursor y la conexión

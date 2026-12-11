@@ -109,7 +109,7 @@ class ReservaManager:
         metricas.RESERVAS_CANCELADAS.inc()
         log.info("Reserva cancelada", extra={"reserva_id": reserva_id})
         if actual["estado"] == "CONFIRMADA":
-            canal_disponibilidad.avisar(_aviso_ocupacion("vehiculo.liberado", actual))
+            canal_disponibilidad.avisar(_aviso_ocupacion("vehiculo.liberado", actual), actual["cliente_dni"])
 
     # Confirmación (documentacion/1-problema-y-alcance.md#confirmación-de-una-reserva)
 
@@ -172,7 +172,9 @@ class ReservaManager:
         )
         if not publicado:
             metricas.EVENTOS_NO_PUBLICADOS.inc()
-        canal_disponibilidad.avisar(_aviso_ocupacion("vehiculo.ocupado", reserva, vehiculo["patente"]))
+        canal_disponibilidad.avisar(
+            _aviso_ocupacion("vehiculo.ocupado", reserva, vehiculo["patente"]), reserva["cliente_dni"]
+        )
         return {"reserva": reserva, "contrato": contrato}
 
     # Reglas compartidas

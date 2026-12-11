@@ -15,7 +15,7 @@ const hayTormentaElectrica = !!clima.actividad_electrica;
 const hayWindshear = !!clima.windshear_reportado;
 const rafagaKt = (clima.viento && clima.viento.rafaga_kt) || 0;
 const vientoSostenidoKt = (clima.viento && clima.viento.velocidad_kt) || 0;
-const visibilidadM = clima.visibilidad_m || 9999;
+const visibilidadM = clima.visibilidad_m ?? 9999;
 
 // Nivel 3: cierre total de rampa - condiciones que obligan a detener operaciones en plataforma
 // (tormenta electrica activa + rafaga o windshear por encima de umbral operativo).

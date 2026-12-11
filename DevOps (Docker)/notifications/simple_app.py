@@ -4,9 +4,12 @@
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, field_validator
 from datetime import datetime
+import html as html_lib
 import smtplib
+import time
+from collections import deque
 import ssl
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -67,6 +70,39 @@ class NotificationRequest(BaseModel):
     recipient: str
     isHtml: bool = False
 
+    @field_validator("title", "recipient")
+    @classmethod
+    def sin_saltos_de_linea(cls, valor: str) -> str:
+        """Van a cabeceras del correo: un salto de linea permitiria agregar otras."""
+        if "\r" in valor or "\n" in valor:
+            raise ValueError("No se permiten saltos de linea")
+        return valor
+
+
+# /send no tiene autenticacion: para que no sirva de relay abierto, el correo real solo sale hacia
+# direcciones autorizadas (ALLOWED_RECIPIENTS, separadas por coma, y la propia cuenta SMTP).
+MAX_ENVIOS_POR_MINUTO = int(os.getenv("MAX_ENVIOS_POR_MINUTO", "10"))
+_envios: deque = deque()
+
+
+def destinatario_permitido(destinatario: str) -> bool:
+    cuenta = read_secret("smtp_username").strip().lower()
+    if not cuenta or cuenta == "tu-email@gmail.com":
+        return True  # sin SMTP configurado el envio es simulado
+    permitidos = {d.strip().lower() for d in os.getenv("ALLOWED_RECIPIENTS", "").split(",") if d.strip()}
+    permitidos.add(cuenta)
+    return destinatario.strip().lower() in permitidos
+
+
+def hay_cupo() -> bool:
+    ahora = time.monotonic()
+    while _envios and ahora - _envios[0] > 60:
+        _envios.popleft()
+    if len(_envios) >= MAX_ENVIOS_POR_MINUTO:
+        return False
+    _envios.append(ahora)
+    return True
+
 def send_email_smtp(to_email: str, subject: str, body: str, is_html: bool = False):
     """Enviar email usando SMTP con Gmail - Usando secretos seguros"""
     
@@ -121,13 +157,13 @@ def send_email_smtp(to_email: str, subject: str, body: str, is_html: bool = Fals
               </head>
               <body style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);">
                 <div style="background: linear-gradient(135deg, #00bcd4 0%, #26c6da 50%, #4dd0e1 100%); color: white; padding: 30px; text-align: center; border-radius: 15px 15px 0 0;">
-                  <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em;">{subject}</h1>
+                  <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em;">{html_lib.escape(subject)}</h1>
                   <p style="margin: 10px 0 0 0; opacity: 0.9; font-weight: 400;">TODO App - Sistema de Notificaciones</p>
                 </div>
                 
                 <div style="padding: 30px; background: white; border-radius: 0 0 15px 15px; box-shadow: 0 8px 25px rgba(0, 188, 212, 0.15);">
                   <div style="background: #e1f5fe; padding: 20px; border-radius: 12px; border-left: 5px solid #00bcd4;">
-                    <pre style="white-space: pre-wrap; font-family: 'Inter', 'Courier New', monospace; line-height: 1.6; margin: 0; color: #263238; font-size: 14px;">{body}</pre>
+                    <pre style="white-space: pre-wrap; font-family: 'Inter', 'Courier New', monospace; line-height: 1.6; margin: 0; color: #263238; font-size: 14px;">{html_lib.escape(body)}</pre>
                   </div>
                   
                   <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e1f5fe; text-align: center;">
@@ -169,6 +205,11 @@ async def health_check():
 @app.post("/send")
 async def send_notification(notification: NotificationRequest):
     """Enviar notificación por email"""
+    if notification.type == "email":
+        if not destinatario_permitido(notification.recipient):
+            raise HTTPException(status_code=403, detail="Destinatario no autorizado (ver ALLOWED_RECIPIENTS)")
+        if not hay_cupo():
+            raise HTTPException(status_code=429, detail="Demasiados envios. Intenta en un minuto.")
     try:
         if notification.type == "email":
             # Enviar email real
@@ -201,7 +242,7 @@ async def send_notification(notification: NotificationRequest):
         
     except Exception as e:
         logger.error(f"   Error en send_notification: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error enviando la notificacion")
 
 if __name__ == "__main__":
     import uvicorn

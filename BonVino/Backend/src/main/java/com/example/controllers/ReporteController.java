@@ -18,7 +18,8 @@ public class ReporteController {
     private ReporteService reporteService;
 
     @PostMapping("/reporte-ranking-vinos")
-    public org.springframework.http.ResponseEntity<String> generarRankingVinos(@RequestBody InputDTO inputDTO) throws IOException {
+    // synchronized: de a un reporte por vez, todos escriben el mismo archivo de salida
+    public synchronized org.springframework.http.ResponseEntity<String> generarRankingVinos(@RequestBody InputDTO inputDTO) throws IOException {
 
         try {
             reporteService.generarReporte(inputDTO);

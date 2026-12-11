@@ -56,7 +56,7 @@ deploy:production:
       SECRET_KEY=${FLASK_SECRET_KEY}
       HOST=0.0.0.0
       PORT=5000
-      LOG_LEVEL=DEBUG
+      LOG_LEVEL=INFO
       LOG_FORMAT=json
       CORS_ORIGINS=http://localhost:3000,http://localhost:80,http://localhost
       CORS_ALLOW_CREDENTIALS=true
@@ -113,7 +113,11 @@ deploy:production:
       echo "$FLASK_SECRET_KEY" > secrets/flask_secret_key.txt
       echo "$SMTP_USERNAME" > secrets/smtp_username.txt
       echo "$SMTP_PASSWORD" > secrets/smtp_password.txt
+      # Los contenedores leen cada archivo montado (necesitan 644); la carpeta cerrada impide que
+      # otros usuarios del servidor lleguen a ellos.
+      chmod 700 secrets
       chmod 644 secrets/*.txt
+      chmod 600 */.env
       
       echo "✓ All secrets files created"
       echo "Validating secrets files..."
@@ -172,7 +176,7 @@ deploy:production:
     - 'docker exec todos-db mysqladmin ping -h localhost && echo "✓ MySQL respondiendo" || echo "❌ MySQL no responde"'
 
     - 'echo "2. Verificando variables de entorno en API:"'
-    - 'docker exec todos-api env | grep -E "DB_HOST|DB_USER|DB_NAME|DB_PASSWORD" || echo "❌ Variables DB no encontradas"'
+    - 'docker exec todos-api env | grep -E "DB_HOST|DB_USER|DB_NAME" || echo "❌ Variables DB no encontradas"'
 
     - 'echo "3. Verificando si existe /run/secrets en API:"'
     - 'docker exec todos-api ls -la /run/secrets/ 2>/dev/null || echo "⚠️ Directorio /run/secrets NO existe en API"'

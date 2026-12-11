@@ -20,6 +20,12 @@ router.post("/gmail-analyze", async (req, res) => {
       return res.status(400).json({ error: "Faltan campos: systemPrompt y userContent son obligatorios." });
     }
 
+    // La API es paga: solo texto y de tamano acotado
+    if (typeof systemPrompt !== "string" || typeof userContent !== "string" ||
+        systemPrompt.length > 4000 || userContent.length > 20000) {
+      return res.status(400).json({ error: "El texto supera el largo permitido." });
+    }
+
     const apiKey = config.groq.apiKey;
     if (!apiKey) {
       return res.status(500).json({ error: "API key de Groq no configurada en el servidor (.env)." });

@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "http://TU_IP_O_DOMINIO:5000/" },
-    { "source": "/:path*", "destination": "http://TU_IP_O_DOMINIO:5000/:path*" }
+    { "source": "/", "destination": "https://TU_DOMINIO/" },
+    { "source": "/:path*", "destination": "https://TU_DOMINIO/:path*" }
   ]
 }

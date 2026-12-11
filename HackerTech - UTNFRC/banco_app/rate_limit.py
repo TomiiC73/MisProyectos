@@ -14,6 +14,8 @@ from collections import defaultdict
 
 # clave -> lista de timestamps (epoch segundos) de intentos fallidos
 _failures = defaultdict(list)
+# Tope de claves: las elige el cliente (email), sin limite la memoria crece sin fin
+MAX_KEYS = 10000
 
 
 def _recent(key, window_seconds):
@@ -32,6 +34,8 @@ def is_blocked(key, max_attempts, window_seconds):
 def record_failure(key, window_seconds):
     """Registra un intento fallido para la clave."""
     _recent(key, window_seconds).append(time.time())
+    while len(_failures) > MAX_KEYS:
+        _failures.pop(next(iter(_failures)))
 
 
 def reset(key):

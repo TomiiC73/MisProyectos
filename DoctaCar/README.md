@@ -108,7 +108,9 @@ docker compose up -d --build --wait
 | Grafana | <http://localhost:3000> |
 | Jaeger | <http://localhost:16686> |
 
-Antes de levantar hay que completar en `.env` las variables obligatorias. Los nombres de las variables están en `.env.example`.
+Antes de levantar hay que completar en `.env` las variables obligatorias, con valores propios (`openssl rand -hex 32`): `AUTH_JWT_SECRET`, `API_KEY`, `RABBITMQ_PASSWORD` y `GRAFANA_ADMIN_PASSWORD`.
+
+La API, el visor de la base, RabbitMQ, Prometheus, Grafana y Jaeger escuchan solo en `127.0.0.1`. El visor de la base es de solo lectura.
 
 ## 📁 Estructura
 

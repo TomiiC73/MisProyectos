@@ -342,10 +342,10 @@
             <div class="info-grid">
                 {{- with (index . 0) -}}
                 <div class="info-item">
-                    <strong>Target:</strong> {{ .Target }}
+                    <strong>Target:</strong> {{ escapeXML (print .Target) }}
                 </div>
                 <div class="info-item">
-                    <strong>Type:</strong> {{ .Type }}
+                    <strong>Type:</strong> {{ escapeXML (print .Type) }}
                 </div>
                 {{- end -}}
                 <div class="info-item">
@@ -378,7 +378,7 @@
                 {{- if .Vulnerabilities -}}
                 <div class="target-section">
                     <div class="target-header">
-                        {{ .Target }} ({{ .Type }})
+                        {{ escapeXML (print .Target) }} ({{ escapeXML (print .Type) }})
                     </div>
                     <table class="vuln-table">
                         <thead>
@@ -395,28 +395,28 @@
                             {{- range .Vulnerabilities -}}
                             <tr>
                                 <td>
-                                    <span class="severity-badge severity-{{ .Severity }}">
-                                        {{ .Severity }}
+                                    <span class="severity-badge severity-{{ escapeXML (print .Severity) }}">
+                                        {{ escapeXML (print .Severity) }}
                                     </span>
                                 </td>
                                 <td>
                                     {{- if .PrimaryURL -}}
-                                    <a href="{{ .PrimaryURL }}" class="vuln-id" target="_blank">
-                                        {{ .VulnerabilityID }}
+                                    <a href="{{ escapeXML (print .PrimaryURL) }}" class="vuln-id" target="_blank">
+                                        {{ escapeXML (print .VulnerabilityID) }}
                                     </a>
                                     {{- else -}}
-                                    <span class="vuln-id">{{ .VulnerabilityID }}</span>
+                                    <span class="vuln-id">{{ escapeXML (print .VulnerabilityID) }}</span>
                                     {{- end -}}
                                 </td>
                                 <td>
-                                    <span class="package-name">{{ .PkgName }}</span>
+                                    <span class="package-name">{{ escapeXML (print .PkgName) }}</span>
                                 </td>
                                 <td>
-                                    <span class="version">{{ .InstalledVersion }}</span>
+                                    <span class="version">{{ escapeXML (print .InstalledVersion) }}</span>
                                 </td>
                                 <td>
                                     {{- if .FixedVersion -}}
-                                    <span class="version">{{ .FixedVersion }}</span>
+                                    <span class="version">{{ escapeXML (print .FixedVersion) }}</span>
                                     {{- else -}}
                                     <span style="color: #999;">N/A</span>
                                     {{- end -}}
@@ -424,9 +424,9 @@
                                 <td>
                                     <div class="description">
                                         {{- if .Title -}}
-                                            {{ .Title }}
+                                            {{ escapeXML (print .Title) }}
                                         {{- else if .Description -}}
-                                            {{ .Description }}
+                                            {{ escapeXML (print .Description) }}
                                         {{- else -}}
                                             No description available
                                         {{- end -}}

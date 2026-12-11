@@ -19,6 +19,8 @@ class Usuario(Base):
     cliente_id: Mapped[int | None] = mapped_column(ForeignKey("cliente.id"), unique=True)
     intentos_fallidos: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
     bloqueado_hasta: Mapped[str | None] = mapped_column(Text)
+    # Lo prueba Auth0: el registro público no verifica el email.
+    email_verificado: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
 
 
 class SesionUsuario(Base):

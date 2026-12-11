@@ -200,3 +200,18 @@ def test_el_listado_de_contratos_respeta_la_propiedad(cliente):
     propios = cliente.get("/api/v1/contratos")
     assert propios.json() == []
     assert propios.headers["x-total-count"] == "0"
+
+
+def test_el_primer_ingreso_con_auth0_anula_la_clave_y_las_sesiones(cliente):
+    from src.managers import auth_manager
+    from src.services.usuario_service import UsuarioService
+
+    email = registrar(cliente).json()["email"]
+    usuario = UsuarioService().get_by_email(email)
+    sub = f"usuario|{usuario['id']}"
+    assert auth_manager.sesion_vigente(sub)
+    auth_manager._reclamar_cuenta(usuario["id"])
+    assert not auth_manager.sesion_vigente(sub)
+    assert UsuarioService().get_by_email(email)["email_verificado"] == 1
+    ingreso = {"email": email, "password": DATOS["password"]}
+    assert cliente.post("/api/v1/auth/ingreso", json=ingreso, headers=CSRF).status_code == 401

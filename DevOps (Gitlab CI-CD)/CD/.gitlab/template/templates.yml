@@ -28,7 +28,7 @@
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker
   image:                                  # Imagen Docker
-    name: bridgecrew/checkov:latest       # Imagen oficial de Checkov (Bridgecrew/Prisma Cloud)
+    name: bridgecrew/checkov:3.4.14       # Imagen oficial de Checkov (Bridgecrew/Prisma Cloud)
     entrypoint: [""]                      # Sobrescribe entrypoint (necesario para GitLab CI)
   before_script:                          # Antes de script
     - checkov --version                   # Muestra versión de Checkov
@@ -42,7 +42,7 @@
 .image_scan_template:
   stage: image-scan                       # Etapa image-scan (6ta etapa)
   image:                                  # Imagen Docker
-    name: aquasec/trivy:latest            # Imagen oficial de Trivy (Aqua Security)
+    name: aquasec/trivy:0.77.0             # Imagen oficial de Trivy (Aqua Security)
     entrypoint: [""]                      # Sobrescribe entrypoint
   tags:                                   # Runner
     - $SCAN_RUNNER_TAG                    # Sin Docker (Trivy descarga imágenes del registry)

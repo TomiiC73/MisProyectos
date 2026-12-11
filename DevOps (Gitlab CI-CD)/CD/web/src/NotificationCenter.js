@@ -18,6 +18,10 @@ const NotificationCenter = ({ todos }) => {
       day: 'numeric' 
     });
 
+    // Los titulos los carga cualquier usuario y van dentro del HTML del correo
+    const escaparHtml = (texto) => String(texto).replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
     const generateTaskList = (tasks, isCompleted = false) => {
       if (tasks.length === 0) {
         return `
@@ -40,7 +44,7 @@ const NotificationCenter = ({ todos }) => {
                   </div>
                 </td>
                 <td style="vertical-align: middle;">
-                  <div style="font-size: 16px; font-weight: 500; color: #1f2937; line-height: 1.5; ${isCompleted ? 'text-decoration: line-through; color: #6b7280;' : ''}">${todo.title}</div>
+                  <div style="font-size: 16px; font-weight: 500; color: #1f2937; line-height: 1.5; ${isCompleted ? 'text-decoration: line-through; color: #6b7280;' : ''}">${escaparHtml(todo.title)}</div>
                   ${isCompleted ? '<div style="font-size: 12px; color: #059669; margin-top: 4px; font-weight: 500;">COMPLETADA</div>' : '<div style="font-size: 12px; color: #0891b2; margin-top: 4px; font-weight: 500;">PENDIENTE</div>'}
                 </td>
               </tr>

@@ -21,6 +21,9 @@ function getCachedMessages() {
   return cachedMessages;
 }
 
+// Tope por correo: lo que exceda se descarta
+const MAX_BYTES_MENSAJE = 2 * 1024 * 1024;
+
 /**
  * Perform a single IMAP fetch cycle:
  *  1. Connect to imap.gmail.com
@@ -43,7 +46,6 @@ async function fetchNewEmails(config) {
       pass: imapPass,
     },
     logger: false,
-    tls: { rejectUnauthorized: false },
     /* Timeout to avoid hanging connections */
     socketTimeout:  30000,
     greetingTimeout: 15000,
@@ -84,7 +86,7 @@ async function fetchNewEmails(config) {
           const range = `${minUid}:${maxUid}`;
 
           /* Use the async iterator from client.fetch */
-          for await (const msg of client.fetch(range, { source: true }, { uid: true })) {
+          for await (const msg of client.fetch(range, { source: { maxLength: MAX_BYTES_MENSAJE } }, { uid: true })) {
             try {
               const parsed = await simpleParser(msg.source);
 
@@ -165,11 +167,17 @@ function startPolling(config, ms = 8000) {
   const { imapUser } = config.gmail;
   console.log(`[imap] Iniciando polling cada ${ms / 1000}s → ${imapUser}`);
 
+  let enCurso = false;
   const doPoll = async () => {
+    // Un ciclo lento no se superpone con el siguiente
+    if (enCurso) return;
+    enCurso = true;
     try {
       await fetchNewEmails(config);
     } catch (err) {
       console.error("[imap] Error en ciclo de polling:", err.message);
+    } finally {
+      enCurso = false;
     }
   };
 

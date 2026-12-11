@@ -37,6 +37,8 @@ class Usuario:
     scopes: set[str] = field(default_factory=set)
     # Solo en las cuentas de clientes: acota sus reservas y contratos a los propios.
     cliente_dni: str | None = None
+    # Vencimiento del JWT (epoch), para cortar las conexiones que quedan abiertas.
+    expira: int | None = None
 
     def tiene(self, scope: str) -> bool:
         return scope in self.scopes
@@ -87,7 +89,7 @@ def validar_token(token: str) -> Usuario:
     # client_credentials manda los scopes en "scope"; el login del panel con RBAC los manda
     # en "permissions".
     scopes = set(str(claims.get("scope", "")).split()) | set(claims.get("permissions", []))
-    return Usuario(sub=claims["sub"], scopes=scopes)
+    return Usuario(sub=claims["sub"], scopes=scopes, expira=claims["exp"])
 
 
 def validar_cookie(token: str) -> Usuario:
@@ -107,7 +109,12 @@ def validar_cookie(token: str) -> Usuario:
         raise NoAutenticado("La sesión expiró.") from error
     except jwt.PyJWTError as error:
         raise NoAutenticado("La sesión no es válida.") from error
-    return Usuario(sub=claims["sub"], scopes=set(claims.get("scope", "").split()), cliente_dni=claims.get("dni"))
+    return Usuario(
+        sub=claims["sub"],
+        scopes=set(claims.get("scope", "").split()),
+        cliente_dni=claims.get("dni"),
+        expira=claims["exp"],
+    )
 
 
 def exigir_csrf(request: Request) -> None:
@@ -133,5 +140,7 @@ def get_usuario(request: Request, authorization: str | None = Header(default=Non
 
 
 def validar_api_key(x_api_key: str | None = Header(default=None)) -> None:
-    if not x_api_key or not hmac.compare_digest(x_api_key, get_settings().api_key):
+    clave = get_settings().api_key
+    # Sin clave propia no se atiende a nadie: el valor de ejemplo es público.
+    if clave in ("", "cambiar-api-key") or not x_api_key or not hmac.compare_digest(x_api_key, clave):
         raise NoAutenticado("La API key no es válida.")

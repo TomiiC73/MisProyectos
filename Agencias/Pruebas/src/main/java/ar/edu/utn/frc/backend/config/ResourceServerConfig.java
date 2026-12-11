@@ -29,7 +29,7 @@ public class ResourceServerConfig {
                         .requestMatchers("/api/posiciones/verificar").hasRole("EMPLEADO")
 
                         // Esta ruta puede ser accedida únicamente por usuarios autenticados con el rol de vehiculo
-                        .requestMatchers(HttpMethod.PATCH,"/api/posiciones/actualizar").hasRole("VEHICULO")
+                        .requestMatchers(HttpMethod.PATCH,"/api/posiciones/agregar").hasRole("VEHICULO")
 
                         // Esta ruta puede ser accedida únicamente por usuarios autenticados con el rol de admin
                         .requestMatchers("/api/reportes/**").hasRole("ADMIN")
@@ -38,9 +38,14 @@ public class ResourceServerConfig {
                         .requestMatchers(HttpMethod.GET, "/api/pruebas/en-curso").hasRole("EMPLEADO")
                         .requestMatchers(HttpMethod.PUT, "/api/pruebas/finalizar").hasRole("EMPLEADO")
 
-                        // Los telefonos los consulta Notificaciones por localhost; el gateway no los publica
-                        // (ver GWConfig). El resto es publico: saludo y configuracion.
-                        .anyRequest().permitAll()
+                        // Los telefonos los consulta Notificaciones por localhost; el gateway no los publica (ver GWConfig)
+                        .requestMatchers(HttpMethod.GET, "/api/pruebas/nros-telefono", "/api/pruebas/nro-telefono/*").permitAll()
+
+                        // Publico: saludo, configuracion y la pagina de error de Spring
+                        .requestMatchers("/api/pruebas/saludo", "/posiciones/configuracion", "/error").permitAll()
+
+                        // Cualquier otra ruta exige un token valido
+                        .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
         return http.build();

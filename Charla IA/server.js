@@ -66,7 +66,9 @@ app.use("/api", inboxController);
 app.use(errorHandler);
 
 // Iniciar servidor
-app.listen(config.server.port, () => {
+// Los endpoints no tienen autenticacion (la bandeja y la API key quedan a su alcance), asi que por
+// defecto solo se escucha en esta maquina. HOST=0.0.0.0 lo abre a la red.
+app.listen(config.server.port, process.env.HOST || "127.0.0.1", () => {
   console.log(
     `[Laboratorio ATS] Servidor iniciado en http://localhost:${config.server.port}`
   );

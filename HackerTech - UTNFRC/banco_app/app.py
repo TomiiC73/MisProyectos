@@ -30,6 +30,7 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=config.SESSION_COOKIE_HTTPONLY,
     SESSION_COOKIE_SAMESITE=config.SESSION_COOKIE_SAMESITE,
     SESSION_COOKIE_SECURE=config.SESSION_COOKIE_SECURE,
+    MAX_CONTENT_LENGTH=config.MAX_REQUEST_BYTES,
 )
 
 db.init_db()
@@ -201,12 +202,15 @@ def api_login():
 
     # Proteccion de fuerza bruta: se limita por cuenta atacada (email).
     rate_key = f"login:{email}"
-    if rate_limit.is_blocked(rate_key, config.LOGIN_MAX_ATTEMPTS, config.LOGIN_WINDOW_SECONDS):
+    ip_key = f"login-ip:{request.remote_addr}"
+    if rate_limit.is_blocked(rate_key, config.LOGIN_MAX_ATTEMPTS, config.LOGIN_WINDOW_SECONDS) or \
+            rate_limit.is_blocked(ip_key, config.IP_MAX_LOGIN_FAILURES, config.LOGIN_WINDOW_SECONDS):
         return jsonify(ok=False, error="Demasiados intentos. Esperá unos minutos."), 429
 
     user = db.get_user_by_email(email)
     if user is None or not check_password_hash(user["password_hash"], password):
         rate_limit.record_failure(rate_key, config.LOGIN_WINDOW_SECONDS)
+        rate_limit.record_failure(ip_key, config.LOGIN_WINDOW_SECONDS)
         return jsonify(ok=False, error="Email o contraseña incorrectos."), 401
 
     rate_limit.reset(rate_key)
@@ -242,6 +246,11 @@ def api_signup():
         return jsonify(ok=False, error="Completá todos los campos."), 400
     if len(password) < 6:
         return jsonify(ok=False, error="La contraseña debe tener al menos 6 caracteres."), 400
+    # Se cuenta antes de mirar si el email existe: acota la enumeracion de cuentas
+    signup_key = f"signup-ip:{request.remote_addr}"
+    if rate_limit.is_blocked(signup_key, config.IP_MAX_SIGNUPS, config.LOGIN_WINDOW_SECONDS):
+        return jsonify(ok=False, error="Demasiados intentos. Esperá unos minutos."), 429
+    rate_limit.record_failure(signup_key, config.LOGIN_WINDOW_SECONDS)
     if db.email_exists(email):
         return jsonify(ok=False, error="Ya existe una cuenta con ese email."), 409
 

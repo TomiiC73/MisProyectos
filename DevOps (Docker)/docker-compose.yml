@@ -182,7 +182,8 @@ services:
     env_file:
       - ./nginx/.env
     ports:
-      - "80:8080"
+      # Solo en esta maquina: la API de tareas no tiene autenticacion. BIND_ADDRESS=0.0.0.0 la abre.
+      - "${BIND_ADDRESS:-127.0.0.1}:80:8080"
     depends_on:
       api:
         condition: service_healthy

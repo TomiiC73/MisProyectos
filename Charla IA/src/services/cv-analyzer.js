@@ -35,6 +35,9 @@ Responde SIEMPRE con el siguiente formato JSON (sin markdown, sin backticks, sol
   }
 }`;
 
+// Tope de texto por CV: acota lo que se envia a la API paga (10 archivos como maximo)
+const MAX_CARACTERES_CV = 20000;
+
 function buildUserPrompt(jobPosition, requirements, cvTexts) {
   if (!jobPosition || jobPosition.trim().length === 0) {
     throw new ValidationError("El puesto a cubrir es obligatorio.");
@@ -53,7 +56,7 @@ function buildUserPrompt(jobPosition, requirements, cvTexts) {
   prompt += "A continuacion los CVs a evaluar:\n\n";
 
   cvTexts.forEach((cvText, index) => {
-    prompt += `=== CV ${index + 1} ===\n${cvText}\n\n`;
+    prompt += `=== CV ${index + 1} ===\n${cvText.slice(0, MAX_CARACTERES_CV)}\n\n`;
   });
 
   prompt +=
@@ -80,6 +83,11 @@ async function analyzeCvs(jobPosition, requirements, cvTexts) {
 
     if (!parsedResult.ranking || !Array.isArray(parsedResult.ranking)) {
       throw new Error("La respuesta no contiene un ranking valido.");
+    }
+
+    // El puntaje lo escribe el modelo a partir del CV: se fuerza a un numero entre 0 y 100
+    for (const candidate of parsedResult.ranking) {
+      candidate.score = Math.min(100, Math.max(0, Number(candidate.score) || 0));
     }
 
     return parsedResult;

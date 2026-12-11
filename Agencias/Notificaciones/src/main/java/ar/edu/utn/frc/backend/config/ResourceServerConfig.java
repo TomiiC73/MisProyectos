@@ -23,10 +23,12 @@ public class ResourceServerConfig {
                 .authorizeHttpRequests(authorize -> authorize
 
                         // Esta ruta puede ser accedida únicamente por usuarios autenticados con el rol de empleado
-                        .requestMatchers("/api/notificaciones/crear-promocion").hasRole("EMPLEADO")
+                        .requestMatchers("/api/notificaciones/crear", "/api/notificaciones/crear-promocion").hasRole("EMPLEADO")
 
-                        // Cualquier otra peticion
-                        .anyRequest().permitAll()
+                        .requestMatchers("/api/notificaciones/saludo", "/error").permitAll()
+
+                        // Cualquier otra peticion exige un token valido
+                        .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
         return http.build();

@@ -42,6 +42,28 @@ def test_websocket_sin_scope_se_cierra(cliente):
     assert error.value.code == 1008
 
 
+def test_websocket_se_cierra_cuando_vence_el_token(cliente):
+    from starlette.websockets import WebSocketDisconnect
+
+    token = crear_token("read:vehiculos", expira_en=2)
+    with pytest.raises(WebSocketDisconnect) as error:
+        with cliente.websocket_connect(f"/ws/disponibilidad?token={token}") as ws:
+            ws.receive_json()
+            ws.receive_json()
+    assert error.value.code == 1008
+
+
+def test_un_cliente_no_ve_el_numero_de_reservas_ajenas():
+    from src.core.seguridad import Usuario
+    from src.core.websocket import _para
+
+    aviso = {"evento": "vehiculo.ocupado", "reservaId": 7}
+    assert _para(Usuario(sub="integrador"), aviso, "1") == aviso
+    assert _para(Usuario(sub="usuario|2", cliente_dni="1"), aviso, "1") == aviso
+    ajeno = _para(Usuario(sub="usuario|3", cliente_dni="9"), aviso, "1")
+    assert ajeno["reservaId"] < 0
+
+
 def test_trigger_impide_dos_confirmadas_superpuestas(cliente):
     """Aunque alguien saltee la validación del manager, el trigger frena la superposición."""
     elena = reserva_por(cliente, "40123456", 1)

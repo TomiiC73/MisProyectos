@@ -126,24 +126,30 @@ def registrar(nombre, apellido, dni, email, password) -> tuple[dict, str, str]:
 
 
 def ingresar(email: str, password: str) -> tuple[dict, str, str]:
-    usuarios = UsuarioService()
-    usuario = usuarios.get_by_email(email)
-    bloqueado = usuario and usuario["bloqueado_hasta"] and desde_texto(usuario["bloqueado_hasta"]) > ahora_utc()
-    # Verifica siempre, también si no existe o está bloqueado: el tiempo no da pistas.
+    usuario = UsuarioService().get_by_email(email)
+    # Verifica siempre, también si no existe o está bloqueado: el tiempo no da pistas. Va fuera de
+    # la transacción porque Argon2 tarda.
     correcta = _password_correcta(usuario["password_hash"] if usuario else _HASH_FALSO, password)
+    bloqueado = False
+    if usuario:
+        # Se relee y se cuenta en la misma transacción: pedidos en paralelo no pisan el contador.
+        with connection(inmediata=True) as cx:
+            usuarios = UsuarioService(cx)
+            actual = usuarios.get_by_id(usuario["id"])
+            bloqueado = bool(actual["bloqueado_hasta"]) and desde_texto(actual["bloqueado_hasta"]) > ahora_utc()
+            if not bloqueado and not correcta:
+                intentos = actual["intentos_fallidos"] + 1
+                hasta = None
+                if intentos >= MAX_INTENTOS:
+                    hasta, intentos = a_texto(ahora_utc() + timedelta(minutes=MINUTOS_BLOQUEO)), 0
+                    log.warning("Cuenta bloqueada por intentos fallidos", extra={"usuario": f"usuario|{actual['id']}"})
+                usuarios.put_intentos(actual["id"], intentos, hasta)
+            elif not bloqueado and (actual["intentos_fallidos"] or actual["bloqueado_hasta"]):
+                usuarios.put_intentos(actual["id"], 0, None)
     if not usuario or bloqueado or not correcta:
-        if usuario and not bloqueado:
-            intentos = usuario["intentos_fallidos"] + 1
-            hasta = None
-            if intentos >= MAX_INTENTOS:
-                hasta, intentos = a_texto(ahora_utc() + timedelta(minutes=MINUTOS_BLOQUEO)), 0
-                log.warning("Cuenta bloqueada por intentos fallidos", extra={"usuario": f"usuario|{usuario['id']}"})
-            usuarios.put_intentos(usuario["id"], intentos, hasta)
         raise NoAutenticado(_CREDENCIALES_INVALIDAS)
     if usuario["cliente_estado"] == "BLOQUEADO":
         raise SinPermiso("La cuenta está bloqueada. Contactá a una sucursal.")
-    if usuario["intentos_fallidos"] or usuario["bloqueado_hasta"]:
-        usuarios.put_intentos(usuario["id"], 0, None)
     acceso, refresco = _nueva_sesion(usuario)
     return _cuenta(usuario), acceso, refresco
 
@@ -245,8 +251,26 @@ def completar_auth0(code: str | None, state: str | None, temporal: str | None) -
     usuario = UsuarioService().get_by_email(str(claims["email"]).lower())
     if usuario is None or usuario["cliente_estado"] == "BLOQUEADO":
         raise rechazo
+    if usuario["rol"] == "CLIENTE" and not usuario["email_verificado"]:
+        _reclamar_cuenta(usuario["id"])
     acceso, refresco = _nueva_sesion(usuario)
     return _cuenta(usuario), acceso, refresco
+
+
+def _reclamar_cuenta(usuario_id: int) -> None:
+    """El registro público no comprueba el email, así que la cuenta pudo crearla otra persona.
+    Al primer ingreso con Auth0, que sí lo comprueba, se anulan la contraseña y las sesiones."""
+    password_hash = _hasher.hash(secrets.token_urlsafe(32))
+    with connection(inmediata=True) as cx:
+        usuarios = UsuarioService(cx)
+        usuarios.put_verificado(usuario_id, password_hash)
+        usuarios.revocar_sesiones(usuario_id)
+
+
+def sesion_vigente(sub: str) -> bool:
+    """False si la cuenta cerró todas sus sesiones, vencieron o quedó bloqueada."""
+    usuario_id = int(sub.removeprefix("usuario|"))
+    return UsuarioService().get_sesion_activa(usuario_id, a_texto(ahora_utc())) is not None
 
 
 def guardar_licencia(usuario: Usuario, licencia: date) -> dict:

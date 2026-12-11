@@ -266,12 +266,12 @@
               <div class="result-file">${escapeHtml(fileName)}</div>
             </div>
             <div class="result-score-block">
-              <div class="result-score">${candidate.score}</div>
+              <div class="result-score">${Number(candidate.score) || 0}</div>
               <div class="result-score-label">puntos</div>
             </div>
           </div>
           <div class="score-bar-bg">
-            <div class="score-bar-fill" data-score="${candidate.score}"></div>
+            <div class="score-bar-fill" data-score="${Number(candidate.score) || 0}"></div>
           </div>
           <p class="result-justification">${escapeHtml(candidate.justification || "")}</p>
           ${skillTags ? `<div class="result-tags">${skillTags}</div>` : ""}
@@ -317,7 +317,7 @@
             <span class="best-card-crown">&#127942;</span>
             <div class="best-card-info">
               <h3>${escapeHtml(bestFileName)}</h3>
-              <p>CV ${best.cvNumber} &mdash; Mejor candidato para el puesto</p>
+              <p>CV ${Number(best.cvNumber) || 0} &mdash; Mejor candidato para el puesto</p>
             </div>
           </div>
           <p class="best-card-summary">${escapeHtml(best.summary || "")}</p>

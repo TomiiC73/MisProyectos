@@ -5,12 +5,12 @@ Todas las constantes de la aplicacion viven aca (cero "numeros magicos"
 dispersos por el codigo, segun mejores_practicas_programacion.md).
 """
 import os
+import secrets
 
 # --- Flask ---
-# En produccion esto DEBE venir de una variable de entorno real.
-# El valor de fallback es exclusivamente para el laboratorio educativo
-# y queda documentado como inseguro-solo-lab en README.md.
-FLASK_SECRET_KEY = os.environ.get("HACKERBANK_SECRET") or "lab-only-insecure-secret-hackertech-utn-frc"
+# Sin HACKERBANK_SECRET se genera una clave al azar en cada arranque (las sesiones
+# abiertas se pierden al reiniciar). Nunca una clave fija: permitiria falsificar la cookie.
+FLASK_SECRET_KEY = os.environ.get("HACKERBANK_SECRET") or secrets.token_hex(32)
 
 DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hackerbank.db")
 
@@ -28,6 +28,11 @@ SESSION_COOKIE_SECURE = os.environ.get("HACKERBANK_COOKIE_SECURE", "0") == "1"
 # cuenta, se responde 429 hasta que la ventana expire.
 LOGIN_MAX_ATTEMPTS = 5
 LOGIN_WINDOW_SECONDS = 300
+# Topes por IP en la misma ventana: probar muchas cuentas o crearlas en serie.
+IP_MAX_LOGIN_FAILURES = 30
+IP_MAX_SIGNUPS = 10
+# Tamano maximo de un request (los formularios y WebAuthn ocupan pocos KB)
+MAX_REQUEST_BYTES = 64 * 1024
 
 # --- WebAuthn / FIDO2 (segundo factor, tras identificarse por contraseña) ---
 # rp_id/origin NO se leen de config: app.py los deriva del request real en

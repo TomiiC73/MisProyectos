@@ -46,7 +46,8 @@ public class PruebaService {
     }
 
     // Servicio para crear una prueba, validando que exista el interesado, empleado y vehiculo
-    public Prueba create(DTOCrearPrueba pruebaDTO) throws ServiceException {
+    // synchronized: la consulta de "vehiculo en uso" y el alta no se pueden intercalar (una sola instancia)
+    public synchronized Prueba create(DTOCrearPrueba pruebaDTO) throws ServiceException {
         validatePruebaDTO(pruebaDTO);
 
         LocalDateTime fechaHoraInicio = LocalDateTime.now();
