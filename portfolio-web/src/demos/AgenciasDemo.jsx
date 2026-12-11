@@ -51,12 +51,12 @@ export default function AgenciasDemo() {
         </ul>
         <div className="rounded-md border border-line bg-raised p-5" aria-live="polite">
           <p className="text-xl font-bold text-fg">{t(que)}</p>
-          <p className="mt-2 break-all text-[14px] text-fg/65">{metodo} {ruta}</p>
+          <p className="mt-2 break-all text-[16px] text-fg/65">{metodo} {ruta}</p>
           {campos && (
             <>
-              <p className="label mt-5 text-fg/50">{t("Campos del cuerpo")}</p>
+              <p className="label mt-5 text-fg/70">{t("Campos del cuerpo")}</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {campos.map((c) => <li key={c} className="rounded-[3px] border border-line-strong px-2.5 py-1 text-[13px] text-fg">{c}</li>)}
+                {campos.map((c) => <li key={c} className="rounded-[3px] border border-line-strong px-2.5 py-1 text-[15.5px] text-fg">{c}</li>)}
               </ul>
             </>
           )}

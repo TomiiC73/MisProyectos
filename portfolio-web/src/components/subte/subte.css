@@ -130,3 +130,10 @@
 @media (prefers-reduced-motion: reduce) {
   .sb-trazo, .sb-est, .sb-btn { transition: none; }
 }
+
+/* Ficha del proyecto con letra más grande. */
+.sb-ficha-cuerpo { font-size: 1.15rem; line-height: 1.6; max-width: 64rem; }
+.sb .sb-ficha-cab h3 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); }
+.sb .sb-ficha h4 { font-size: 0.9rem; }
+.sb .sb-ficha table { font-size: 1.1rem; }
+.sb .sb-ficha .sb-btn { font-size: 0.85rem; }

@@ -5,10 +5,11 @@ import { profile } from "../data/profile";
 import { useCvUrl } from "./TopTabs";
 import { CvIcon, GithubLogo, LinkedinLogo, MailIcon } from "./ContactIcons";
 import { useT } from "../lib/i18n";
+import VistaPrevia from "./VistaPrevia";
 
 // Contacto público: email, GitHub y LinkedIn (decisión explícita: nada de teléfono,
 // dirección, documentos ni foto).
-function Row({ label, Icon, value, href, external, download, cta }) {
+function Row({ label, Icon, value, href, external, download, cta, imagen }) {
   return (
     <a
       href={href}
@@ -20,8 +21,16 @@ function Row({ label, Icon, value, href, external, download, cta }) {
         <Icon className="h-9 w-9" />
         <span className="sr-only">{label}</span>
       </span>
-      <span className="break-all text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-tight tracking-[-0.04em] text-fg">{value}</span>
-      <span className="label text-fg/45 transition-colors duration-300 group-hover:text-ember-300">{cta} →</span>
+      <span className="break-all text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-tight tracking-[-0.04em] text-fg">
+        {external ? (
+          <VistaPrevia href={href} imagen={imagen}>
+            {value}
+          </VistaPrevia>
+        ) : (
+          value
+        )}
+      </span>
+      <span className="label text-fg/70 transition-colors duration-300 group-hover:text-ember-300">{cta} →</span>
     </a>
   );
 }
@@ -35,7 +44,7 @@ export default function Contact() {
       <SectionHeading title="¡Averiguá más" accent="de mí!" />
       <Reveal className="border-t border-line">
         <Row label="Email" Icon={MailIcon} value={email} href={`mailto:${email}`} cta={t("¡Escribime!")} />
-        <Row label="GitHub" Icon={GithubLogo} value={githubLabel} href={github} external cta={t("Ver proyectos")} />
+        <Row label="GitHub" Icon={GithubLogo} value={githubLabel} href={github} imagen="github" external cta={t("Ver proyectos")} />
         <Row label="LinkedIn" Icon={LinkedinLogo} value={linkedinLabel} href={linkedin} external cta={t("¡Conectemos!")} />
         <Row label="CV" Icon={CvIcon} value={t("Descargar CV")} href={cvUrl} download cta={t("Descargar")} />
       </Reveal>

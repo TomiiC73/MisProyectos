@@ -57,7 +57,6 @@ export default function BonVinoProject({ links }) {
       name="Plataforma Web de Gestión y Ranking de Vinos"
       problem="Una red de bodegas necesita el ranking de los 10 mejores vinos según las reseñas de sommeliers dentro de un período. El usuario elige el rango de fechas, el tipo de reseña y el formato, y el sistema arma el reporte con puntaje promedio, bodega, región y varietales."
       stack={["Java 17", "Spring Boot", "Spring Data JPA", "Hibernate", "SQLite", "React", "Axios", "Apache POI", "iText", "Maven", "UML", "Patrón Iterator", "Docker"]}
-      role="Desarrollo del trabajo práctico: modelado orientado a objetos del caso de uso, backend y frontend."
       did={[
         "Modelado del caso de uso con diagramas UML y backend en capas.",
         "Búsqueda de vinos y reseñas resuelta con el patrón de diseño Iterator.",
@@ -69,7 +68,6 @@ export default function BonVinoProject({ links }) {
       <LayeredDiagram
         layers={layers}
         edges={edges}
-        caption="Generado a partir de ReporteForm.js, el controller, el servicio, el gestor, el paquete patron/ y las interfaces de exportación."
       />
     </ProjectShell>
   );

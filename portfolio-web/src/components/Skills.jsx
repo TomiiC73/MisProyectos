@@ -33,10 +33,10 @@ export default function Skills() {
           </Reveal>
         ))}
 
-        <Reveal className="mt-8 flex flex-wrap gap-x-10 gap-y-2 text-[15px] text-fg/60">
+        <Reveal className="mt-8 flex flex-wrap gap-x-10 gap-y-2 text-[15px] text-fg/70">
           {profile.languages.map((l) => (
             <span key={l.name}>
-              <span className="label mr-2 text-fg/40">{t(l.name)}</span>
+              <span className="label mr-2 text-fg/70">{t(l.name)}</span>
               <span className="text-fg/85">{t(l.level)}</span>
             </span>
           ))}

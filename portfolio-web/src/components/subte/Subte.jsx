@@ -8,6 +8,7 @@ import { proyectos, buscar } from "../../data/estaciones.js";
 import { demos } from "../../demos";
 import { linksFor } from "../../lib/useProjectsConfig";
 import { useT } from "../../lib/i18n";
+import VistaPrevia from "../VistaPrevia";
 
 // Los enlaces internos usan hash como router: el desplazamiento se hace por código y el foco acompaña.
 function irA(id) {
@@ -54,6 +55,7 @@ function Ficha({ p, config, onVolver }) {
   const { caso } = p;
   const enlaces = linksFor(config, p.id);
   const demoLocal = Boolean(demos[p.id]);
+  const conDescartes = caso?.decisiones.some((d) => d.descarte);
   return (
     <div className="sb-ficha-cuerpo">
       <div className="sb-ficha-cab">
@@ -69,9 +71,6 @@ function Ficha({ p, config, onVolver }) {
       </p>
       <p className="sb-ctx">{t(p.contexto)}</p>
       <p>{t(p.problema)}</p>
-      <p>
-        <strong>{t("Mi parte.")}</strong> {t(p.rol)}
-      </p>
       {p.resultado && (
         <p>
           <strong>{t("Resultado:")}</strong> <Mark>{t(p.resultado)}</Mark>.
@@ -88,12 +87,12 @@ function Ficha({ p, config, onVolver }) {
           <h4>{t("Decisiones y alternativas")}</h4>
           <div className="sb-tabla-env">
             <table>
-              <caption className="sr-only">{t("Decisiones de {nombre}: qué elegí y qué descarté", { nombre: t(p.nombre) })}</caption>
+              <caption className="sr-only">{t(conDescartes ? "Decisiones de {nombre}: qué elegí y qué descarté" : "Decisiones de {nombre}", { nombre: t(p.nombre) })}</caption>
               <thead>
                 <tr>
                   <th scope="col">{t("Tema")}</th>
                   <th scope="col">{t("Elegí")}</th>
-                  <th scope="col">{t("Descarté, y por qué")}</th>
+                  {conDescartes && <th scope="col">{t("Descarté, y por qué")}</th>}
                 </tr>
               </thead>
               <tbody>
@@ -103,7 +102,7 @@ function Ficha({ p, config, onVolver }) {
                     <td data-etiqueta={t("Elegí")}>
                       <Mark>{t(d.elegi)}</Mark>
                     </td>
-                    <td data-etiqueta={t("Descarté, y por qué")}>
+                    {d.descarte && <td data-etiqueta={t("Descarté, y por qué")}>
                       <ul>
                         {d.descarte.map((x) => (
                           <li key={x.nombre}>
@@ -115,7 +114,7 @@ function Ficha({ p, config, onVolver }) {
                           </li>
                         ))}
                       </ul>
-                    </td>
+                    </td>}
                   </tr>
                 ))}
               </tbody>
@@ -142,7 +141,7 @@ function Ficha({ p, config, onVolver }) {
             </p>
           )}
           <p>
-            <strong>{t("Prueba:")}</strong> <Externo href={caso.fuente.url} className="sb-enlace">{t(caso.fuente.texto)}</Externo>
+            <strong>{t("Prueba:")}</strong> <VistaPrevia href={caso.fuente.url}><Externo href={caso.fuente.url} className="sb-enlace">{t(caso.fuente.texto)}</Externo></VistaPrevia>
           </p>
         </>
       )}
@@ -155,23 +154,27 @@ function Ficha({ p, config, onVolver }) {
 
       <div className="sb-acciones">
         {enlaces.demo && (
-          <Externo href={enlaces.demo} className="sb-btn sb-btn-p">
-            {t("Ver demo")} <span aria-hidden="true">↗</span>
-          </Externo>
+          <VistaPrevia href={enlaces.demo} imagen={`${p.id}-demo`}>
+            <Externo href={enlaces.demo} className="sb-btn sb-btn-p">
+              {t("Ver demo")} <span aria-hidden="true">↗</span>
+            </Externo>
+          </VistaPrevia>
         )}
         {!enlaces.demo && demoLocal && (
           <a href={`#/proyecto/${p.id}/demo`} className="sb-btn sb-btn-p">
             {t("Ver demo")} <span aria-hidden="true">↓</span>
           </a>
         )}
-        {!enlaces.demo && !demoLocal && <span className="sb-sindemo">{p.sinDemoPublica ? t("Sin demo pública, a propósito") : t("Sin demo pública")}</span>}
+        {!enlaces.demo && !demoLocal && <span className="sb-sindemo">{t("Sin demo")}</span>}
         <a href={`#/proyecto/${p.id}`} className="sb-btn">
           {t("Ver proyecto completo")} <span aria-hidden="true">→</span>
         </a>
         {enlaces.repo && (
-          <Externo href={enlaces.repo} className="sb-btn">
-            {t("Ver el código")} <span aria-hidden="true">↗</span>
-          </Externo>
+          <VistaPrevia href={enlaces.repo} imagen={`${p.id}-repo`}>
+            <Externo href={enlaces.repo} className="sb-btn">
+              {t("Ver el código")} <span aria-hidden="true">↗</span>
+            </Externo>
+          </VistaPrevia>
         )}
         <button type="button" className="sb-btn sb-btn-texto" onClick={onVolver}>
           {t("Volver a la lista")}

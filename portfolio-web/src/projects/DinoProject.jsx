@@ -68,11 +68,10 @@ export default function DinoProject({ links }) {
       name={"Dinosaurio con aprendizaje por refuerzo"}
       problem={"Un agente que aprende solo a jugar al juego del dinosaurio de Chrome, esquivando cactus y pájaros a partir de recompensas."}
       stack={["Python", "Q-Learning", "NumPy", "Matplotlib", "Jupyter", "HTML y JavaScript"]}
-      role={"Trabajo práctico de Aprendizaje Automático (Licenciatura en Inteligencia Artificial)."}
       did={["Entorno propio (DinoEnv) con interfaz estilo Gymnasium: estados según salto, distancia y tipo de obstáculo.", "Agente con Q-Learning tabular y exploración ε-greedy, más una versión con inicio variado y bonus de exploración.", "Comparación contra la tabla Q óptima, una política al azar y una regla a mano.", "Visualización en vivo del entrenamiento en un juego HTML/JavaScript."]}
       links={links}
     >
-      <LayeredDiagram layers={layers} edges={edges} caption={"Basado en dino.py y el README del proyecto."} />
+      <LayeredDiagram layers={layers} edges={edges} />
     </ProjectShell>
   );
 }

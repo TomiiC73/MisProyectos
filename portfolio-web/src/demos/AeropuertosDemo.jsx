@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import LienzoN8n, { recorrido } from "./LienzoN8n";
 import { Chip, Note, Panel } from "./ui";
 import { useT } from "../lib/i18n";
 
@@ -25,7 +26,7 @@ function Slider({ label, value, unit, max, step = 1, onChange }) {
   const t = useT();
   return (
     <label className="block">
-      <span className="flex justify-between text-[14px] text-fg/70">
+      <span className="flex justify-between text-[16px] text-fg/70">
         {t(label)}
         <strong className="text-fg">{value} {unit}</strong>
       </span>
@@ -39,33 +40,50 @@ export default function AeropuertosDemo() {
   const [clima, setClima] = useState(PRESETS["Tormenta (caso de prueba)"]);
   const set = (k) => (v) => setClima((c) => ({ ...c, [k]: v }));
   const nivel = evaluar(clima);
+  const [paso, setPaso] = useState(-1);
+  const total = recorrido(nivel).length;
+  const corriendo = paso >= 0 && paso < total;
+
+  // Al cambiar el clima, el lienzo vuelve a quedar sin ejecutar.
+  useEffect(() => setPaso(-1), [clima]);
+  useEffect(() => {
+    if (!corriendo) return;
+    const timer = setTimeout(() => setPaso(paso + 1), 900);
+    return () => clearTimeout(timer);
+  }, [paso, corriendo]);
+
   return (
+    <div className="ancho">
     <Panel>
       <div className="flex flex-wrap gap-2">
         {Object.entries(PRESETS).map(([n, p]) => (
           <Chip key={n} active={p === clima} onClick={() => setClima(p)}>{t(n)}</Chip>
         ))}
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div className="space-y-5">
-          <Slider label="Viento sostenido" unit="kt" max={60} value={clima.viento} onChange={set("viento")} />
-          <Slider label="Ráfaga" unit="kt" max={70} value={clima.rafaga} onChange={set("rafaga")} />
-          <Slider label="Visibilidad" unit="m" max={9999} step={100} value={clima.visibilidad} onChange={set("visibilidad")} />
-          <div className="flex flex-wrap gap-2">
-            <Chip active={clima.tormenta} onClick={() => set("tormenta")(!clima.tormenta)}>Actividad eléctrica</Chip>
-            <Chip active={clima.windshear} onClick={() => set("windshear")(!clima.windshear)}>Windshear</Chip>
-          </div>
-        </div>
-        <div aria-live="polite" className="flex flex-col justify-center rounded-md border border-line p-6" style={{ borderLeft: `8px solid ${COLORES[nivel]}` }}>
-          <p className="label text-fg/55">{t("Nivel de riesgo")}</p>
-          <p className="mt-2 text-7xl font-bold tracking-[-0.05em] text-fg">{nivel}</p>
-          <p className="mt-1 text-2xl font-semibold text-fg">{t(NIVELES[nivel])}</p>
-          <p className="mt-4 text-[14px] text-fg/60">
-            {nivel >= 2 ? t("El workflow genera el reporte y avisa a las áreas.") : t("Sin cierre: la operación continúa.")}
-          </p>
+      <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <Slider label="Viento sostenido" unit="kt" max={60} value={clima.viento} onChange={set("viento")} />
+        <Slider label="Ráfaga" unit="kt" max={70} value={clima.rafaga} onChange={set("rafaga")} />
+        <Slider label="Visibilidad" unit="m" max={9999} step={100} value={clima.visibilidad} onChange={set("visibilidad")} />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Chip active={clima.tormenta} onClick={() => set("tormenta")(!clima.tormenta)}>Actividad eléctrica</Chip>
+        <Chip active={clima.windshear} onClick={() => set("windshear")(!clima.windshear)}>Windshear</Chip>
+        <button type="button" onClick={() => setPaso(0)} disabled={corriendo} className="ml-auto rounded-md bg-[#d9472f] px-5 py-3 text-[17px] font-bold text-white transition-transform hover:scale-[1.03] disabled:opacity-60">
+          <span aria-hidden="true">▶ </span>{corriendo ? t("Ejecutando…") : t("Ejecutar workflow")}
+        </button>
+      </div>
+      <div className="mt-4">
+        <LienzoN8n nivel={nivel} paso={paso} />
+      </div>
+      <div aria-live="polite" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-md border border-line p-4" style={{ borderLeft: `8px solid ${COLORES[nivel]}` }}>
+        <p className="text-4xl font-bold tracking-[-0.05em] text-fg">{nivel}</p>
+        <div>
+          <p className="text-xl font-semibold text-fg">{t("Nivel de riesgo")}: {t(NIVELES[nivel])}</p>
+          <p className="text-[16px] text-fg/70">{nivel >= 2 ? t("El workflow genera el reporte y avisa a las áreas.") : t("Sin cierre: la operación continúa.")}</p>
         </div>
       </div>
       <Note>{t("Simulación en el navegador con los umbrales reales del workflow (ráfaga {rafaga} kt, viento {viento} kt, visibilidad {vis} m). No consulta APIs ni envía avisos.", { rafaga: RAFAGA, viento: SOSTENIDO, vis: VISIBILIDAD })}</Note>
     </Panel>
+    </div>
   );
 }

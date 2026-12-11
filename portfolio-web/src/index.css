@@ -103,14 +103,26 @@ html {
   html { scroll-padding-top: 4rem; }
 }
 
-/* Menú desplegable: carbón en los dos temas. */
-.menu-panel {
-  color-scheme: dark;
-  --page: #0c0b0a;
-  --fg: #f4f1ea;
-  --line-rgb: 244 241 234;
-  --ember: #ff7a4f;
-  --lagoon: #6cc3dc;
+/* Lugar que ocupa la barra lateral: plegada siempre; abierta, solo donde sobra ancho (ver EMPUJA en Sidebar.jsx). */
+.contenido { --barra: 0rem; }
+@media (min-width: 1024px) {
+  .contenido { --barra: 4rem; padding-left: var(--barra); transition: padding-left var(--animate-ui-sidebar-duration, 280ms) var(--animate-ui-sidebar-easing, ease); }
+}
+@media (min-width: 1536px) {
+  .contenido[data-barra="abierta"] { --barra: 17rem; }
+}
+
+/* Cambio de tema con barrido: los colores ya llegan cambiados, sin fundido propio. */
+html:active-view-transition * { transition: none !important; }
+
+/* Subrayado de la pestaña activa: la pincelada de resaltador (ui/brush.js) que se desliza entre pestañas. */
+.pincelada { inset: 0; pointer-events: none; }
+.pincelada::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem -0.25rem;
+  background: var(--pincelada) center / 100% 100% no-repeat;
+  rotate: var(--giro);
 }
 
 /* Lenis (scroll con inercia) necesita que el navegador no suavice por su cuenta. */
@@ -259,11 +271,16 @@ del.descartado { color: rgb(var(--line-rgb) / 0.7); text-decoration: line-throug
     right: 100%;
     top: 55%;
     margin: 0 1.5rem 0 0;
-    width: min(15rem, calc((100vw - 4rem - 76rem) / 2 - 0.5rem));
+    width: min(15rem, calc((100vw - var(--barra) - 76rem) / 2 - 0.5rem));
     transform: translateY(-50%);
     -webkit-mask-position: right center;
     mask-position: right center;
   }
+}
+
+/* Con la barra abierta, en estos anchos no queda margen para el monograma: vuelve arriba del nombre. */
+@media (min-width: 1600px) and (max-width: 1839px) {
+  [data-barra="abierta"] .hero-logo { position: static; width: 6.5rem; margin-bottom: 1.5rem; transform: none; }
 }
 
 /* Logos con partes casi negras: en el tema oscuro usan su versión en blanco. */
@@ -271,3 +288,15 @@ del.descartado { color: rgb(var(--line-rgb) / 0.7); text-decoration: line-throug
 :root.dark .logo-claro { display: none; }
 :root.dark .logo-oscuro { display: block; }
 :root.dark .logo-negro { filter: brightness(0) invert(1); }
+
+/* Páginas de proyecto: etiquetas más grandes. */
+.proyecto .label { font-size: 0.875rem; }
+
+/* Los diagramas se salen de la columna de texto y usan casi todo el ancho de la pantalla. */
+@media (min-width: 1024px) {
+  .ancho { width: min(104rem, calc(100vw - var(--barra) - 3rem)); margin-inline-start: 50%; transform: translateX(-50%); }
+}
+
+/* Lienzo de la demo con los colores del editor de n8n. */
+.n8n { --n8n-lienzo: #f2f4f8; --n8n-punto: #c5c9d3; --n8n-nodo: #ffffff; --n8n-borde: #c6cad4; --n8n-cable: #9a9eaa; --n8n-texto: #34363d; --n8n-ok: #1f9d66; --n8n-marca: #ff6d5a; }
+:root.dark .n8n { --n8n-lienzo: #232426; --n8n-punto: #45474d; --n8n-nodo: #343539; --n8n-borde: #5a5c63; --n8n-cable: #7c7f88; --n8n-texto: #ececee; --n8n-ok: #3ecf8e; }

@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import NavBar from "./components/NavBar";
+import { MarcoConBarra } from "./components/Sidebar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -37,6 +38,7 @@ export default function App() {
         }),
       );
     if (route.page === "project" && route.demo) ir(`demo-${route.id}`);
+    else if (route.page === "project" && route.anchor) ir(`${route.anchor}-${route.id}`);
     else if (route.page === "home" && route.anchor) ir(route.anchor);
     else window.scrollTo(0, 0);
   }, [route.page, route.id, route.anchor, route.demo]);
@@ -50,9 +52,10 @@ export default function App() {
       <SmoothScroll />
       <FondoDinamico />
       <ScrollProgress />
-      <NavBar />
+      <NavBar page={route.page} id={route.id} />
       <BottomTabs page={route.page} />
-      <div data-behind-menu className={`pb-16 lg:pb-0 lg:pl-16 ${route.page === "project" ? "" : "pt-14 lg:pt-0"}`}>
+      <MarcoConBarra page={route.page} id={route.id}>
+      <div className={`pb-16 lg:pb-0 ${route.page === "project" ? "" : "pt-14 lg:pt-0"}`}>
       {route.page !== "project" && <TopTabs page={route.page} />}
       {route.page === "project" ? (
         <ProjectPage id={route.id} config={config} />
@@ -80,6 +83,7 @@ export default function App() {
       )}
       <Footer />
       </div>
+      </MarcoConBarra>
     </>
   );
 }

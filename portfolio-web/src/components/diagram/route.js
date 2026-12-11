@@ -2,7 +2,7 @@
 // entre columnas y las flechas que saltan una columna bajan a un carril libre debajo de las tarjetas,
 // así ninguna cruza una tarjeta. Después se prueban cambios de orden para reducir los cruces.
 
-export const CARRIL = 16; // separación entre carriles inferiores
+export const CARRIL = 22; // separación entre carriles inferiores
 export const RADIO = 7;
 
 // Cuánto espacio hay que reservar debajo del diagrama.
@@ -173,12 +173,12 @@ function numerar(lineas, rects) {
       const t = tramos.find((x) => s <= x.desde + x.d) ?? tramos[tramos.length - 1];
       const f = t.d ? (s - t.desde) / t.d : 0;
       const pt = [t.a[0] + (t.b[0] - t.a[0]) * f, t.a[1] + (t.b[1] - t.a[1]) * f];
-      const aNumero = Math.min(40, ...puestos.map((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) - 24));
+      const aNumero = Math.min(40, ...puestos.map((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) - 30));
       const aLinea = Math.min(
         20,
-        ...lineas.flatMap((o, j) => (j === i ? [] : o.slice(1).map((b, k) => distancia(pt, o[k], b) - 12))),
+        ...lineas.flatMap((o, j) => (j === i ? [] : o.slice(1).map((b, k) => distancia(pt, o[k], b) - 15))),
       );
-      const aCaja = Math.min(0, ...cajas.map((r) => Math.max(r.l - pt[0], pt[0] - r.r, r.t - pt[1], pt[1] - r.b) - 12));
+      const aCaja = Math.min(0, ...cajas.map((r) => Math.max(r.l - pt[0], pt[0] - r.r, r.t - pt[1], pt[1] - r.b) - 15));
       const v = Math.min(aNumero, 0) * 20 + Math.min(aLinea, 0) * 6 + aCaja * 3 + Math.min(aNumero, aLinea) + (s / largo) * 4;
       if (v > nota) {
         nota = v;

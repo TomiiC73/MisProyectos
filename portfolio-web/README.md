@@ -35,7 +35,7 @@ Todo el conjunto (portafolio + cada proyecto, cada uno con su propio compose):
 ```
 src/
   App.jsx                 router por hash: portada o página de proyecto
-  components/             NavBar (barra lateral), SideMenu (menú desplegable), TechIcon, Hero, About, Skills, Contact, ProjectIndex (solo nombres), ProjectPage,
+  components/             Sidebar (barra lateral), NavBar (barra y cajón en celular), TechIcon, Hero, About, Skills, Contact, ProjectIndex (solo nombres), ProjectPage,
                           ProjectShell, ThemeToggle, NavBar, diagram/LayeredDiagram, diagram/StageFlow
   projects/               UN componente por proyecto + index.js (orden y nombres cortos)
   diagrams/generated/     JSON de los diagramas de n8n y del pipeline (los genera scripts/gen-diagrams.mjs)

@@ -79,11 +79,10 @@ export default function ToxicidadProject({ links }) {
       name={"Detección de toxicidad en redes"}
       problem={"Clasificación de comentarios en español como no tóxicos, agresivos o discurso de odio, comparando PLN clásico contra embeddings de un Transformer."}
       stack={["Orange Data Mining", "TF-IDF", "SBERT", "Naive Bayes", "Regresión Logística", "Voyant Tools", "AntConc"]}
-      role={"Trabajo práctico integrador."}
       did={["Dos ramas comparadas sobre 1.000 comentarios: TF-IDF con lematización y embeddings SBERT sobre el texto original.", "Evaluación con clases desbalanceadas: Macro F1 frente a exactitud, con una línea base constante.", "Detección de fuga de datos por duplicados como explicación del 100 % obtenido.", "Auditoría lingüística de casos difíciles con AntConc."]}
       links={links}
     >
-      <StageFlow stages={stages} caption={"Basado en el workflow de Orange descrito en el README."} />
+      <StageFlow stages={stages} />
     </ProjectShell>
   );
 }

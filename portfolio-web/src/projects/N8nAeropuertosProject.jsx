@@ -13,7 +13,6 @@ export default function N8nAeropuertosProject({ links }) {
       name="Cierre de rampa en aeropuertos (n8n)"
       problem="Cuando se acerca una tormenta, un aeropuerto tiene que decidir rápido si suspende las operaciones en la plataforma y avisar a cada área. El workflow evalúa condiciones meteorológicas y avisos aeronáuticos (NOTAMs), decide si hay que cerrar la rampa y notifica en paralelo."
       stack={["n8n", "Ollama (LLM local)", "JavaScript", "Docker", "Gotenberg", "OpenWeatherMap", "AviationStack", "Telegram", "Trello", "Linux (VM en Azure)", "Nginx"]}
-      role="Despliegue de n8n autohospedado, lógica de los flujos en JavaScript e integración del LLM local."
       did={[
         "Desplegué n8n autohospedado en una VM Linux en Azure e integré un LLM local con Ollama para extraer datos estructurados de los NOTAMs, ajustando el procesamiento y la cuantización del modelo.",
         "Programé en JavaScript la evaluación de riesgo en 4 niveles, el triage de vuelos, el cálculo de nuevos horarios y el reporte de incidente.",
@@ -25,7 +24,6 @@ export default function N8nAeropuertosProject({ links }) {
       <LayeredDiagram
         layers={wf.layers}
         edges={wf.edges}
-        caption={`Generado desde ${wf.source}: ${wf.nodeCount} nodos y ${wf.connectionCount} conexiones agrupados en etapas. Cada tarjeta lista los nodos reales del workflow.`}
       />
     </ProjectShell>
   );

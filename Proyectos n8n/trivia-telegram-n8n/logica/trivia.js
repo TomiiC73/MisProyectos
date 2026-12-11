@@ -13,15 +13,15 @@
 //                                pregunta 1 al mismo tiempo y ya pueden responder.
 
 const PREGUNTAS = [
-{ texto: "Cuando dos aplicaciones no intercambian información, ¿qué rol termina cumpliendo la persona?", opciones: { A: "Supervisora del área", B: "Intermediaria entre sistemas", C: "Auditora de calidad", D: "Responsable de backups" }, correcta: "B" },
-{ texto: "Como criterio general, ¿qué conviene automatizar?", opciones: { A: "Todo, sin excepciones", B: "Solo tareas creativas", C: "Los casos normales, derivando los especiales", D: "Únicamente lo urgente" }, correcta: "C" },
-{ texto: "En n8n, ¿qué representa cada nodo del workflow?", opciones: { A: "Un servidor físico", B: "Una operación", C: "Un usuario del sistema", D: "Un tipo de error" }, correcta: "B" },
-{ texto: "¿Cuándo es más eficiente una organización?", opciones: { A: "Cuando gasta más para producir más", B: "Cuando logra el mismo resultado con menos recursos", C: "Cuando reduce la calidad", D: "Cuando contrata más gente" }, correcta: "B" },
-{ texto: "¿Qué le permite hacer a n8n la información que guarda de cada ejecución?", opciones: { A: "Facturar a los clientes", B: "Rastrear qué pasó y dónde falló", C: "Generar backups", D: "Cambiar los permisos de usuario" }, correcta: "B" },
-{ texto: "¿Qué significa la sigla RPA?", opciones: { A: "Remote Process Automation", B: "Rapid Process Application", C: "Robotic Process Automation", D: "Real-time Program Access" }, correcta: "C" },
-{ texto: "¿La automatización elimina todos los errores posibles?", opciones: { A: "Sí, nunca falla", B: "No, un workflow también puede fallar", C: "Sí, usando IA", D: "No aplica a errores" }, correcta: "B" },
-{ texto: "¿Qué hay que hacer antes de automatizar un proceso mal diseñado?", opciones: { A: "Automatizarlo igual", B: "Contratar más gente", C: "Entenderlo primero", D: "Nada, se corrige solo" }, correcta: "C" },
-{ texto: "¿Qué tipo de decisiones puede tomar un robot RPA por sí solo?", opciones: { A: "Cualquier decisión compleja", B: "Decisiones simples basadas en condiciones definidas", C: "Ninguna decisión", D: "Solo decisiones financieras" }, correcta: "B" },
+  { texto: "Cuando dos aplicaciones no intercambian información, ¿qué rol termina cumpliendo la persona?", opciones: { A: "Supervisora del área", B: "Responsable de backups", C: "Intermediaria entre sistemas", D: "Auditora de calidad" }, correcta: "C" },
+  { texto: "Como criterio general, ¿qué conviene automatizar?", opciones: { A: "Los casos normales, derivando los especiales", B: "Todo, sin excepciones", C: "Únicamente lo urgente", D: "Solo tareas creativas" }, correcta: "A" },
+  { texto: "En n8n, ¿qué representa cada nodo del workflow?", opciones: { A: "Un servidor físico", B: "Un tipo de error", C: "Un usuario del sistema", D: "Una operación" }, correcta: "D" },
+  { texto: "¿Cuándo es más eficiente una organización?", opciones: { A: "Cuando gasta más para producir más", B: "Cuando logra el mismo resultado con menos recursos", C: "Cuando contrata más gente", D: "Cuando reduce la calidad" }, correcta: "B" },
+  { texto: "¿Qué le permite hacer a n8n la información que guarda de cada ejecución?", opciones: { A: "Rastrear qué pasó y dónde falló", B: "Generar backups", C: "Facturar a los clientes", D: "Cambiar los permisos de usuario" }, correcta: "A" },
+  { texto: "¿Qué significa la sigla RPA?", opciones: { A: "Rapid Process Application", B: "Remote Process Automation", C: "Real-time Program Access", D: "Robotic Process Automation" }, correcta: "D" },
+  { texto: "¿La automatización elimina todos los errores posibles?", opciones: { A: "Sí, nunca falla", B: "Sí, usando IA", C: "No, un workflow también puede fallar", D: "No aplica a errores" }, correcta: "C" },
+  { texto: "¿Qué hay que hacer antes de automatizar un proceso mal diseñado?", opciones: { A: "Automatizarlo igual", B: "Entenderlo primero", C: "Nada, se corrige solo", D: "Contratar más gente" }, correcta: "B" },
+  { texto: "¿Qué tipo de decisiones puede tomar un robot RPA por sí solo?", opciones: { A: "Cualquier decisión compleja", B: "Ninguna decisión", C: "Solo decisiones financieras", D: "Decisiones simples basadas en condiciones definidas" }, correcta: "D" },
 ];
 
 // Espejo de "Interpretar Mensaje" (bot de jugadores)

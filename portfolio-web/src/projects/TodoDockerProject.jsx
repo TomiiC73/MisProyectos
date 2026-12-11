@@ -102,12 +102,10 @@ export default function TodoDockerProject({ links }) {
       name={"Aplicación de tareas dockerizada"}
       problem={"Una aplicación de tareas construida como cinco microservicios en contenedores, con imágenes mínimas, contenedores sin privilegios, secretos fuera del código y un proxy reverso como única puerta de entrada."}
       stack={["Docker", "Docker Compose", "Docker Secrets", "React", "Flask", "FastAPI", "MySQL", "Nginx", "Bash"]}
-      notes={["Sin demo local en esta web"]}
-      role={"Trabajo práctico de Desarrollo y Operaciones (DevOps)."}
       did={["Cinco servicios orquestados con Docker Compose: frontend, API, notificaciones, base de datos y proxy.", "Docker Secrets para las contraseñas de la base, la clave de Flask y las credenciales SMTP.", "Hardening: cap_drop, sistemas de archivos de solo lectura, healthchecks y red propia.", "Notificaciones por correo desde un servicio FastAPI independiente."]}
       links={links}
     >
-      <LayeredDiagram layers={layers} edges={edges} caption={"Basado en docker-compose.yml y nginx.conf del proyecto."} />
+      <LayeredDiagram layers={layers} edges={edges} />
     </ProjectShell>
   );
 }

@@ -68,7 +68,6 @@ export default function HackerBankFido2Project({ links }) {
       name="HackerBank con autenticación FIDO2"
       problem="Un banco ficticio usado como laboratorio de seguridad en el evento HackerTech de la UTN FRC. Reemplaza el segundo factor basado en reconocimiento facial por passkeys WebAuthn/FIDO2, sin procesar datos biométricos en la aplicación."
       stack={["Python", "Flask", "WebAuthn / FIDO2", "JavaScript", "SQLite", "Docker", "Azure", "Vercel"]}
-      role="Reemplazo del segundo factor de autenticación (MFA/2FA) por passkeys y empaquetado del entorno en Docker."
       did={[
         "Segundo factor con WebAuthn/FIDO2: challenge-response, validación de origen y clave pública en el servidor.",
         "La biometría se usa solo en el dispositivo del usuario para desbloquear la clave privada: la aplicación nunca la recibe.",
@@ -80,7 +79,6 @@ export default function HackerBankFido2Project({ links }) {
       <LayeredDiagram
         layers={layers}
         edges={edges}
-        caption="Generado a partir de las rutas de app.py, webauthn_auth.py, rate_limit.py, el esquema de db.py y vercel-proxy/vercel.json."
       />
     </ProjectShell>
   );

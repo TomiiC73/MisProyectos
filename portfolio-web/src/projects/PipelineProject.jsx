@@ -13,8 +13,6 @@ export default function PipelineProject({ links }) {
       name="Pipeline CI/CD y seguridad automatizada"
       problem="Una aplicación web con microservicios contenerizada (API, web, base de datos, notificaciones y Nginx) se despliega mediante un pipeline de integración y entrega continua en el que cada etapa agrega un control de seguridad."
       stack={["GitLab CI/CD", "Docker", "Docker Compose", "Docker Secrets", "Nginx", "detect-secrets", "Checkov", "Trivy", "Hadolint", "React", "Flask", "FastAPI"]}
-      notes={["Docker: no aplica (es configuración de pipeline, no una app)"]}
-      role="Diseño del pipeline de 8 etapas y configuración de Nginx como proxy reverso con HTTPS."
       did={[
         "Pipeline de 8 etapas: escaneo de secretos, linting, análisis de Dockerfiles e infraestructura, build, escaneo de imágenes, deploy y pruebas de producción.",
         "Escaneo de secretos con detect-secrets, análisis de Dockerfiles con Hadolint e infraestructura con Checkov, y escaneo de imágenes con Trivy.",
@@ -25,7 +23,6 @@ export default function PipelineProject({ links }) {
     >
       <StageFlow
         stages={pipeline.stages}
-        caption={`Generado desde ${pipeline.source}: ${pipeline.stageCount} etapas y ${pipeline.jobCount} jobs.`}
       />
     </ProjectShell>
   );

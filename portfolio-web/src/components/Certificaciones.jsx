@@ -21,19 +21,19 @@ export default function Certificaciones() {
         {certificaciones.map((c) => (
           <li key={c.nombre} className="border-b border-line lg:col-span-10 lg:col-start-2">
             <Reveal className="grid gap-x-8 gap-y-3 py-8 sm:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_1fr_auto] lg:items-center">
-              <time dateTime={c.fecha} className="font-mono text-[14px] tabular-nums text-fg/60">
+              <time dateTime={c.fecha} className="font-mono text-[14px] tabular-nums text-fg/70">
                 {mes.format(new Date(`${c.fecha}-01T00:00:00Z`))}
               </time>
               <div>
                 <h3 className="text-[1.35rem] font-bold leading-tight tracking-[-0.03em] text-fg">{c.nombre}</h3>
                 <p className="mt-1.5 text-[16px] text-fg/85">{c.emisor}</p>
-                <p className="mt-1 text-[15px] text-fg/60">
+                <p className="mt-1 text-[15px] text-fg/70">
                   {t(c.tipo)}
                   {c.horas && ` · ${t("{n} horas", { n: c.horas })}`}
                 </p>
-                {c.detalle && <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-fg/60">{t(c.detalle)}</p>}
+                {c.detalle && <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-fg/70">{t(c.detalle)}</p>}
                 {c.credencial && (
-                  <p className="mt-2 break-all font-mono text-[12.5px] text-fg/50">
+                  <p className="mt-2 break-all font-mono text-[12.5px] text-fg/70">
                     {t("ID de la credencial")}: {c.credencial}
                   </p>
                 )}

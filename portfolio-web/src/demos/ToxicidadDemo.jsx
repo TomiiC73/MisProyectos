@@ -22,7 +22,7 @@ export default function ToxicidadDemo() {
         <ul className="mt-5 space-y-4">
           {FILAS.map((f) => (
             <li key={f.id}>
-              <p className="flex justify-between text-[14px] text-fg"><span>{t(f.n)}</span><strong>{f[metric].toFixed(3)}</strong></p>
+              <p className="flex justify-between text-[16px] text-fg"><span>{t(f.n)}</span><strong>{f[metric].toFixed(3)}</strong></p>
               <div className="mt-1.5 h-3 rounded-sm bg-raised">
                 <div className="h-3 rounded-sm bg-ember-400 transition-[width] duration-700" style={{ width: `${f[metric] * 100}%` }} />
               </div>

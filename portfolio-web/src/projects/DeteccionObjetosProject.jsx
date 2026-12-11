@@ -107,11 +107,10 @@ export default function DeteccionObjetosProject({ links }) {
       name={"Detección y comprensión de objetos"}
       problem={"Un sistema que mira una imagen y la entiende: detecta y segmenta cada objeto, describe la escena en un formato estructurado y responde preguntas sobre ella en lenguaje natural."}
       stack={["Python", "PyTorch", "SAM 3", "SAM 2.1", "OWLv2", "Grounding DINO", "YOLOE", "Qwen3", "JSON Schema", "Kaggle"]}
-      role={"Trabajo práctico integrador de Inteligencia Artificial, con competencia en Kaggle."}
       did={["Detección open-vocabulary combinando SAM 3, OWLv2, Grounding DINO y YOLOE, con segmentación SAM 2.1.", "Cálculo de color, tamaño, posición y relaciones espaciales de cada objeto en un SceneJSON validado contra un esquema.", "Preguntas sobre la escena con un motor determinista o con Qwen3 como LLM local.", "Más de 35 experimentos documentados y validación cruzada para las decisiones."]}
       links={links}
     >
-      <StageFlow stages={stages} caption={"Basado en el pipeline descrito en el README del proyecto."} />
+      <StageFlow stages={stages} />
     </ProjectShell>
   );
 }

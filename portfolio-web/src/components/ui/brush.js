@@ -18,7 +18,7 @@ const ESTILOS = [
 ];
 
 // Lienzo de 120 x 40.
-export const PINCELADAS = ESTILOS.map(({ semilla, colores, giro, flecos }) => {
+const PINCELADAS = ESTILOS.map(({ semilla, colores, giro, flecos }) => {
   const r = azar(semilla);
   const filas = 9;
   const alto = (i) => 6 + (28 * i) / filas;
@@ -45,3 +45,14 @@ export const PINCELADAS = ESTILOS.map(({ semilla, colores, giro, flecos }) => {
   });
   return { cuerpo, vetas, brillos, colores, giro };
 });
+
+// Cada pincelada como imagen de fondo: así la puede llevar el resaltado que se desliza entre pestañas.
+// La dibuja la clase .pincelada (index.css).
+const ESTILOS_CSS = PINCELADAS.map(({ cuerpo, vetas, brillos, colores, giro }) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" preserveAspectRatio="none"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="0"><stop offset="0" stop-color="${colores[0]}"/><stop offset="1" stop-color="${colores[1]}"/></linearGradient></defs><path d="${cuerpo}" fill="url(#g)"/>${vetas
+    .map((v) => `<path d="M${v.x1} ${v.y}Q60 ${v.y + v.curva} ${v.x2} ${v.y}" fill="none" stroke="url(#g)" stroke-width="${v.ancho}" stroke-opacity="${v.opacidad}"/>`)
+    .join("")}${brillos.map((b) => `<path d="M${b.x1} ${b.y}H${b.x2}" stroke="#fff" stroke-width="${b.ancho}" stroke-opacity="${b.opacidad}"/>`).join("")}</svg>`;
+  return { "--pincelada": `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, "--giro": `${giro}deg` };
+});
+
+export const pincelada = (i) => ESTILOS_CSS[Math.max(i, 0) % ESTILOS_CSS.length];

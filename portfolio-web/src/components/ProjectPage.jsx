@@ -19,7 +19,7 @@ export default function ProjectPage({ id, config }) {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="wrap pt-24 sm:pt-28"
+      className="proyecto wrap pt-24 sm:pt-28"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a href="#/proyectos" className="label link-draw inline-flex items-center gap-2 pb-1 text-lagoon-400 hover:text-lagoon-300">
@@ -33,7 +33,7 @@ export default function ProjectPage({ id, config }) {
       <nav aria-label={t("Otros proyectos")} className="mt-4 grid border-t border-line sm:grid-cols-2">
         {prev ? (
           <a href={`#/proyecto/${prev.id}`} className="group border-b border-line py-7 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-3 sm:border-r sm:pr-6">
-            <span className="label text-fg/45">← {t("Anterior")}</span>
+            <span className="label text-fg/70">← {t("Anterior")}</span>
             <span className="display mt-2 block text-3xl text-fg transition-colors group-hover:text-ember-400 sm:text-4xl">{t(prev.short)}</span>
           </a>
         ) : (
@@ -41,12 +41,12 @@ export default function ProjectPage({ id, config }) {
         )}
         {next ? (
           <a href={`#/proyecto/${next.id}`} className="group border-b border-line py-7 text-left transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-3 sm:pl-6 sm:text-right sm:hover:pl-6 sm:hover:pr-3">
-            <span className="label text-fg/45">{t("Siguiente")} →</span>
+            <span className="label text-fg/70">{t("Siguiente")} →</span>
             <span className="display mt-2 block text-3xl text-fg transition-colors group-hover:text-ember-400 sm:text-4xl">{t(next.short)}</span>
           </a>
         ) : (
           <a href="#proyectos" className="group border-b border-line py-7 sm:pl-6 sm:text-right">
-            <span className="label text-fg/45">{t("Volver")} →</span>
+            <span className="label text-fg/70">{t("Volver")} →</span>
             <span className="display mt-2 block text-3xl text-fg transition-colors group-hover:text-ember-400 sm:text-4xl">{t("Todos los proyectos")}</span>
           </a>
         )}

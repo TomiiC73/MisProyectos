@@ -77,7 +77,6 @@ export default function AgenciasProject({ links }) {
       name="Sistema de Gestión de Agencia de Autos"
       problem="Una agencia presta vehículos a interesados para pruebas de manejo. El sistema registra cada prueba, recibe la posición del vehículo mientras circula, detecta cuando sale del radio permitido o entra a una zona restringida y avisa al empleado a cargo. Además genera reportes de incidentes y kilómetros recorridos."
       stack={["Java 17", "Spring Boot", "Spring Cloud Gateway", "Spring Security", "OAuth2 / JWT", "Keycloak", "JPA / Hibernate", "SQLite", "Maven", "Postman", "Docker"]}
-      role="Desarrollo del backend como trabajo práctico de la materia: gateway, microservicios, seguridad y persistencia."
       did={[
         "API Gateway que enruta las peticiones hacia los microservicios de Pruebas y Notificaciones.",
         "Microservicio de Pruebas: alta y finalización de pruebas, seguimiento de posiciones y reportes (incidentes, por empleado, kilómetros y detalle por vehículo).",
@@ -86,11 +85,11 @@ export default function AgenciasProject({ links }) {
         "Colección de Postman con todos los endpoints.",
       ]}
       links={links}
+      demoTitle="¿Qué hace cada endpoint?"
     >
       <LayeredDiagram
         layers={layers}
         edges={edges}
-        caption="Generado a partir de GWConfig, los ResourceServerConfig, los servicios que llaman a otros servicios y los application.properties del proyecto."
       />
     </ProjectShell>
   );

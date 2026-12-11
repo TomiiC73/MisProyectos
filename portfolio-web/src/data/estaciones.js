@@ -91,31 +91,14 @@ const casos = {
   doctacar: {
     fuente: { texto: "8 decisiones de arquitectura (ADR)", url: GH + "DoctaCar/documentacion/5-decisiones" },
     decisiones: [
-      { tema: "Base de datos", elegi: "SQLite", descarte: [
-        { nombre: "PostgreSQL", motivo: "suma un servidor más y no hace falta lo que ofrece de más" },
-        { nombre: "MongoDB", motivo: "los datos son relacionales y habría que cuidar la integridad a mano" },
-      ] },
-      { tema: "Eventos", elegi: "RabbitMQ", descarte: [
-        { nombre: "Kafka", motivo: "está pensado para volúmenes mucho mayores y no trae consola web" },
-        { nombre: "Amazon SQS", motivo: "necesita una cuenta de AWS" },
-      ] },
-      { tema: "Autorización", elegi: "Auth0", descarte: [
-        { nombre: "Keycloak propio", motivo: "agrega un contenedor y obliga a mantener realm, clientes y scopes" },
-        { nombre: "Tokens emitidos por la API", motivo: "la API debe validar tokens, no emitirlos" },
-      ] },
-      { tema: "Estilo de API", elegi: "REST con OpenAPI", descarte: [
-        { nombre: "gRPC", motivo: "rinde más, pero a este volumen no se nota y exigía un proxy para el navegador" },
-      ] },
-      { tema: "Observabilidad", elegi: "Prometheus, Grafana y Jaeger", descarte: [
-        { nombre: "Stack ELK", motivo: "pesado para una máquina de desarrollo" },
-        { nombre: "Solo logs", motivo: "no da percentiles de latencia ni el recorrido entre servicios" },
-      ] },
+      { tema: "Base de datos", elegi: "SQLite" },
+      { tema: "Eventos", elegi: "RabbitMQ" },
+      { tema: "Autorización", elegi: "Auth0" },
+      { tema: "Estilo de API", elegi: "REST con OpenAPI" },
+      { tema: "Observabilidad", elegi: "Prometheus, Grafana y Jaeger" },
     ],
     obstaculo: "La prueba de carga mostró errores 500 («database is locked») al escribir. Se resolvió con BEGIN IMMEDIATE y el modo WAL de SQLite.",
-    limites: [
-      "SQLite acepta un solo escritor a la vez: sirve a esta escala, no para muchos servidores escribiendo.",
-      "Si RabbitMQ está caído al publicar, el evento se pierde y queda en el log.",
-    ],
+    limites: [],
   },
   "deteccion-objetos": {
     fuente: { texto: "Bitácora de experimentos", url: GH + "IA%20-%20Modelo%20para%20detectar%20objetos%20en%20imagenes/EXPERIMENTOS.md" },
@@ -191,7 +174,6 @@ export const proyectos = orden.map((id) => {
     // Sin repo público no se muestra enlace (el banco vulnerable nunca se enlaza).
     repo: b.repo,
     docker: !!m.docker,
-    sinDemoPublica: (b.notes ?? []).some((n) => /sin demo/i.test(n)),
     caso: c && {
       ...c,
       // Texto propio de Tomás (src/data/enTusPalabras.js): si está vacío, no se muestra.

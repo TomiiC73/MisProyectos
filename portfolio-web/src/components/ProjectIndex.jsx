@@ -49,7 +49,7 @@ export default function ProjectIndex() {
                 <span className="label hidden text-fg/70 sm:block">{p.tag}</span>
                 <span
                   aria-hidden="true"
-                  className="label text-fg/40 transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-ember-400"
+                  className="label text-fg/70 transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-ember-400"
                 >
                   →
                 </span>

@@ -285,3 +285,17 @@ test('todos_completaron es true recién cuando el último jugador termina, y arm
   assert.match(tabla.mensaje_telegram, new RegExp('🥇 Ana - ' + PREGUNTAS.length + '/' + PREGUNTAS.length));
   assert.equal(tabla.chat_id_admin, 999);
 });
+
+// El workflow no importa logica/trivia.js: cada nodo Code lleva su propia copia de
+// las preguntas. Este test avisa si alguna deja de coincidir.
+test('las preguntas son las mismas que usa cada nodo del workflow', () => {
+  const workflow = require('../trivia_telegram.json');
+  const copias = workflow.nodes
+    .map((n) => [n.name, n.parameters.jsCode?.match(/const PREGUNTAS = (\[[\s\S]*?\n\]);/)])
+    .filter(([, copia]) => copia);
+
+  assert.equal(copias.length, 3, 'nodos con la lista de preguntas');
+  for (const [nodo, [, lista]] of copias) {
+    assert.deepEqual(new Function(`return ${lista};`)(), PREGUNTAS, `el nodo "${nodo}" no coincide`);
+  }
+});

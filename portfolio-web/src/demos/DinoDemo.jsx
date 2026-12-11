@@ -100,7 +100,7 @@ export default function DinoDemo() {
       </div>
       <dl className="mt-5 grid gap-4 border-t border-line pt-4 sm:grid-cols-4" aria-live="polite">
         {[["Episodios", agente.episodios], ["ε (exploración)", agente.eps.toFixed(3)], ["Promedio esquivado", media === null ? "—" : `${media.toFixed(1)} / ${TOPE}`], ["Partida actual", s.esquivados]].map(([k, v]) => (
-          <div key={k}><dt className="label text-fg/50">{t(k)}</dt><dd className="mt-1 text-2xl font-bold text-fg">{v}</dd></div>
+          <div key={k}><dt className="label text-fg/70">{t(k)}</dt><dd className="mt-1 text-2xl font-bold text-fg">{v}</dd></div>
         ))}
       </dl>
       <Note>El agente se entrena en tu navegador: port a JavaScript del entorno y del Q-Learning de dino.py.</Note>

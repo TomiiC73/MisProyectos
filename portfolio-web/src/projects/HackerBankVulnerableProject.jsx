@@ -58,8 +58,6 @@ export default function HackerBankVulnerableProject({ links }) {
       name="HackerBank vulnerable: entorno de pentesting"
       problem="Un home banking ficticio con vulnerabilidades implementadas a propósito, pensado como un desafío tipo CTF: el participante tiene que encontrar y explotar fallas reales y seguir pistas escondidas en un sistema de archivos simulado."
       stack={["Python", "Flask", "OAuth2", "JWT", "SQLite", "Bootstrap", "JavaScript", "Docker"]}
-      notes={["Sin demo pública: vulnerable a propósito"]}
-      role="Implementación de las vulnerabilidades controladas y empaquetado del entorno en Docker para desplegarlo de forma reproducible."
       did={[
         "Vulnerabilidades controladas: ejecución remota de comandos (RCE), fallas de lógica en OAuth2 (CSRF por falta de validación de state, client secret expuesto) y evasión de controles en JWT.",
         "Proveedor de identidad falso (FakeGoogle) para mostrar cómo una implementación incorrecta de OAuth2 permite secuestrar cuentas.",
@@ -71,7 +69,6 @@ export default function HackerBankVulnerableProject({ links }) {
       <LayeredDiagram
         layers={layers}
         edges={edges}
-        caption="Generado a partir de las rutas de app_banco.py y app_enunciados.py y de la estructura del proyecto. Solo describe la arquitectura: no incluye pasos de explotación."
       />
     </ProjectShell>
   );
