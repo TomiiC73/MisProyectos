@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Aplicación dockerizada" width="100%"/>
+
 # 🐳 Aplicación de Microservicios Dockerizada
 
 **Aplicación de tareas con cinco servicios contenerizados y gestión segura de secretos**

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: n8n aeropuertos" width="100%"/>
+
 # 🛫 Protocolo de Cierre de Rampa en Aeropuertos
 
 **Automatización con n8n que decide cerrar la rampa ante tormentas y avisa a cada área**

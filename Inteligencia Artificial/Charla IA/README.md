@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Prompt injection" width="100%"/>
+
 # 🎤 Laboratorio de Prompt Injection
 
 **Cómo un CV o un correo pueden manipular a una IA que toma decisiones**

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Pipeline CI/CD" width="100%"/>
+
 # 🛡️ Pipeline CI/CD con Seguridad Automatizada
 
 **Integración y despliegue continuo en GitLab con controles de seguridad en cada etapa**

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Agencia de autos" width="100%"/>
+
 # 🚙 Agencias
 
 **Gestión de pruebas de manejo con microservicios**

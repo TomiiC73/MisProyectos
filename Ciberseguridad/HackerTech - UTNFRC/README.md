@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: HackerBank FIDO2" width="100%"/>
+
 # 🏦 HackerBank
 
 **Banco ficticio con autenticación multifactor real usando passkeys FIDO2/WebAuthn**

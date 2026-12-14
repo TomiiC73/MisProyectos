@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: doctaCar" width="100%"/>
+
 # 🚗 doctaCar
 
 **Sistema de alquiler de vehículos urbanos con reservas sin superposición**

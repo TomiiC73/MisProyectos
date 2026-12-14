@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Medición de monedas" width="100%"/>
+
 # 🪙 Inspección Metrológica de Monedas con Visión Artificial
 
 **Contar y medir monedas en una foto con un pipeline clásico de procesamiento de imágenes**

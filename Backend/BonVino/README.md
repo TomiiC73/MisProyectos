@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Ranking de vinos" width="100%"/>
+
 # 🍷 BonVino
 
 **Ranking de vinos a partir de reseñas de sommeliers**

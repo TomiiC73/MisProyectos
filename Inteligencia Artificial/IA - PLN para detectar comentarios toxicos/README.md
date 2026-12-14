@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Detección de toxicidad" width="100%"/>
+
 # 💬 Detección de Toxicidad en Redes Sociales
 
 **PLN clásico frente a Transformers: TF-IDF y embeddings SBERT para clasificar comentarios ofensivos en español**

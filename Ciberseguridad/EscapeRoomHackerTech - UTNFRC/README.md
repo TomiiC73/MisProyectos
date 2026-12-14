@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Escape Room" width="100%"/>
+
 # 💣 Escape Room HackerTech
 
 **Desafío de ciberseguridad: romper un reconocimiento facial inseguro para desactivar la bomba**

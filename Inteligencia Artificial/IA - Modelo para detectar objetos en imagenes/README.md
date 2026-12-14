@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Detección de objetos" width="100%"/>
+
 # 👁️ Detección y Comprensión de Objetos en Imágenes
 
 **Pipeline de visión por computadora que convierte una imagen en una escena estructurada y responde preguntas sobre ella**

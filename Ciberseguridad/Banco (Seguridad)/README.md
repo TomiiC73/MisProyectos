@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: HackerBank vulnerable" width="100%"/>
+
 # 🕵️ Banco Vulnerable para Práctica de Pentesting
 
 **Home banking con vulnerabilidades intencionales para practicar hacking ético**

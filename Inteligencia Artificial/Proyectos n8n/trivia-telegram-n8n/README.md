@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: n8n trivia" width="100%"/>
+
 # 🎮 Trivia en Vivo por Telegram
 
 **Juego de preguntas para charlas, orquestado con n8n y dos bots de Telegram**

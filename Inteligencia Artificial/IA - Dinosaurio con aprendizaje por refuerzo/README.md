@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="portada.jpg" alt="Ilustración del proyecto: Agente con aprendizaje por refuerzo" width="100%"/>
+
 # 🦖 Dinosaurio de Chrome con Aprendizaje por Refuerzo
 
 **Un agente que aprende solo a esquivar cactus y pájaros**
