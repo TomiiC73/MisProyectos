@@ -7,7 +7,7 @@ bouncy.register();
 const BouncyLoader = ({ 
   size = "45", 
   speed = "1.75", 
-  color = "#667eea",
+  color = "#00838f",
   className = ""
 }) => {
   return (

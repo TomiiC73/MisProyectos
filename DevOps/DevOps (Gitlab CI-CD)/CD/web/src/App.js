@@ -125,21 +125,24 @@ function App() {
         </header>
 
         {/* Navegación por pestañas */}
-        <nav className="tab-navigation">
+        <nav className="tab-navigation" aria-label="Secciones">
           <button 
-            className={`tab-btn ${activeTab === 'todos' ? 'primary' : 'outline'}`}
+            className={`tab-btn ${activeTab === 'todos' ? 'active' : ''}`}
+            aria-current={activeTab === 'todos' ? 'true' : undefined}
             onClick={() => setActiveTab('todos')}
           >
             Lista de Tareas
           </button>
           <button 
-            className={`tab-btn ${activeTab === 'docker' ? 'primary' : 'outline'}`}
+            className={`tab-btn ${activeTab === 'docker' ? 'active' : ''}`}
+            aria-current={activeTab === 'docker' ? 'true' : undefined}
             onClick={() => setActiveTab('docker')}
           >
             Arquitectura Docker
           </button>
           <button 
-            className={`tab-btn ${activeTab === 'notifications' ? 'primary' : 'outline'}`}
+            className={`tab-btn ${activeTab === 'notifications' ? 'active' : ''}`}
+            aria-current={activeTab === 'notifications' ? 'true' : undefined}
             onClick={() => setActiveTab('notifications')}
           >
             Notificaciones
@@ -151,7 +154,7 @@ function App() {
           {activeTab === 'todos' && (
             <div className="tab-content">
               {error && (
-                <div className="error-message">
+                <div className="error-message" role="alert">
                   <span>⚠ {error}</span>
                   <button onClick={loadTodos} className="retry-btn">Reintentar</button>
                 </div>
@@ -164,15 +167,16 @@ function App() {
                 value={newTodo}
                 onChange={(e) => setNewTodo(e.target.value)}
                 placeholder="Agregar nueva tarea..."
+                aria-label="Nueva tarea"
                 className="todo-input"
                 disabled={loading}
               />
               <button 
                 type="submit" 
-                className="btn primary"
+                className="add-btn"
                 disabled={loading || !newTodo.trim()}
               >
-                ✨ Agregar Tarea
+                Agregar tarea
               </button>
             </form>
           </div>
@@ -183,13 +187,13 @@ function App() {
                 <BouncyLoader 
                   size="50" 
                   speed="1.75" 
-                  color="#667eea" 
+                  color="#00838f" 
                 />
                 <p className="loading-text">Cargando tareas...</p>
               </div>
             ) : todos.length === 0 ? (
               <div className="empty-state">
-                <h3>No hay tareas aún</h3>
+                <h2>No hay tareas aún</h2>
                 <p>Agrega tu primera tarea arriba para comenzar.</p>
               </div>
             ) : (
@@ -205,6 +209,7 @@ function App() {
                         checked={todo.completed}
                         onChange={() => toggleTodo(todo.id)}
                         className="todo-checkbox"
+                        aria-label={`Marcar como completada: ${todo.title}`}
                       />
                       <span className="todo-text">{todo.title}</span>
                       {todo.created_at && (
@@ -217,8 +222,9 @@ function App() {
                       onClick={() => deleteTodo(todo.id)}
                       className="delete-btn"
                       title="Eliminar tarea"
+                      aria-label={`Eliminar tarea: ${todo.title}`}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <polyline points="3,6 5,6 21,6"></polyline>
                         <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
                         <line x1="10" y1="11" x2="10" y2="17"></line>

@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import './NotificationCenter.css';
-import BouncyLoader from './BouncyLoader';
-import './BouncyLoader.css';
 
 const NotificationCenter = ({ todos }) => {
   const [recipient, setRecipient] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [aviso, setAviso] = useState(null); // { tipo: 'ok' | 'error', texto }
 
   const generateTaskReport = () => {
     const completedTasks = todos.filter(todo => todo.completed);
@@ -202,23 +201,18 @@ const NotificationCenter = ({ todos }) => {
     `;
   };
 
-  const handleSendTaskReport = async () => {
-    if (!recipient.trim()) {
-      alert('Por favor ingresa un email válido');
-      return;
-    }
+  const handleSendTaskReport = async (event) => {
+    event.preventDefault();
+    const correo = recipient.trim();
 
-    // Validación básica de email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(recipient.trim())) {
-      alert('Por favor ingresa un email válido');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+      setAviso({ tipo: 'error', texto: 'Ingresá un correo válido, por ejemplo nombre@correo.com.' });
       return;
     }
 
     setIsLoading(true);
+    setAviso(null);
     try {
-      const taskReport = generateTaskReport();
-      
       const response = await fetch('/notifications/send', {
         method: 'POST',
         headers: {
@@ -226,51 +220,29 @@ const NotificationCenter = ({ todos }) => {
         },
         body: JSON.stringify({
           type: 'email',
-          recipient: recipient.trim(),
-          message: taskReport,
+          recipient: correo,
+          message: generateTaskReport(),
           title: 'Reporte de Tareas - TODO App',
           isHtml: true
         }),
       });
 
-      // Verificar si la respuesta es JSON válida
-      let result;
-      const contentType = response.headers.get('content-type');
-      
-      if (contentType && contentType.includes('application/json')) {
-        try {
-          result = await response.json();
-        } catch (jsonError) {
-          throw new Error('Respuesta del servidor no es JSON válido');
-        }
-      } else {
-        // Si no es JSON, obtener el texto de la respuesta
-        const text = await response.text();
-        console.log('Respuesta del servidor:', text);
-        
-        if (response.ok) {
-          alert('¡Reporte de tareas enviado exitosamente por email!');
-          setRecipient('');
-          return;
-        } else {
-          throw new Error(`Error del servidor: ${response.status} - ${text}`);
-        }
+      if (response.ok) {
+        setAviso({ tipo: 'ok', texto: `Reporte enviado a ${correo}.` });
+        setRecipient('');
+        return;
       }
 
-      if (response.ok) {
-        alert('¡Reporte de tareas enviado exitosamente por email! 📧');
-        setRecipient('');
-      } else {
-        const errorText = result?.detail || result?.message || `Error del servidor: ${response.status}`;
-        alert(`❌ Error enviando email: ${errorText}`);
-      }
+      // El detalle solo viene cuando responde el servicio; si falla el proxy llega HTML
+      const result = await response.json().catch(() => null);
+      const detalle = result?.detail || result?.message;
+      setAviso({
+        tipo: 'error',
+        texto: `No se pudo enviar el reporte: ${typeof detalle === 'string' ? detalle : `error ${response.status} del servidor`}.`
+      });
     } catch (error) {
-      console.error('Error completo:', error);
-      if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
-        alert('❌ Error de conexión: No se puede conectar al servicio de notificaciones. Verifica que todos los servicios estén ejecutándose.');
-      } else {
-        alert(`❌ Error: ${error.message}`);
-      }
+      console.error('Error al enviar el reporte:', error);
+      setAviso({ tipo: 'error', texto: 'No se pudo conectar con el servicio de notificaciones. Verificá que esté en ejecución.' });
     } finally {
       setIsLoading(false);
     }
@@ -279,13 +251,13 @@ const NotificationCenter = ({ todos }) => {
   return (
     <div className="notification-panel-static">
       <div className="panel-header">
-        <h3>Centro de Notificaciones</h3>
-        <p style={{margin: 0, fontSize: '0.9rem', opacity: 0.9}}>Gestiona las notificaciones de tus tareas</p>
+        <h2>Centro de Notificaciones</h2>
+        <p style={{margin: 0, fontSize: '0.9rem'}}>Gestiona las notificaciones de tus tareas</p>
       </div>
 
-        <div className="notification-content">
+        <form className="notification-content" onSubmit={handleSendTaskReport} noValidate>
           <div className="info-section">
-            <h4>Reporte de Tareas por Correo Electrónico</h4>
+            <h3>Reporte de Tareas por Correo Electrónico</h3>
             <p>Envía un resumen completo de tus tareas completadas y pendientes a cualquier dirección de correo electrónico. El reporte incluye estadísticas detalladas y el progreso de tus tareas.</p>
           </div>
 
@@ -299,11 +271,13 @@ const NotificationCenter = ({ todos }) => {
               placeholder="ejemplo@correo.com"
               className="form-input"
               disabled={isLoading}
+              aria-invalid={aviso?.tipo === 'error' && !isLoading ? 'true' : undefined}
+              aria-describedby="aviso-reporte"
             />
           </div>
 
           <div className="preview-section">
-            <h5>Vista previa del reporte:</h5>
+            <h3>Vista previa del reporte:</h3>
             <div className="report-preview">
               {todos ? (
                 <>
@@ -319,21 +293,14 @@ const NotificationCenter = ({ todos }) => {
             </div>
           </div>
 
-          <button
-            onClick={handleSendTaskReport}
-            disabled={isLoading}
-            className="send-btn"
-          >
-            {isLoading ? (
-              <div className="loading-with-bouncy">
-                <BouncyLoader size={16} color="#ffffff" speed={1.2} />
-                <span>Enviando reporte...</span>
-              </div>
-            ) : (
-              'Enviar Reporte por Correo Electrónico'
-            )}
+          <button type="submit" disabled={isLoading} className="send-btn">
+            {isLoading ? 'Enviando reporte…' : 'Enviar reporte por correo'}
           </button>
-        </div>
+
+          <div id="aviso-reporte" aria-live="polite">
+            {aviso && <p className={`aviso aviso-${aviso.tipo}`}>{aviso.texto}</p>}
+          </div>
+        </form>
     </div>
   );
 };

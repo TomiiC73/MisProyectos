@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Tareas",
+  "name": "Lista de Tareas",
   "icons": [
     {
       "src": "image.png",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#00838f",
   "background_color": "#ffffff"
 }
