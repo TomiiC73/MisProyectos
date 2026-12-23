@@ -1,12 +1,13 @@
 "use strict";
-// Modo demostración: SOLO del lado del navegador. Cuando el backend rechaza el token
-// (401/403), se responde con datos ficticios en memoria para recorrer la aplicación.
+// Modo demostración: SOLO del lado del navegador. Con el botón "Ver demo", o cuando el
+// backend rechaza el token (401/403), se responde con datos ficticios en memoria para recorrer la aplicación.
 // No autentica a nadie ni modifica la base: el backend sigue validando como siempre.
 const demo = (() => {
   let siguiente = 4;
   const nombres = { 1: ["Ana", "Ejemplo"], 2: ["Bruno", "Muestra"], 3: ["Carla", "Prueba"] };
   const persona = (id) => nombres[id] || ["Interesado", "#" + id];
-  const ahora = () => new Date().toISOString().slice(0, 19);
+  // Hora local, como la manda el backend (toISOString da UTC)
+  const ahora = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19); };
   const pruebas = [
     { id: 1, vehiculoId: 1, patente: "DEMO001", interesadoId: 1, empleado: ["Empleado", "Demo"], inicio: "2026-01-15T10:00:00", fin: "2026-01-15T10:40:00", comentarios: "Sin observaciones." },
     { id: 2, vehiculoId: 2, patente: "DEMO002", interesadoId: 2, empleado: ["Empleado", "Demo"], inicio: "2026-01-16T11:30:00", fin: null, comentarios: null },

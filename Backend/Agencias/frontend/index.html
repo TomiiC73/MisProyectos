@@ -22,10 +22,11 @@
       <p class="hint">
         Listar y crear pruebas exige el rol EMPLEADO y los reportes el rol ADMIN, con un JWT emitido por Keycloak.
         Con un token válido ves los datos reales; se guarda solo en esta pestaña.
-        Para recorrer la demo, escribí cualquier texto: el backend lo rechaza y la pantalla usa datos ficticios.
+        Sin token podés recorrer toda la pantalla con la demo.
       </p>
+      <button type="button" id="ver-demo" class="demo" aria-pressed="false">Ver demo con datos ficticios</button>
       <label for="token">Bearer token (opcional)</label>
-      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="eyJ… o cualquier texto para la demo" />
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="eyJ…" />
       <p class="empty" id="aviso-demo" role="status" hidden></p>
     </section>
 
@@ -49,7 +50,7 @@
           <input id="empleadoId" type="number" min="1" required />
           <button type="submit">Crear prueba</button>
         </form>
-        <pre class="out" id="o-crear" hidden></pre>
+        <p class="out" id="o-crear" role="status" hidden></p>
       </section>
 
       <section class="card" aria-labelledby="t-fin">
@@ -61,15 +62,15 @@
           <textarea id="comentarios" rows="3" required></textarea>
           <button type="submit">Finalizar</button>
         </form>
-        <pre class="out" id="o-fin" hidden></pre>
+        <p class="out" id="o-fin" role="status" hidden></p>
       </section>
     </div>
 
     <section class="card" aria-labelledby="t-rep">
       <h2 id="t-rep">Reportes <small>(rol ADMIN)</small></h2>
       <div class="chips" role="group" aria-label="Reporte">
-        <button type="button" data-rep="incidentes" class="chip on">Incidentes</button>
-        <button type="button" data-rep="detalle" class="chip">Detalle de un vehículo</button>
+        <button type="button" data-rep="incidentes" class="chip on" aria-pressed="true">Incidentes</button>
+        <button type="button" data-rep="detalle" class="chip" aria-pressed="false">Detalle de un vehículo</button>
       </div>
       <form id="f-rep">
         <div id="rep-extra" hidden>
@@ -78,7 +79,7 @@
         </div>
         <button type="submit">Consultar</button>
       </form>
-      <pre class="out" id="o-rep" hidden></pre>
+      <div id="o-rep" role="status" hidden></div>
     </section>
   </main>
 
