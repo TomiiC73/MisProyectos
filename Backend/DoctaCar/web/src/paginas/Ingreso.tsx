@@ -80,8 +80,14 @@ export function Ingreso() {
       <div className="acceso-panel">
         <section className="acceso-tarjeta">
           <h2>{vista === "ingresar" ? "Bienvenido" : "Crear cuenta"}</h2>
-          <p className="texto-suave">
-            {vista === "ingresar" ? "Iniciá sesión para reservar y administrar la flota." : "Registrate para reservar en minutos."}
+          <p className={vista === "ingresar" ? "texto-suave" : undefined}>
+            {vista === "ingresar" ? (
+              "Iniciá sesión para reservar y administrar la flota."
+            ) : (
+              <>
+                Es una demo: <strong>no uses datos reales</strong>, tampoco tu DNI.
+              </>
+            )}
           </p>
           <div className="acceso-pestanas" role="tablist">
             <button type="button" role="tab" aria-selected={vista === "ingresar"} onClick={() => elegir("ingresar")}>
