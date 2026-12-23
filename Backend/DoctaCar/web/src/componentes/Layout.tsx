@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useSesion } from "../auth/Sesion";
 import { Fondo3D } from "../ilustraciones/Fondo3D";
@@ -12,9 +13,20 @@ const SECCIONES = [
   { a: "/disponibilidad", texto: "Disponibilidad", operador: true },
 ];
 
+const OTROS_TITULOS: Record<string, string> = { "/ingresar": "Ingresar", "/sesion": "Mi cuenta" };
+
+function tituloDe(ruta: string) {
+  if (ruta === "/") return "doctaCar · Alquiler de autos en Córdoba";
+  const seccion = SECCIONES.find((s) => ruta === s.a || (s.a === "/contratos" && ruta.startsWith("/contratos/")));
+  return `${seccion?.texto ?? OTROS_TITULOS[ruta] ?? "Página no encontrada"} · doctaCar`;
+}
+
 export function Layout() {
   const sesion = useSesion();
   const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = tituloDe(pathname);
+  }, [pathname]);
   const secciones = SECCIONES.filter(
     (s) => (!s.sesion || sesion.modo) && (!s.operador || sesion.esOperador),
   );

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import { useSesion } from "./auth/Sesion";
 import { Layout } from "./componentes/Layout";
 import { ContratoPagina } from "./paginas/ContratoPagina";
@@ -18,6 +18,18 @@ function ConSesion({ children, operador }: { children: ReactNode; operador?: boo
   return !operador || esOperador ? <>{children}</> : <Navigate to="/" replace />;
 }
 
+function NoEncontrada() {
+  return (
+    <div className="vacio">
+      <h1>No encontramos esta página</h1>
+      <p>La dirección no existe o cambió de lugar.</p>
+      <Link to="/" className="boton boton-primario">
+        Volver al inicio
+      </Link>
+    </div>
+  );
+}
+
 export function App() {
   return (
     <Routes>
@@ -31,7 +43,7 @@ export function App() {
         <Route path="disponibilidad" element={<ConSesion operador><Disponibilidad /></ConSesion>} />
         <Route path="sesion" element={<ConSesion><SesionPagina /></ConSesion>} />
         <Route path="flota" element={<Navigate to="/disponibilidad" replace />} />
-        <Route path="*" element={<p>No existe esta página.</p>} />
+        <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>
   );
