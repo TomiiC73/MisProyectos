@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 import axios from "axios";
 
-const API = "http://localhost:8084";
+// Vacía = misma dirección que la web (así se publica en Despliegue/)
+const API = process.env.REACT_APP_API_URL ?? "http://localhost:8084";
 
 const TIPOS_DE_RESEÑA = { premium: "Premium", normal: "Normal", amigo: "Amigos" };
 

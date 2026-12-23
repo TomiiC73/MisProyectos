@@ -1,0 +1,209 @@
+# Demos públicas del portafolio en una VM. Uso y requisitos: README.md
+# Solo Caddy publica puertos. Cada proyecto tiene su propia red: no se ven entre sí.
+name: demos
+
+x-comun: &comun
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-doctacar-env: &doctacar-env
+  DATABASE_PATH: /data/alquiler.db
+  # Sin un tenant propio se usa un dominio que no existe: ningún token externo es válido.
+  AUTH0_DOMAIN: ${AUTH0_DOMAIN:-auth0.invalid}
+  AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-https://api.alquiler-vehiculos.utn}
+  API_KEY: ${DOCTACAR_API_KEY:?Falta. Ejecutar instalar.sh}
+  RABBITMQ_HOST: broker
+  RABBITMQ_USER: doctacar
+  RABBITMQ_PASSWORD: ${DOCTACAR_RABBITMQ_PASSWORD:?Falta. Ejecutar instalar.sh}
+
+services:
+  # Única entrada: HTTPS automático y una dirección por proyecto.
+  caddy:
+    <<: *comun
+    image: caddy:2-alpine
+    environment:
+      DOMINIO: ${DOMINIO:?Falta. Ejecutar instalar.sh}
+      PORTAFOLIO: ${PORTAFOLIO:-https://tomas.carrio.workers.dev}
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:80:80"
+      - "${BIND_ADDRESS:-0.0.0.0}:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../Backend/Agencias/frontend:/srv/agencias:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [bonvino, hackerbank, doctacar]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  # --- BonVino ---------------------------------------------------------------
+  bonvino-api:
+    <<: *comun
+    build:
+      context: ../Backend/BonVino/Backend
+      dockerfile: ../docker/backend.Dockerfile
+      additional_contexts:
+        local: ../Backend/BonVino/docker
+    volumes:
+      - ../Backend/BonVino/vinos.db:/seed/vinos.db:ro
+    networks: [bonvino]
+    read_only: true
+    tmpfs:
+      - /tmp:exec,mode=1777
+      # Copia de la base de ejemplo: se descarta al reiniciar.
+      - /data:uid=10001,mode=0755
+    cap_drop: [ALL]
+    mem_limit: 512m
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8084/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  bonvino-web:
+    <<: *comun
+    build:
+      context: ../Backend/BonVino/Frontend
+      dockerfile: ../docker/frontend.Dockerfile
+      args:
+        REACT_APP_API_URL: ""
+    volumes:
+      - ./bonvino.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [bonvino]
+    depends_on:
+      bonvino-api: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  # --- HackerBank ------------------------------------------------------------
+  # seed.py recrea la base en cada arranque. La clave de sesión no se fija a propósito:
+  # al cambiar junto con la base, una sesión vieja no puede caer en una cuenta nueva.
+  # Un solo proceso: los topes de intentos viven en memoria.
+  hackerbank:
+    <<: *comun
+    build:
+      context: ../Ciberseguridad/HackerTech - UTNFRC/banco_app
+    command: ["sh", "-c", "python seed.py && exec gunicorn --preload --workers 1 --threads 8 --bind 0.0.0.0:5000 app:app"]
+    environment:
+      HACKERBANK_COOKIE_SECURE: "1"
+      HACKERBANK_TRUST_PROXY: "1"
+    networks: [hackerbank]
+    cap_drop: [ALL]
+    mem_limit: 256m
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/login')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # --- doctaCar --------------------------------------------------------------
+  # Sin Grafana, Prometheus, Jaeger, Swagger ni visor de la base.
+  doctacar-api:
+    <<: *comun
+    build: ../Backend/DoctaCar/api
+    image: demos-doctacar-api
+    environment:
+      <<: *doctacar-env
+      SEED: "true"
+      AUTH_JWT_SECRET: ${DOCTACAR_JWT_SECRET:?Falta. Ejecutar instalar.sh}
+      COOKIE_SEGURA: "true"
+      PANEL_URL: https://doctacar.${DOMINIO}
+      CORS_ORIGINS: https://doctacar.${DOMINIO}
+      AUTH0_SPA_CLIENT_ID: ${AUTH0_SPA_CLIENT_ID:-}
+      OPERADOR_EMAIL: ${DOCTACAR_OPERADOR_EMAIL:-}
+      OPERADOR_PASSWORD: ${DOCTACAR_OPERADOR_PASSWORD:-}
+    volumes:
+      - doctacar-db:/data
+    networks:
+      doctacar:
+        aliases: [api]
+    depends_on:
+      doctacar-broker: { condition: service_healthy }
+    cap_drop: [ALL]
+    mem_limit: 384m
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 30s
+
+  doctacar-worker:
+    <<: *comun
+    image: demos-doctacar-api
+    pull_policy: never
+    entrypoint: ["python", "-m", "src.consumers"]
+    environment:
+      <<: *doctacar-env
+    volumes:
+      - doctacar-db:/data
+    networks: [doctacar]
+    depends_on:
+      doctacar-api: { condition: service_healthy }
+    cap_drop: [ALL]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/metrics')"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  doctacar-web:
+    <<: *comun
+    build: ../Backend/DoctaCar/web
+    volumes:
+      - ./ip-real.nginx.conf:/etc/nginx/conf.d/ip-real.conf:ro
+    networks: [doctacar]
+    depends_on:
+      doctacar-api: { condition: service_healthy }
+    mem_limit: 64m
+
+  doctacar-broker:
+    <<: *comun
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: doctacar
+      RABBITMQ_DEFAULT_PASS: ${DOCTACAR_RABBITMQ_PASSWORD:?Falta. Ejecutar instalar.sh}
+    networks:
+      doctacar:
+        aliases: [broker]
+    mem_limit: 384m
+    healthcheck:
+      # Cada chequeo levanta una máquina virtual de Erlang: espaciado para no gastar CPU.
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 8
+      start_period: 20s
+
+networks:
+  bonvino:
+  hackerbank:
+  doctacar:
+
+volumes:
+  caddy-data:
+  caddy-config:
+  doctacar-db:

@@ -1,2 +1,4 @@
 Flask==3.0.3
 webauthn==2.2.0
+# Servidor para publicarlo (Despliegue/); en local alcanza con "python app.py"
+gunicorn==23.0.0

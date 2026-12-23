@@ -34,7 +34,7 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .out.bad{color:var(--ember)}
 footer{max-width:1100px;margin:0 auto;padding:16px 24px 48px;font-size:.85rem;opacity:.65}
 @media (max-width:560px){.top,main{padding-left:16px;padding-right:16px}}
-.empty[hidden]{display:none}#aviso-demo{margin-top:12px}
+[hidden]{display:none!important}#aviso-demo{margin-top:12px}
 #ver-demo{margin:0 0 4px}
 td button.ghost{padding:6px 12px;font-size:12px}
 #o-rep[hidden]{display:none}.resultado{margin-top:16px}

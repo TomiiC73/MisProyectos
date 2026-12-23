@@ -180,5 +180,12 @@ function usarDemo(activar) {
 $("ver-demo").addEventListener("click", () => usarDemo(!enDemo));
 tokenInput.addEventListener("change", () => usarDemo(false));
 
-estado();
-cargarCurso();
+// ?demo: así se publica, sin backend. Arranca en la demo y sin las opciones de token.
+if (new URLSearchParams(location.search).has("demo")) {
+  document.querySelectorAll("#t-token ~ :not(#aviso-demo)").forEach((el) => { el.hidden = true; });
+  $("estado").textContent = "Demo con datos ficticios";
+  usarDemo(true);
+} else {
+  estado();
+  cargarCurso();
+}

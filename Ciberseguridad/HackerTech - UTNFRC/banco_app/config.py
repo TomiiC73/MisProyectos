@@ -23,6 +23,10 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = os.environ.get("HACKERBANK_COOKIE_SECURE", "0") == "1"
 
+# Con un proxy adelante, la IP del visitante llega en X-Forwarded-For. Activarlo solo en
+# ese caso: sin proxy, cualquiera podria inventar el encabezado y esquivar los topes por IP.
+TRUST_PROXY = os.environ.get("HACKERBANK_TRUST_PROXY", "0") == "1"
+
 # --- Proteccion de fuerza bruta en el login (CODING_STANDARDS: Insecure Design) ---
 # Tras LOGIN_MAX_ATTEMPTS fallos dentro de LOGIN_WINDOW_SECONDS para una misma
 # cuenta, se responde 429 hasta que la ventana expire.

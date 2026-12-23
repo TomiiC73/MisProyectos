@@ -15,6 +15,7 @@ from functools import wraps
 import webauthn
 from webauthn.helpers.structs import AuthenticatorAttachment
 from flask import Flask, render_template, request, session, jsonify, redirect, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import config
@@ -32,6 +33,8 @@ app.config.update(
     SESSION_COOKIE_SECURE=config.SESSION_COOKIE_SECURE,
     MAX_CONTENT_LENGTH=config.MAX_REQUEST_BYTES,
 )
+if config.TRUST_PROXY:
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 db.init_db()
 

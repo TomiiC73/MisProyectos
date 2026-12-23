@@ -1,0 +1,56 @@
+# Una dirección por proyecto. Caddy pide y renueva solo los certificados HTTPS.
+# X-Forwarded-For/Host/Proto los arma Caddy: descarta los que mande el visitante.
+
+(comun) {
+	encode
+	request_body {
+		max_size 1MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		# Son demos: que los buscadores no las indexen como sitios reales.
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+}
+
+{$DOMINIO} {
+	redir {$PORTAFOLIO}
+}
+
+bonvino.{$DOMINIO} {
+	import comun
+	header X-Frame-Options "DENY"
+	reverse_proxy bonvino-web:8080
+}
+
+hackerbank.{$DOMINIO} {
+	import comun
+	header X-Frame-Options "DENY"
+	reverse_proxy hackerbank:5000
+}
+
+doctacar.{$DOMINIO} {
+	import comun
+	reverse_proxy doctacar-web:80
+}
+
+# Solo la web en modo demo: responde el navegador, no hay backend.
+agencias.{$DOMINIO} {
+	import comun
+	header {
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+	}
+	root * /srv/agencias
+	@inicio {
+		path /
+		not query demo=*
+	}
+	redir @inicio /?demo=1
+	@privado path /Dockerfile /nginx.conf /api/*
+	respond @privado 404
+	file_server
+}
