@@ -268,7 +268,8 @@ def api_signup():
         daily_yield_ars=0.0,
     )
     _login_user(user_id)
-    return jsonify(ok=True, next=url_for("dashboard"))
+    # Directo a la tarjeta donde se activa la verificacion facial (es opcional)
+    return jsonify(ok=True, next=url_for("dashboard", _anchor="seguridad"))
 
 
 # --------------------------------------------------------------------

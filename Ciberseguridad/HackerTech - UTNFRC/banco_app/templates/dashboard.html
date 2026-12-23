@@ -97,6 +97,13 @@
 
   .status-line.error { color: #ff9a9c; }
   .status-line.success { color: #6ee7a8; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body class="antialiased min-h-screen">
@@ -122,11 +129,13 @@
   <div class="glow w-[500px] h-[500px] bg-gold/10 -top-20 right-0"></div>
 
   <div class="relative">
+    <h1 class="sr-only">Mi cuenta</h1>
+
     <!-- Saldo -->
     <div id="dash-balance" class="glass rounded-3xl p-8 mb-8">
-      <div class="text-xs uppercase tracking-widest text-white/40 mb-2">Saldo disponible</div>
+      <div class="text-xs uppercase tracking-widest text-white/55 mb-2">Saldo disponible</div>
       <div class="text-4xl sm:text-5xl font-extrabold tracking-tight">$ {{ user.balance_ars | currency }}</div>
-      <div class="text-white/45 mt-2">U$S {{ user.balance_usd | currency }}</div>
+      <div class="text-white/55 mt-2">U$S {{ user.balance_usd | currency }}</div>
       <div class="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-emerald-400">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         Rendimiento diario +$ {{ user.daily_yield_ars | currency }}
@@ -156,46 +165,46 @@
     </div>
 
     <!-- Datos de la cuenta -->
-    <div class="text-lg font-semibold mb-4">Datos de la cuenta</div>
+    <h2 class="text-lg font-semibold mb-4">Datos de la cuenta</h2>
     <div id="dash-meta" class="glass rounded-3xl p-6 sm:p-8 mb-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
       <div>
-        <div class="text-xs text-white/40 mb-1">Titular</div>
+        <div class="text-xs text-white/55 mb-1">Titular</div>
         <div class="text-sm font-medium">{{ user.first_name }} {{ user.last_name }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">DNI</div>
+        <div class="text-xs text-white/55 mb-1">DNI</div>
         <div class="text-sm font-medium">{{ user.dni }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">Email</div>
+        <div class="text-xs text-white/55 mb-1">Email</div>
         <div class="text-sm font-medium">{{ user.email }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">Tipo de cuenta</div>
+        <div class="text-xs text-white/55 mb-1">Tipo de cuenta</div>
         <div class="text-sm font-medium">{{ account.account_type }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">N.º de cuenta</div>
+        <div class="text-xs text-white/55 mb-1">N.º de cuenta</div>
         <div class="text-sm font-medium">{{ account.account_number }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">CBU</div>
+        <div class="text-xs text-white/55 mb-1">CBU</div>
         <div class="text-sm font-medium">{{ user.cbu }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">Alias</div>
+        <div class="text-xs text-white/55 mb-1">Alias</div>
         <div class="text-sm font-medium">{{ user.alias }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">BIC / SWIFT</div>
+        <div class="text-xs text-white/55 mb-1">BIC / SWIFT</div>
         <div class="text-sm font-medium">{{ account.bic }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">Sucursal</div>
+        <div class="text-xs text-white/55 mb-1">Sucursal</div>
         <div class="text-sm font-medium">{{ account.branch }}</div>
       </div>
       <div>
-        <div class="text-xs text-white/40 mb-1">Estado</div>
+        <div class="text-xs text-white/55 mb-1">Estado</div>
         <div class="text-sm font-medium">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 text-xs font-semibold">{{ account.status }}</span>
         </div>
@@ -203,7 +212,7 @@
     </div>
 
     <!-- Reforzar seguridad -->
-    <div class="text-lg font-semibold mb-4">Seguridad</div>
+    <h2 id="seguridad" class="text-lg font-semibold mb-4 scroll-mt-28">Seguridad</h2>
     <div id="dash-security" class="glass rounded-3xl p-6 sm:p-8 mb-12">
       {% if has_passkey %}
       <div class="flex items-center gap-4">
@@ -212,23 +221,34 @@
         </div>
         <div>
           <div class="text-sm font-semibold">Passkey activa</div>
-          <div class="text-xs text-white/45">La próxima vez que inicies sesión te vamos a pedir que la confirmes.</div>
+          <div class="text-xs text-white/55">La próxima vez que inicies sesión te vamos a pedir que la confirmes.</div>
         </div>
       </div>
       {% else %}
-      <div class="text-sm font-semibold mb-1.5">Reforzar seguridad</div>
-      <p class="text-white/45 text-sm leading-relaxed mb-5" id="passkey-intro">
-        Activá un acceso con el autenticador de tu dispositivo (Windows
-        Hello, Touch ID) o con una llave de seguridad física (YubiKey u
-        otra compatible con FIDO2). Elegí el método que uses habitualmente
-        — el sistema operativo o la llave van a pedirte exactamente eso
-        cuando confirmes.
+      <h3 class="text-sm font-semibold mb-1.5">Activá la verificación facial</h3>
+      <p class="text-white/55 text-sm leading-relaxed mb-5" id="passkey-intro">
+        Al ingresar te vamos a pedir tu contraseña y tu rostro. La
+        verificación la hace tu dispositivo (Windows Hello o Face ID): el
+        banco recibe una confirmación firmada, nunca tu cara. Si tu equipo no
+        tiene una cámara compatible, te va a pedir la huella o el PIN. Es
+        opcional: podés activarla ahora o más adelante desde esta tarjeta.
       </p>
-      <p class="text-white/45 text-sm leading-relaxed mb-5 hidden" id="passkey-unsupported">
+      <p class="text-white/55 text-sm leading-relaxed mb-5 hidden" id="passkey-unsupported">
         Tu navegador no soporta passkeys (WebAuthn). Probá desde otro
         navegador o dispositivo compatible.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3 mb-3" id="passkey-methods" role="group" aria-label="Método de verificación">
+      <div class="mb-3" id="passkey-methods" role="group" aria-label="Método de verificación">
+        <button type="button" data-method="rostro"
+          class="passkey-method-btn w-full flex items-center gap-4 px-5 py-4 rounded-xl border border-gold/40 bg-gold/10 hover:bg-gold/20 hover:border-gold/60 transition-colors text-left disabled:opacity-50 disabled:cursor-default">
+          <span class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </span>
+          <span>
+            <span class="block text-sm font-semibold">Verificación facial</span>
+            <span class="block text-xs text-white/60 mt-0.5">Con la cámara de tu dispositivo</span>
+          </span>
+        </button>
+        <div class="flex flex-col sm:flex-row gap-3 mt-3">
         <button type="button" data-method="huella"
           class="passkey-method-btn flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-gold/10 hover:border-gold/40 transition-colors text-left disabled:opacity-50 disabled:cursor-default">
           <span class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
@@ -243,13 +263,6 @@
           </span>
           <span class="text-sm font-medium">PIN</span>
         </button>
-        <button type="button" data-method="rostro"
-          class="passkey-method-btn flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-gold/10 hover:border-gold/40 transition-colors text-left disabled:opacity-50 disabled:cursor-default">
-          <span class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
-          </span>
-          <span class="text-sm font-medium">Rostro</span>
-        </button>
         <button type="button" data-method="llave"
           class="passkey-method-btn flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-gold/10 hover:border-gold/40 transition-colors text-left disabled:opacity-50 disabled:cursor-default">
           <span class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
@@ -257,26 +270,27 @@
           </span>
           <span class="text-sm font-medium">Llave de seguridad</span>
         </button>
+        </div>
       </div>
-      <div class="status-line text-xs text-white/45 min-h-[1.1rem]" id="register-status"></div>
+      <div class="status-line text-xs text-white/55 min-h-[1.1rem]" id="register-status" role="status"></div>
       {% endif %}
     </div>
 
     <!-- Tarjetas + Movimientos -->
     <div class="grid lg:grid-cols-2 gap-10 mb-12">
       <div>
-        <div class="text-lg font-semibold mb-4">Tus tarjetas</div>
+        <h2 class="text-lg font-semibold mb-4">Tus tarjetas</h2>
         <div id="dash-cards" class="space-y-4">
           {% for card in cards %}
           <div class="bank-card{{ ' bank-card--debito' if card.card_type == 'debito' else '' }}">
             <div class="relative z-10 flex items-start justify-between mb-7">
               <div class="bank-card__chip"></div>
-              <span class="text-[11px] uppercase tracking-widest text-white/40 mt-1">{{ 'Crédito' if card.card_type == 'credito' else 'Débito' }}</span>
+              <span class="text-xs uppercase tracking-widest text-white/55 mt-1">{{ 'Crédito' if card.card_type == 'credito' else 'Débito' }}</span>
             </div>
             <div class="relative z-10 bank-card__number font-mono text-xl tracking-widest mb-7">•••• •••• •••• {{ card.last_four }}</div>
             <div class="relative z-10 flex items-end justify-between">
               <div>
-                <div class="text-[9px] uppercase tracking-widest text-white/35 mb-1">{{ 'Válida hasta' if card.expiry else '' }}</div>
+                <div class="text-xs uppercase tracking-widest text-white/55 mb-1">{{ 'Válida hasta' if card.expiry else '' }}</div>
                 <div class="flex items-center gap-4">
                   <span class="text-xs uppercase tracking-wide text-white/70">{{ user.first_name }} {{ user.last_name }}</span>
                   {% if card.expiry %}<span class="text-xs text-white/50">{{ card.expiry }}</span>{% endif %}
@@ -308,7 +322,7 @@
       </div>
 
       <div>
-        <div class="text-lg font-semibold mb-4">Últimos movimientos</div>
+        <h2 class="text-lg font-semibold mb-4">Últimos movimientos</h2>
         <div id="dash-movements" class="glass rounded-3xl p-3 sm:p-4 divide-y divide-white/8">
           {% for m in movements %}
           <div class="flex items-center gap-3 px-3 py-3.5">
@@ -321,7 +335,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-medium truncate">{{ m.description }}</div>
-              <div class="text-xs text-white/40">{{ m.category }} &middot; {{ m.movement_date }}</div>
+              <div class="text-xs text-white/55">{{ m.category }} &middot; {{ m.movement_date }}</div>
             </div>
             <div class="text-sm font-semibold {{ 'text-emerald-400' if m.amount >= 0 else 'text-white/70' }}">
               {{ '+' if m.amount >= 0 else '' }}$ {{ m.amount | currency }}
@@ -333,20 +347,20 @@
     </div>
 
     <!-- Inversiones -->
-    <div class="text-lg font-semibold mb-4">Inversiones y rendimientos</div>
+    <h2 class="text-lg font-semibold mb-4">Inversiones y rendimientos</h2>
     <div id="dash-invest" class="grid sm:grid-cols-3 gap-5">
       <div class="glass rounded-2xl p-6">
-        <div class="text-xs text-white/40 mb-2">Fondo Money Market</div>
+        <div class="text-xs text-white/55 mb-2">Fondo Money Market</div>
         <div class="text-xl font-bold mb-1">$ 312.450,00</div>
         <div class="text-xs font-semibold text-emerald-400">+0,14% hoy</div>
       </div>
       <div class="glass rounded-2xl p-6">
-        <div class="text-xs text-white/40 mb-2">Plazo fijo 30 días</div>
+        <div class="text-xs text-white/55 mb-2">Plazo fijo 30 días</div>
         <div class="text-xl font-bold mb-1">$ 200.000,00</div>
         <div class="text-xs font-semibold text-gold">TNA 38%</div>
       </div>
       <div class="glass rounded-2xl p-6">
-        <div class="text-xs text-white/40 mb-2">Dólar MEP</div>
+        <div class="text-xs text-white/55 mb-2">Dólar MEP</div>
         <div class="text-xl font-bold mb-1">U$S 1.240,00</div>
         <div class="text-xs font-semibold text-emerald-400">+0,6% hoy</div>
       </div>
@@ -355,13 +369,15 @@
 </div>
 
 <script>
-  gsap.from('#dash-balance', { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out' });
-  gsap.from('#dash-actions > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.2, stagger: 0.08, ease: 'power3.out' });
-  gsap.from('#dash-meta', { opacity: 0, y: 24, duration: 0.7, delay: 0.25, ease: 'power3.out' });
-  gsap.from('#dash-security', { opacity: 0, y: 24, duration: 0.7, delay: 0.28, ease: 'power3.out' });
-  gsap.from('#dash-cards > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.3, stagger: 0.1, ease: 'power3.out' });
-  gsap.from('#dash-movements', { opacity: 0, y: 24, duration: 0.7, delay: 0.35, ease: 'power3.out' });
-  gsap.from('#dash-invest > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.4, stagger: 0.08, ease: 'power3.out' });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('#dash-balance', { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out' });
+    gsap.from('#dash-actions > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.2, stagger: 0.08, ease: 'power3.out' });
+    gsap.from('#dash-meta', { opacity: 0, y: 24, duration: 0.7, delay: 0.25, ease: 'power3.out' });
+    gsap.from('#dash-security', { opacity: 0, y: 24, duration: 0.7, delay: 0.28, ease: 'power3.out' });
+    gsap.from('#dash-cards > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.3, stagger: 0.1, ease: 'power3.out' });
+    gsap.from('#dash-movements', { opacity: 0, y: 24, duration: 0.7, delay: 0.35, ease: 'power3.out' });
+    gsap.from('#dash-invest > *', { opacity: 0, y: 24, duration: 0.6, delay: 0.4, stagger: 0.08, ease: 'power3.out' });
+  }
 </script>
 <script src="{{ url_for('static', filename='js/webauthn-common.js') }}"></script>
 <script src="{{ url_for('static', filename='js/dashboard-passkey.js') }}"></script>

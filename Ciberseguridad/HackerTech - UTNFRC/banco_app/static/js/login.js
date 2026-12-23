@@ -1,5 +1,5 @@
-// Login: contraseña (1er factor) + verificacion facial (2do factor,
-// insegura y sin liveness a proposito).
+// Login: contraseña (1er factor). Si la cuenta tiene una passkey, el backend
+// manda a /webauthn para el 2do factor (rostro, huella, PIN o llave).
 (function () {
   const form = document.getElementById("login-form");
   const errorBox = document.getElementById("login-error");

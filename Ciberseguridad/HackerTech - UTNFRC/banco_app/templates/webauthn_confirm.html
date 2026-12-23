@@ -63,13 +63,20 @@
   .status-line {
     font-size: 0.85rem;
     letter-spacing: 0.02em;
-    color: rgba(245,245,247,0.5);
+    color: rgba(245,245,247,0.6);
     margin-top: 1.25rem;
     min-height: 1.1rem;
     text-align: center;
   }
   .status-line.error { color: #ff9a9c; }
   .status-line.success { color: #6ee7a8; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body class="antialiased min-h-screen">
@@ -96,27 +103,30 @@
       </svg>
     </div>
 
-    <div class="text-2xl font-bold mb-2">Confirmá tu identidad</div>
-    <div class="text-white/45 text-sm leading-relaxed mb-8">
-      Ya validamos tu contraseña. Para terminar de ingresar, confirmá con
-      tu passkey (huella, PIN o rostro del autenticador de este dispositivo).
+    <h1 class="text-2xl font-bold mb-2">Verificá tu identidad con tu rostro, huella o PIN</h1>
+    <div class="text-white/55 text-sm leading-relaxed mb-8">
+      Ya validamos tu contraseña. Ahora tu dispositivo te va a pedir el
+      método que tengas configurado, o tu llave de seguridad si registraste
+      una. Tu rostro y tu huella no salen del equipo.
     </div>
 
     <button type="button" id="webauthn-confirm-btn"
       class="w-full py-3.5 rounded-full bg-gold text-black font-semibold hover:bg-gold-light transition-colors disabled:opacity-60">
-      Confirmar identidad
+      Verificar identidad
     </button>
 
-    <div class="status-line" id="webauthn-status"></div>
+    <div class="status-line" id="webauthn-status" role="status"></div>
 
-    <a href="{{ url_for('login_page') }}" class="inline-block mt-5 text-sm text-white/40 hover:text-white/70 transition-colors">
+    <a href="{{ url_for('login_page') }}" class="inline-block mt-5 text-sm text-white/55 hover:text-white/70 transition-colors">
       Cancelar y volver
     </a>
   </div>
 </div>
 
 <script>
-  gsap.from('#webauthn-card', { opacity: 0, y: 30, duration: 0.9, ease: 'power3.out' });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('#webauthn-card', { opacity: 0, y: 30, duration: 0.9, ease: 'power3.out' });
+  }
 </script>
 <script src="{{ url_for('static', filename='js/webauthn-common.js') }}"></script>
 <script src="{{ url_for('static', filename='js/webauthn-confirm.js') }}"></script>

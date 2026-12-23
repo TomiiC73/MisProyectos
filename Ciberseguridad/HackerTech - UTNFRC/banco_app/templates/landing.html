@@ -207,6 +207,14 @@
     0% { transform: scale(0.55); opacity: 0.65; }
     100% { transform: scale(1.9); opacity: 0; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-side { opacity: 1; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-gold">
@@ -283,9 +291,8 @@
 
       <p id="hero-sub" class="mt-8 max-w-xl text-lg text-white/55 leading-relaxed">
         Abrí tu cuenta en minutos, operá en pesos y dólares, y autenticate con
-        contraseña más verificación facial en dos pasos. Todo en un banco
-        pensado para enseñar cómo se rompe la seguridad biométrica sin
-        detección de vida.
+        contraseña más verificación facial en dos pasos. Tu rostro se verifica
+        en tu dispositivo y nunca se envía al banco.
       </p>
 
       <a href="{{ url_for('login_page') }}"
@@ -654,49 +661,49 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <div class="product-reveal glass rounded-3xl p-7 flex flex-col">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
-        <div class="text-xs uppercase tracking-widest text-white/40 mb-1">Tarjetas</div>
+        <div class="text-xs uppercase tracking-widest text-white/55 mb-1">Tarjetas</div>
         <div class="text-lg font-semibold mb-3">Visa &amp; Mastercard</div>
         <p class="text-white/50 text-sm leading-relaxed flex-1">
           Crédito y débito sin costo de mantenimiento el primer año. Millas,
           cuotas sin interés y alertas de consumo en tiempo real.
         </p>
-        <div class="mt-6 text-2xl font-bold text-gold">{{ credit_card_tna }}% <small class="text-xs font-normal text-white/40">TNA crédito</small></div>
+        <div class="mt-6 text-2xl font-bold text-gold">{{ credit_card_tna }}% <small class="text-xs font-normal text-white/55">TNA crédito</small></div>
         <a href="{{ url_for('login_page') }}" class="mt-5 inline-block text-sm font-semibold text-white/80 hover:text-gold transition-colors">Conocer más →</a>
       </div>
 
       <div class="product-reveal glass rounded-3xl p-7 flex flex-col">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-6"><circle cx="8.5" cy="8.5" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg>
-        <div class="text-xs uppercase tracking-widest text-white/40 mb-1">Préstamos</div>
+        <div class="text-xs uppercase tracking-widest text-white/55 mb-1">Préstamos</div>
         <div class="text-lg font-semibold mb-3">Préstamos personales</div>
         <p class="text-white/50 text-sm leading-relaxed flex-1">
           Hasta $ {{ loan_max_ars | currency }} con cuotas fijas en pesos y
           acreditación en el día para clientes con cuenta sueldo.
         </p>
-        <div class="mt-6 text-2xl font-bold text-gold">{{ loan_tna }}% <small class="text-xs font-normal text-white/40">TNA</small></div>
+        <div class="mt-6 text-2xl font-bold text-gold">{{ loan_tna }}% <small class="text-xs font-normal text-white/55">TNA</small></div>
         <a href="{{ url_for('login_page') }}" class="mt-5 inline-block text-sm font-semibold text-white/80 hover:text-gold transition-colors">Simular préstamo →</a>
       </div>
 
       <div class="product-reveal glass rounded-3xl p-7 flex flex-col">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-        <div class="text-xs uppercase tracking-widest text-white/40 mb-1">Inversiones</div>
+        <div class="text-xs uppercase tracking-widest text-white/55 mb-1">Inversiones</div>
         <div class="text-lg font-semibold mb-3">Plazo fijo online</div>
         <p class="text-white/50 text-sm leading-relaxed flex-1">
           Constituilo en segundos desde la app, sin mínimos elevados. Renovación
           automática opcional, en pesos o dólares.
         </p>
-        <div class="mt-6 text-2xl font-bold text-gold">{{ fixed_deposit_tna }}% <small class="text-xs font-normal text-white/40">TNA &middot; {{ fixed_deposit_min_days }}d mín.</small></div>
+        <div class="mt-6 text-2xl font-bold text-gold">{{ fixed_deposit_tna }}% <small class="text-xs font-normal text-white/55">TNA &middot; {{ fixed_deposit_min_days }}d mín.</small></div>
         <a href="{{ url_for('login_page') }}" class="mt-5 inline-block text-sm font-semibold text-white/80 hover:text-gold transition-colors">Invertir ahora →</a>
       </div>
 
       <div class="product-reveal glass rounded-3xl p-7 flex flex-col">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-6"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <div class="text-xs uppercase tracking-widest text-white/40 mb-1">Protección</div>
+        <div class="text-xs uppercase tracking-widest text-white/55 mb-1">Protección</div>
         <div class="text-lg font-semibold mb-3">Seguros HackerBank</div>
         <p class="text-white/50 text-sm leading-relaxed flex-1">
           Seguro de vida, de hogar y de dispositivos móviles, con alta 100%
           online y sin papeleo.
         </p>
-        <div class="mt-6 text-2xl font-bold text-gold">$ 4.500 <small class="text-xs font-normal text-white/40">por mes</small></div>
+        <div class="mt-6 text-2xl font-bold text-gold">$ 4.500 <small class="text-xs font-normal text-white/55">por mes</small></div>
         <a href="{{ url_for('login_page') }}" class="mt-5 inline-block text-sm font-semibold text-white/80 hover:text-gold transition-colors">Ver seguros →</a>
       </div>
     </div>
@@ -717,7 +724,7 @@
       <div class="flex flex-wrap gap-4">
         <a href="{{ url_for('login_page') }}" class="flex items-center gap-3 glass rounded-2xl px-5 py-3 hover:border-white/20 transition-colors">
           <svg width="22" height="22" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.5q0 39.3 14.4 80.6c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.3zM254.4 88.9c26.7-31.7 24.3-60.6 23.5-71-23.6 1.4-51 16.4-66.6 34.8-17.2 19.6-27.3 43.9-25.2 71.2 25.8 2 49.3-11.1 68.3-35z"/></svg>
-          <span class="leading-tight text-sm"><small class="block text-white/40">Descargar en</small><strong>App Store</strong></span>
+          <span class="leading-tight text-sm"><small class="block text-white/55">Descargar en</small><strong>App Store</strong></span>
         </a>
         <a href="{{ url_for('login_page') }}" class="flex items-center gap-3 glass rounded-2xl px-5 py-3 hover:border-white/20 transition-colors">
           <svg width="20" height="20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -726,7 +733,7 @@
             <polygon points="40,50 85,50 51.5,69" fill="#FBBC05"/>
             <polygon points="40,50 51.5,69 18,88" fill="#EA4335"/>
           </svg>
-          <span class="leading-tight text-sm"><small class="block text-white/40">Disponible en</small><strong>Google Play</strong></span>
+          <span class="leading-tight text-sm"><small class="block text-white/55">Disponible en</small><strong>Google Play</strong></span>
         </a>
       </div>
     </div>
@@ -846,13 +853,14 @@
       <h2 class="text-4xl lg:text-5xl font-extrabold leading-tight mb-6">Tu seguridad es nuestra prioridad</h2>
       <p class="text-white/55 text-lg leading-relaxed mb-8 max-w-md">
         Combinamos autenticación biométrica, monitoreo de fraude en tiempo real
-        y cifrado de extremo a extremo en cada operación.
+        y cifrado de extremo a extremo en cada operación. La verificación
+        facial la hace tu dispositivo: a nosotros no nos llega tu rostro.
       </p>
       <div class="glass rounded-3xl p-7">
         <div class="font-semibold mb-4">Recomendaciones para vos</div>
         <ul class="space-y-3 text-sm text-white/55 leading-relaxed">
           <li class="flex gap-3"><span class="text-gold">→</span>HackerBank nunca te va a pedir tu clave completa por teléfono, email o WhatsApp.</li>
-          <li class="flex gap-3"><span class="text-gold">→</span>Activá la verificación en dos pasos al ingresar (contraseña + rostro).</li>
+          <li class="flex gap-3"><span class="text-gold">→</span>Activá la verificación en dos pasos al ingresar (contraseña + rostro, huella o PIN).</li>
           <li class="flex gap-3"><span class="text-gold">→</span>Verificá siempre que la URL empiece con el dominio oficial antes de ingresar tus datos.</li>
           <li class="flex gap-3"><span class="text-gold">→</span>Ante cualquier consulta, contactanos solo por los canales oficiales listados abajo.</li>
         </ul>
@@ -916,7 +924,7 @@
           ¿Cómo funciona la verificación en dos pasos?
           <span class="faq-chevron text-gold text-xl leading-none transition-transform duration-300">+</span>
         </summary>
-        <div class="faq-answer"><div class="text-white/50 pb-5 leading-relaxed">Primero ingresás tu contraseña; luego te pedimos una verificación facial para confirmar que sos vos.</div></div>
+        <div class="faq-answer"><div class="text-white/50 pb-5 leading-relaxed">Primero ingresás tu contraseña; luego tu dispositivo verifica tu rostro con Windows Hello o Face ID. La imagen no sale del equipo ni se envía al banco. Si no tenés una cámara compatible, te pide la huella o el PIN. Se activa desde tu cuenta, en la sección Seguridad.</div></div>
       </details>
       <details class="faq-item glass rounded-2xl px-6 py-1">
         <summary class="flex items-center justify-between py-5 cursor-pointer select-none font-medium">
@@ -961,17 +969,17 @@
     <div class="reveal-up text-center sm:text-left">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-4 mx-auto sm:mx-0"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
       <div class="font-semibold mb-1">Entidad Financiera N.° 000</div>
-      <div class="text-white/45 text-sm">Registro simulado para fines del laboratorio educativo.</div>
+      <div class="text-white/55 text-sm">Registro simulado para fines del laboratorio educativo.</div>
     </div>
     <div class="reveal-up text-center sm:text-left">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-4 mx-auto sm:mx-0"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/></svg>
       <div class="font-semibold mb-1">Garantía de depósitos</div>
-      <div class="text-white/45 text-sm">Sistema de garantía simulado, hasta el tope vigente por titular.</div>
+      <div class="text-white/55 text-sm">Sistema de garantía simulado, hasta el tope vigente por titular.</div>
     </div>
     <div class="reveal-up text-center sm:text-left">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.4" class="mb-4 mx-auto sm:mx-0"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg>
       <div class="font-semibold mb-1">Auditado anualmente</div>
-      <div class="text-white/45 text-sm">Procesos revisados por un comité de seguridad independiente.</div>
+      <div class="text-white/55 text-sm">Procesos revisados por un comité de seguridad independiente.</div>
     </div>
   </div>
 </div>
@@ -981,13 +989,13 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
     <div>
       <div class="text-lg font-bold tracking-widest uppercase mb-4">Hacker<span class="text-gradient-gold">Bank</span></div>
-      <p class="text-white/45 text-sm leading-relaxed max-w-xs">
+      <p class="text-white/55 text-sm leading-relaxed max-w-xs">
         Banco digital pensado para acompañarte en cada movimiento. Casa Central:
         Av. Colón 145, Córdoba, Argentina.
       </p>
     </div>
     <div>
-      <div class="text-xs uppercase tracking-widest text-white/40 mb-4">Productos</div>
+      <div class="text-xs uppercase tracking-widest text-white/55 mb-4">Productos</div>
       <div class="flex flex-col gap-3 text-sm text-white/60">
         <a href="#productos" class="hover:text-white transition-colors">Tarjetas</a>
         <a href="#productos" class="hover:text-white transition-colors">Préstamos personales</a>
@@ -996,7 +1004,7 @@
       </div>
     </div>
     <div>
-      <div class="text-xs uppercase tracking-widest text-white/40 mb-4">Ayuda</div>
+      <div class="text-xs uppercase tracking-widest text-white/55 mb-4">Ayuda</div>
       <div class="flex flex-col gap-3 text-sm text-white/60">
         <a href="#ayuda" class="hover:text-white transition-colors">Preguntas frecuentes</a>
         <a href="#sucursales" class="hover:text-white transition-colors">Sucursales y cajeros</a>
@@ -1004,15 +1012,15 @@
       </div>
     </div>
     <div>
-      <div class="text-xs uppercase tracking-widest text-white/40 mb-4">Legal</div>
-      <div class="flex flex-col gap-3 text-sm text-white/45">
+      <div class="text-xs uppercase tracking-widest text-white/55 mb-4">Legal</div>
+      <div class="flex flex-col gap-3 text-sm text-white/55">
         <span>CUIT 30-71234567-8</span>
         <span>Entidad Financiera N.° 000 (ficticia)</span>
         <span>Adherida al Sistema de Garantía de Depósitos (simulado)</span>
       </div>
     </div>
   </div>
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-8 border-t border-white/8 text-xs text-white/35 leading-relaxed">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-8 border-t border-white/8 text-xs text-white/55 leading-relaxed">
     HackerBank es un banco ficticio creado para un laboratorio educativo de ciberseguridad
     &middot; HackerTech UTN-FRC &middot; No es una entidad financiera real ni está regulada
     por el BCRA.
@@ -1048,6 +1056,9 @@
   }
   toggle.addEventListener('click', () => setMenu(!menuOpen));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // Con "reducir movimiento" la página queda estática y completa
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // --- GSAP animations ---
   gsap.registerPlugin(ScrollTrigger);

@@ -22,8 +22,8 @@
 // depende de que el dispositivo tenga biometria/PIN configurados, asi que
 // siempre se ofrece si el navegador soporta WebAuthn.
 //
-// El fallback entre metodos es reactivo: si un intento falla/cancela,
-// recien ahi se saca esa opcion de la lista y se ofrecen las que quedan.
+// Si un intento falla o se cancela, el metodo queda disponible para
+// reintentar: WebAuthn no distingue "cancele" de "no funciona aca".
 // Adaptado desde ../../utn_frc_redesign/static/js/portal.js.
 (function () {
   const container = document.getElementById("passkey-methods");
@@ -36,15 +36,15 @@
   const PLATFORM_METHODS = new Set(["huella", "pin", "rostro"]);
 
   const METHOD_LABELS = {
-    huella: "huella dactilar",
-    pin: "PIN",
-    rostro: "reconocimiento facial",
-    llave: "llave de seguridad",
+    huella: "tu huella",
+    pin: "tu PIN",
+    rostro: "tu rostro",
+    llave: "tu llave de seguridad",
   };
   const CONFIRM_TEXT = {
     huella: "Confirmá con tu huella dactilar en tu dispositivo...",
     pin: "Ingresá tu PIN...",
-    rostro: "Mirá a la cámara para el reconocimiento facial...",
+    rostro: "Mirá a la cámara para la verificación facial...",
     llave: "Insertá (o acercá) tu llave de seguridad y tocala para confirmar...",
   };
 
@@ -52,12 +52,6 @@
     intro.classList.add("hidden");
     container.classList.add("hidden");
     unsupported.classList.remove("hidden");
-  }
-
-  function showNoMethodsLeft() {
-    statusLine.textContent =
-      "No fue posible registrar un método de seguridad en este dispositivo. Podés intentarlo desde otro dispositivo compatible.";
-    statusLine.className = "status-line text-xs error";
   }
 
   // Chequeo especifico de autenticadores de PLATAFORMA (no aplica a la
@@ -73,21 +67,12 @@
     }
   }
 
-  // Saca un metodo de la lista (fallo el chequeo previo o el create() en si)
-  // y ofrece los que quedan - o el mensaje final si ya no queda ninguno.
-  function dropMethodAndOfferRemaining(failedBtn, failureMessage) {
-    failedBtn.remove();
-    const remaining = Array.from(container.querySelectorAll(".passkey-method-btn"));
-    remaining.forEach((b) => (b.disabled = false));
-
-    if (remaining.length === 0) {
-      showNoMethodsLeft();
-      return;
-    }
-
-    const remainingLabels = remaining.map((b) => METHOD_LABELS[b.dataset.method]);
-    statusLine.textContent = `${failureMessage} ¿Querés probar con ${remainingLabels.join(" o ")}?`;
+  // Rehabilita todos los metodos y devuelve el foco al que fallo.
+  function offerRetry(failedBtn, failureMessage) {
+    container.querySelectorAll(".passkey-method-btn").forEach((b) => (b.disabled = false));
+    statusLine.textContent = `${failureMessage} Podés intentar de nuevo o elegir otro método.`;
     statusLine.className = "status-line text-xs error";
+    failedBtn.focus();
   }
 
   // 1. Chequeo al cargar la pagina: sin soporte de WebAuthn no hay nada
@@ -102,6 +87,8 @@
         PLATFORM_METHODS.has(b.dataset.method)
       );
       platformButtons.forEach((b) => b.remove());
+      statusLine.textContent =
+        "Este equipo no tiene rostro, huella ni PIN configurados. Podés usar una llave de seguridad, o configurar Windows Hello o Face ID y recargar la página.";
     });
   }
 
@@ -116,15 +103,14 @@
 
     // Re-chequeo antes de llamar a create(), solo para metodos de
     // plataforma: si no hay ningun autenticador de plataforma, ni siquiera
-    // intentamos la ceremonia WebAuthn - se trata igual que un intento
-    // fallido de ESTE metodo (nunca un error generico) y se ofrecen los
-    // que quedan. La llave de seguridad no pasa por este chequeo.
+    // intentamos la ceremonia WebAuthn. La llave de seguridad no pasa por
+    // este chequeo.
     if (PLATFORM_METHODS.has(method)) {
       statusLine.textContent = "Verificando disponibilidad...";
       statusLine.className = "status-line text-xs";
       const available = await isPlatformAuthenticatorAvailable();
       if (!available) {
-        dropMethodAndOfferRemaining(btn, "No se detectó un método de autenticación biométrica en este dispositivo.");
+        offerRetry(btn, "Este dispositivo no tiene rostro, huella ni PIN configurados.");
         return;
       }
     }
@@ -143,9 +129,6 @@
       return;
     }
 
-    // Fallback reactivo: recien con el intento fallido sabemos que ESE
-    // metodo no funciono aca - se saca de la lista (no un error generico)
-    // y se ofrecen los que quedan.
-    dropMethodAndOfferRemaining(btn, `No pudimos usar ${METHOD_LABELS[method]} en este dispositivo.`);
+    offerRetry(btn, `No se pudo confirmar con ${METHOD_LABELS[method]}.`);
   });
 })();
