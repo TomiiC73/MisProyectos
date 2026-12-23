@@ -106,7 +106,8 @@ public class InterfazRankingVinos {
                 break;
             }
         }
-        return this.tipoVisualizacionSeleccionado;
+        // Sin esto, una opción inválida devolvía la elegida en el pedido anterior
+        return esValido ? this.tipoVisualizacionSeleccionado : null;
     }
 
     public void solicitarConfirmacionGeneracionReporte() {

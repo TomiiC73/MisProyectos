@@ -59,7 +59,7 @@ body {
 
 .bv-page {
   min-height: 100vh;
-  max-width: 560px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: clamp(32px, 8vh, 80px) 20px 48px;
   display: flex;
@@ -88,6 +88,9 @@ body {
 .bv-lede { margin: 14px auto 0; max-width: 40ch; color: var(--bv-muted); }
 
 .bv-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
   background: var(--bv-surface);
   border: 1px solid var(--bv-line);
   border-radius: 14px;
@@ -146,41 +149,64 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 .bv-btn-primary { background: var(--bv-wine); color: var(--bv-on-wine); }
 .bv-btn-primary:hover:not(:disabled) { background: var(--bv-wine-hi); }
 .bv-btn-primary:active:not(:disabled) { transform: scale(0.98); }
-.bv-btn-ghost { background: transparent; color: var(--bv-fg); border-color: var(--bv-line); }
-.bv-btn-ghost:hover:not(:disabled) { background: var(--bv-raised); }
 .bv-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-button#generar-ranking { align-self: center; min-width: 260px; }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(2px);
-  z-index: 999;
-}
-.modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1000;
-  width: min(92vw, 380px);
-  padding: 26px;
-  text-align: center;
-  background: var(--bv-surface);
-  color: var(--bv-fg);
-  border: 1px solid var(--bv-line);
-  border-radius: 14px;
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5);
-}
-.modal h3 { margin: 0 0 20px; font-size: 1.1rem; letter-spacing: -0.02em; }
-.bv-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-.bv-feedback { min-height: 24px; text-align: center; }
+.bv-feedback { text-align: center; }
+.bv-feedback:empty { display: none; }
 .bv-ok, .bv-error, .bv-field-error { margin: 0; padding: 12px 16px; border-radius: 10px; font-size: 0.95rem; }
 .bv-ok { color: var(--bv-ok); background: color-mix(in srgb, var(--bv-ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--bv-ok) 35%, transparent); }
 .bv-error, .bv-field-error { color: var(--bv-err); background: color-mix(in srgb, var(--bv-err) 10%, transparent); border: 1px solid color-mix(in srgb, var(--bv-err) 35%, transparent); }
 .bv-field-error { margin-top: -6px; }
+
+.bv-resultado h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; text-align: center; }
+.bv-resultado h2:focus { outline: none; }
+.bv-resumen { margin: 4px 0 20px; text-align: center; color: var(--bv-muted); }
+.bv-vacio {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--bv-muted);
+  border: 1px dashed var(--bv-line);
+  border-radius: 14px;
+}
+.bv-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bv-surface);
+  border: 1px solid var(--bv-line);
+  font-size: 0.95rem;
+}
+.bv-tabla th, .bv-tabla td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--bv-line); }
+.bv-tabla tbody tr:last-child > * { border-bottom: 0; }
+.bv-tabla thead th { font-size: 0.8rem; font-weight: 600; color: var(--bv-muted); background: var(--bv-raised); }
+.bv-tabla tbody th { font-weight: 700; }
+.bv-tabla .bv-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bv-puesto { font-variant-numeric: tabular-nums; color: var(--bv-muted); }
+.bv-puntaje { font-weight: 700; color: var(--bv-wine); }
+
+/* En pantallas angostas cada vino es una ficha: ocho columnas no entran */
+@media (max-width: 760px) {
+  .bv-tabla, .bv-tabla tbody { display: block; background: none; border: 0; }
+  .bv-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bv-tabla tbody tr {
+    display: block;
+    margin-bottom: 14px;
+    padding: 6px 16px;
+    background: var(--bv-surface);
+    border: 1px solid var(--bv-line);
+    border-radius: 14px;
+  }
+  .bv-tabla tbody th, .bv-tabla tbody td, .bv-tabla tbody .bv-num {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    text-align: right;
+    white-space: normal;
+  }
+  .bv-tabla tbody tr > *::before { content: attr(data-label); font-weight: 400; color: var(--bv-muted); text-align: left; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

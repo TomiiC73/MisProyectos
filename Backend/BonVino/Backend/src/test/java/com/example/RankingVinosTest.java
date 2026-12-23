@@ -1,8 +1,10 @@
 package com.example;
 
+import com.example.dto.VinoRankingDTO;
 import com.example.entidades.Reseña;
 import com.example.entidades.Vino;
 import com.example.gestor.GestorRankingVinos;
+import com.example.interfaces.InterfazRankingVinos;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -85,6 +87,30 @@ class RankingVinosTest {
         assertEquals("Mejor", orden.get(0)[0]);
         assertEquals("Alfa", orden.get(1)[0]);
         assertEquals("Zeta", orden.get(2)[0]);
+    }
+
+    @Test
+    void cadaOpcionDelFormularioEsUnTipoValido() {
+        // El formulario mandaba "amigos", no se reconocía y salía el ranking premium
+        InterfazRankingVinos interfaz = new InterfazRankingVinos();
+        for (String tipo : List.of("premium", "normal", "amigo")) {
+            assertEquals(tipo, interfaz.tomarTipoReseña(tipo));
+        }
+        assertNull(interfaz.tomarTipoReseña("amigos"));
+    }
+
+    @Test
+    void unaVisualizacionInvalidaNoRepiteLaAnterior() {
+        InterfazRankingVinos interfaz = new InterfazRankingVinos();
+        assertEquals("pdf", interfaz.tomarTipoVisualizacion("pdf"));
+        assertNull(interfaz.tomarTipoVisualizacion("word"));
+    }
+
+    @Test
+    void laFilaDelRankingConservaElOrdenDeLosDatos() {
+        VinoRankingDTO fila = VinoRankingDTO.desdeFila(1,
+                new String[]{"Malbec", "8.5", "1000.0", "Bodega", "Tinto", "Cuyo", "Argentina"});
+        assertEquals(new VinoRankingDTO(1, "Malbec", 8.5, 1000.0, "Bodega", "Tinto", "Cuyo", "Argentina"), fila);
     }
 
     @Test
