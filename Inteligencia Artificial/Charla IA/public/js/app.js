@@ -131,7 +131,7 @@
     }
 
     if (state.files.length === 0) {
-      showError("Debes cargar al menos un CV en PDF.");
+      showError("Tenés que cargar al menos un CV en PDF.");
       return;
     }
 
@@ -163,7 +163,7 @@
 
       renderResults(data);
     } catch (error) {
-      showError(error.message || "Error inesperado. Verificar la API key y el servidor.");
+      showError(error.message || "Error inesperado. Verificá la API key y el servidor.");
     } finally {
       setLoadingState(false);
     }
@@ -218,7 +218,7 @@
     }
 
     if (!data.ranking || data.ranking.length === 0) {
-      showError("La IA no retorno un ranking. Intentar nuevamente.");
+      showError("La IA no devolvió un ranking. Intentá de nuevo.");
       return;
     }
 

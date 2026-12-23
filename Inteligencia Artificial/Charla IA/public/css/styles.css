@@ -123,12 +123,15 @@ body::before {
 }
 
 .header-subtitle {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+
+.header-badge { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+a.btn { text-decoration: none; }
 
 /* --- Badge --- */
 .badge {
@@ -136,7 +139,7 @@ body::before {
   align-items: center;
   padding: 6px 14px;
   border-radius: 100px;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -272,7 +275,7 @@ body::before {
 
 .form-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 8px;
@@ -309,7 +312,7 @@ body::before {
 .form-textarea { resize: vertical; min-height: 100px; }
 
 .cv-counter {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -331,6 +334,11 @@ body::before {
 .drop-zone.drag-over {
   border-color: var(--blue-1);
   background: rgba(113, 187, 241, 0.04);
+}
+
+.drop-zone:focus-within {
+  outline: 2px solid var(--blue-1);
+  outline-offset: 2px;
 }
 
 .drop-zone.drag-over {
@@ -360,7 +368,7 @@ body::before {
   text-underline-offset: 3px;
 }
 
-.drop-zone-hint { font-size: 0.75rem; color: var(--text-muted); }
+.drop-zone-hint { font-size: 0.8125rem; color: var(--text-muted); }
 
 .drop-zone-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
@@ -391,7 +399,7 @@ body::before {
   text-overflow: ellipsis;
 }
 
-.file-size { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+.file-size { font-size: 0.8125rem; color: var(--text-muted); margin-top: 2px; }
 
 .file-remove {
   background: none;
@@ -451,7 +459,7 @@ body::before {
   background: rgba(113, 187, 241, 0.05);
 }
 
-.btn-sm { padding: 8px 16px; font-size: 0.75rem; }
+.btn-sm { padding: 8px 16px; font-size: 0.8125rem; }
 .btn-lg { padding: 16px 44px; font-size: 0.95rem; border-radius: var(--radius-md); }
 
 /* --- Action Bar --- */
@@ -492,7 +500,7 @@ body::before {
 }
 
 .loading-step {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   padding: 10px 16px;
   border-radius: var(--radius-sm);
@@ -552,7 +560,7 @@ body::before {
 }
 
 .result-name { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
-.result-file { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+.result-file { font-size: 0.8125rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
 
 .result-score-block { text-align: right; flex-shrink: 0; }
 .result-score {
@@ -565,7 +573,7 @@ body::before {
   line-height: 1;
 }
 .result-score-label {
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -606,7 +614,7 @@ body::before {
   background: rgba(113, 187, 241, 0.08);
   color: var(--blue-1);
   border-radius: 100px;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   border: 1px solid rgba(113, 187, 241, 0.18);
   letter-spacing: 0.03em;
@@ -621,7 +629,7 @@ body::before {
 }
 
 .result-detail-section h4 {
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -632,7 +640,7 @@ body::before {
 .result-detail-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
 
 .result-detail-list li {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: rgba(165, 180, 252, 0.7);
   padding-left: 14px;
   position: relative;
@@ -670,7 +678,7 @@ body::before {
 .best-card-crown { font-size: 2rem; line-height: 1; }
 
 .best-card-info h3 { font-size: 1.05rem; font-weight: 700; color: var(--purple-3); }
-.best-card-info p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+.best-card-info p { font-size: 0.8125rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
 
 .best-card-summary { font-size: 0.88rem; color: rgba(165, 180, 252, 0.85); line-height: 1.7; }
 
@@ -680,7 +688,7 @@ body::before {
   padding: 20px;
   border-radius: var(--radius-sm);
   font-family: 'Cascadia Code', 'Fira Code', monospace;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   line-height: 1.7;
   overflow-x: auto;
@@ -722,7 +730,7 @@ body::before {
   border-top: 1px solid var(--border-color);
 }
 
-.footer p { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.03em; }
+.footer p { font-size: 0.8125rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.03em; }
 
 /* --- Animations --- */
 @keyframes fadeSlideIn {
